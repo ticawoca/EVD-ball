@@ -131,7 +131,7 @@
                 "person_2": {
                     "type": "Text",
                     "label": "Vor- und Nachname der 2. Person",
-                    "required": 0,
+                    "required": 1,
                     "columnWidth": 100,
                     "maxlength": 2048,
                     "showIf": "anzahl>=2",
@@ -142,7 +142,7 @@
                 "person_3": {
                     "type": "Text",
                     "label": "Vor- und Nachname der 3. Person",
-                    "required": 0,
+                    "required": 1,
                     "columnWidth": 100,
                     "maxlength": 2048,
                     "showIf": "anzahl>=3",
@@ -153,7 +153,7 @@
                 "person_4": {
                     "type": "Text",
                     "label": "Vor- und Nachname der 4. Person",
-                    "required": 0,
+                    "required": 1,
                     "columnWidth": 100,
                     "maxlength": 2048,
                     "showIf": "anzahl>=4",
@@ -164,7 +164,7 @@
                 "person_5": {
                     "type": "Text",
                     "label": "Vor- und Nachname der 5. Person",
-                    "required": 0,
+                    "required": 1,
                     "columnWidth": 100,
                     "maxlength": 2048,
                     "showIf": "anzahl>=5",
@@ -175,7 +175,7 @@
                 "person_6": {
                     "type": "Text",
                     "label": "Vor- und Nachname der 6. Person",
-                    "required": 0,
+                    "required": 1,
                     "columnWidth": 100,
                     "maxlength": 2048,
                     "showIf": "anzahl>=6",
@@ -186,7 +186,7 @@
                 "person_7": {
                     "type": "Text",
                     "label": "Vor- und Nachname der 7. Person",
-                    "required": 0,
+                    "required": 1,
                     "columnWidth": 100,
                     "maxlength": 2048,
                     "showIf": "anzahl>=7",
@@ -197,7 +197,7 @@
                 "person_8": {
                     "type": "Text",
                     "label": "Vor- und Nachname der 8. Person",
-                    "required": 0,
+                    "required": 1,
                     "columnWidth": 100,
                     "maxlength": 2048,
                     "showIf": "anzahl>=8",

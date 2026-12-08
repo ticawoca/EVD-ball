@@ -183,3 +183,26 @@ if ($forms && $forms->isForm('anmeldung') && $startseite->id && (int) $startseit
     $startseite->meta('ball-formular', 2);
     $rm->log('Ball: Formular anmeldung nachgezogen');
 }
+
+
+/* ---------------------------------------------------------------------
+ * Namen der Begleitpersonen als Pflichtfelder (Stand 08.12.2026, abends)
+ *
+ * requiredIf ("anzahl>=n") wertet ProcessWire nur aus, wenn das Feld
+ * zugleich als Pflichtfeld markiert ist (InputfieldWrapper). Ohne das
+ * HTML-Attribut required: Ausgeblendete Felder dürfen leer bleiben.
+ * ------------------------------------------------------------------ */
+
+if ($forms && $forms->isForm('anmeldung') && $startseite->id && (int) $startseite->meta('ball-formular') < 3) {
+    $form = $forms->load('anmeldung');
+    for ($i = 2; $i <= 8; $i++) {
+        $f = $form->getFieldByName("person_$i");
+        if (!$f) continue;
+        $f->set('required', 1);
+        $f->set('requiredIf', "anzahl>=$i");
+        $f->set('requiredAttr', 0);
+    }
+    $form->save();
+    $startseite->meta('ball-formular', 3);
+    $rm->log('Ball: Namen der Begleitpersonen als Pflichtfelder');
+}
