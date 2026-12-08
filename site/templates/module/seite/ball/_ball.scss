@@ -93,3 +93,8 @@ $-welle-hoehe: clamp(36px, 5vw, 72px);
   [id^=wrap_Inputfield_person_] { padding-left: 16px; border-left: 3px solid var(--color-flieder); }
   [id^=wrap_Inputfield_person_][hidden] { display: none !important; }
 }
+
+// Akkordeon (FAQ): runde Ecken kommen aus $formen ("radius-akkordeon"),
+// hier nur 2 px Luft zwischen den Einträgen — darunter ist die Seite weiß
+.accordion + .accordion { margin-top: 2px; }
+.accordion .accordion-content { border-radius: 0 0 var(--radius-akkordeon) var(--radius-akkordeon); }
