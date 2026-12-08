@@ -26,7 +26,7 @@ $ziel = function_exists('ballAnmeldeseite') ? ballAnmeldeseite() : new NullPage(
 
 // Sterne nur außerhalb der Mondscheibe (Mittelpunkt 200/200, Radius 150),
 // wie auf dem Plakat: oben rechts und unten links
-$sterne = [[362, 66, 1.5], [394, 124, .8], [28, 292, 1.2], [58, 344, .75], [6, 246, .6]];
+$sterne = [[408, 34, 1.3], [420, 104, .75], [28, 292, 1.2], [58, 344, .75], [6, 246, .6]];
 ?>
 <div class="ballhero">
     <div class="wrapper">
