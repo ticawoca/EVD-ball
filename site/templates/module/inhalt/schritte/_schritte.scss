@@ -31,12 +31,14 @@
       border: 2px solid var(--color-gold);
       color: var(--color-gold);
       display: grid; place-items: center;
-      // Ziffer in der Überschriftenschrift, optisch mittig im Kreis
-      font-family: inherit;
-      font-weight: 600;
-      font-size: 26px;
+      // Ziffer in der Schreibschrift. Deren Ziffern sitzen in der Zeile
+      // etwa 3 px zu weit rechts und oben (nachgemessen an 1, 2, 3) —
+      // das Polster rückt sie in die Mitte des Kreises
+      @include fontutils.schrift("ballname-klein");
+      font-size: 40px;
       line-height: 1;
-      font-variant-numeric: lining-nums tabular-nums;
+      padding: 6px 6px 0 0;
+      box-sizing: border-box;
     }
   }
   h3 { color: var(--color-gold); margin-bottom: 8px; }
