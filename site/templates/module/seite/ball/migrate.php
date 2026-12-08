@@ -122,12 +122,14 @@ if (darfAufraeumen() && $startseite->id && (int) $startseite->meta('ball-texte')
         $element->of(false);
         if ($element->type === 'matrix_schritte') {
             $element->textarea_headline = 'Eintritt und Anmeldung';
-            foreach ($element->schritte->values() as $i => $zeile) {
+            $i = 0;
+            foreach ($element->schritte as $zeile) {
                 if (!isset($schritte[$i])) break;
                 $zeile->of(false);
                 $zeile->schritt_titel = $schritte[$i][0];
                 $zeile->schritt_text  = $schritte[$i][1];
                 $zeile->save();
+                $i++;
             }
         } elseif ($element->type === 'matrix_band') {
             $element->band_text = '<p>Für die musikalische Unterhaltung sorgt die bekannte Band Cagey Strings mit ihrem abwechslungsreichen Repertoire beliebter Tanz- und Partyklassiker – von Rock’n’Roll über Rock-Klassiker bis zu den Hits, bei denen niemand sitzen bleibt.</p>'
