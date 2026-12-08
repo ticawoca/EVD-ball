@@ -41,7 +41,9 @@
     border-radius: 8px;
     pointer-events: none;
   }
-  @include breakpoints.bis(900) { max-width: 520px; }
+  // Gedreht ragen die Ecken etwa 2 % der Höhe über die Seiten hinaus —
+  // der Rand hält sie im Wrapper
+  @include breakpoints.bis(900) { max-width: 520px; margin-inline: 14px; }
   // Erst wenn die Karte die ganze Breite braucht, gerade stellen — schräg
   // stieße sie sonst an den Rand
   @include breakpoints.bis(560) { transform: none; }

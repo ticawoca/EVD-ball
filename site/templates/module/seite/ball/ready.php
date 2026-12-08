@@ -143,3 +143,19 @@ $wire->addHookAfter('FormBuilderProcessor::updateEntryReady', function (HookEven
     if (!empty($alt['warteliste']) && empty($neu['warteliste'])) ballMail($neu, 'nachgerueckt');
     if (empty($alt['bezahlt']) && !empty($neu['bezahlt']) && empty($neu['warteliste'])) ballMail($neu, 'bezahlt');
 });
+
+
+/* 6 ------------------------------------------------------------------
+ * Im Einverständnis-Häkchen das Wort „Datenschutzerklärung“ auf die
+ * Datenschutzerklärung des Dekanats verlinken (neuer Tab, damit das
+ * ausgefüllte Formular bleibt). Der Hook des Bausteins formular sucht
+ * eine Seite im eigenen Projekt — die gibt es hier nicht.
+ * ------------------------------------------------------------------ */
+
+$wire->addHookAfter('InputfieldCheckbox::render', function (HookEvent $event) {
+    if ($event->object->name !== 'datenschutz') return;
+    $wort = 'Datenschutzerklärung';
+    if (strpos($event->return, $wort) === false || strpos($event->return, 'vkdatenschutz') !== false) return;
+    $link = '<a href="https://www.dekanat-freising.de/vkdatenschutz" target="_blank" rel="noopener">' . $wort . '</a>';
+    $event->return = preg_replace('/' . preg_quote($wort, '/') . '/u', $link, $event->return, 1);
+});

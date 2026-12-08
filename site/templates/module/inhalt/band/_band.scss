@@ -13,11 +13,12 @@
   background: var(--color-hauch);
   border-radius: 50%;
   aspect-ratio: 1;
+  width: 100%;
   display: grid;
   place-items: center;
-  padding: 16%;
-  width: 100%;
 
   @include breakpoints.bis(900) { max-width: 240px; }
-  img { width: 100%; height: auto; }
+  // Größe des Logos relativ zum Kreis — ein Innenabstand in % bezöge sich
+  // auf die Breite der Spalte und frisst schmal den ganzen Kreis auf
+  img { width: 68%; height: auto; }
 }

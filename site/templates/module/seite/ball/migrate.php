@@ -147,3 +147,39 @@ if (darfAufraeumen() && $startseite->id && (int) $startseite->meta('ball-texte')
     $startseite->meta('ball-texte', 2);
     $rm->log('Ball: Texte nach der Vorlage vom 08.12.2026 eingespielt');
 }
+
+
+/* ---------------------------------------------------------------------
+ * Formular "anmeldung" nachziehen (Stand 08.12.2026)
+ *
+ * Die JSON-Datei gilt nur für ein neu angelegtes Formular. Ein schon
+ * vorhandenes bekommt die Änderungen hier, einmal (meta "ball-formular"):
+ * Platzhalter für die schwebenden Beschriftungen, ohne „(freiwillig)“,
+ * E-Mail und Telefon nebeneinander, Hinweis zum Tischwunsch, Link zur
+ * Datenschutzerklärung im Text statt darunter.
+ * ------------------------------------------------------------------ */
+
+$forms = wire('forms');
+$startseite = wire()->pages->get(1);
+if ($forms && $forms->isForm('anmeldung') && $startseite->id && (int) $startseite->meta('ball-formular') < 2) {
+    $form = $forms->load('anmeldung');
+    $setzen = function (string $name, array $werte) use ($form) {
+        $f = $form->getFieldByName($name);
+        if ($f) foreach ($werte as $k => $v) $f->set($k, $v);
+    };
+    $setzen('vorname',  ['placeholder' => 'Vorname']);
+    $setzen('nachname', ['placeholder' => 'Nachname']);
+    $setzen('email',    ['placeholder' => 'E-Mail-Adresse', 'columnWidth' => 50]);
+    $setzen('telefon',  ['label' => 'Telefon', 'placeholder' => 'Telefon', 'columnWidth' => 50]);
+    $setzen('gemeinde', ['label' => 'Kirchengemeinde', 'columnWidth' => 100]);
+    for ($i = 2; $i <= 8; $i++) $setzen("person_$i", ['placeholder' => "Vor- und Nachname der $i. Person"]);
+    $setzen('tischwunsch', ['label' => 'Tischwunsch', 'placeholder' => 'Tischwunsch', 'notes' => 'Tischwünsche berücksichtigen wir, soweit es die Plätze erlauben.']);
+    $setzen('bemerkung',   ['label' => 'Bemerkung', 'placeholder' => 'Bemerkung']);
+    $setzen('datenschutz', [
+        'label' => 'Ich bin einverstanden, dass meine Angaben und die meiner Begleitpersonen zur Organisation des Balls gespeichert werden. Mehr dazu in der Datenschutzerklärung.',
+        'notes' => '',
+    ]);
+    $form->save();
+    $startseite->meta('ball-formular', 2);
+    $rm->log('Ball: Formular anmeldung nachgezogen');
+}

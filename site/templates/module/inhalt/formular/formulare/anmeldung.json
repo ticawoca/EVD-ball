@@ -73,7 +73,8 @@
                     "columnWidth": 50,
                     "maxlength": 2048,
                     "requiredAttr": 1,
-                    "autocomplete": "given-name"
+                    "autocomplete": "given-name",
+                    "placeholder": "Vorname"
                 },
                 "nachname": {
                     "type": "Text",
@@ -82,29 +83,32 @@
                     "columnWidth": 50,
                     "maxlength": 2048,
                     "requiredAttr": 1,
-                    "autocomplete": "family-name"
+                    "autocomplete": "family-name",
+                    "placeholder": "Nachname"
                 },
                 "email": {
                     "type": "Email",
                     "label": "E-Mail-Adresse",
                     "required": 1,
                     "requiredAttr": 1,
-                    "columnWidth": 100,
+                    "columnWidth": 50,
                     "maxlength": 512,
-                    "notes": "Hierhin schicken wir die Bestätigung mit den Zahlungsdaten."
+                    "notes": "Hierhin schicken wir die Bestätigung mit den Zahlungsdaten.",
+                    "placeholder": "E-Mail-Adresse"
                 },
                 "telefon": {
                     "type": "Text",
-                    "label": "Telefon (freiwillig)",
+                    "label": "Telefon",
                     "required": 0,
                     "columnWidth": 50,
-                    "maxlength": 2048
+                    "maxlength": 2048,
+                    "placeholder": "Telefon"
                 },
                 "gemeinde": {
                     "type": "Select",
-                    "label": "Kirchengemeinde (freiwillig)",
+                    "label": "Kirchengemeinde",
                     "required": false,
-                    "columnWidth": 50,
+                    "columnWidth": 100,
                     "options": "=Bitte wählen\nAu\nEching\nErding\nFreising\nMarkt Schwaben\nMoosburg\nNeufahrn – Hallbergmoos\nOberallershausen\nPoing\nTaufkirchen – Dorfen\nAndere Gemeinde\nKeine Angabe"
                 }
             }
@@ -132,7 +136,8 @@
                     "maxlength": 2048,
                     "showIf": "anzahl>=2",
                     "requiredIf": "anzahl>=2",
-                    "notes": "Kommt auf die Gästeliste."
+                    "notes": "Kommt auf die Gästeliste.",
+                    "placeholder": "Vor- und Nachname der 2. Person"
                 },
                 "person_3": {
                     "type": "Text",
@@ -142,7 +147,8 @@
                     "maxlength": 2048,
                     "showIf": "anzahl>=3",
                     "requiredIf": "anzahl>=3",
-                    "notes": "Kommt auf die Gästeliste."
+                    "notes": "Kommt auf die Gästeliste.",
+                    "placeholder": "Vor- und Nachname der 3. Person"
                 },
                 "person_4": {
                     "type": "Text",
@@ -152,7 +158,8 @@
                     "maxlength": 2048,
                     "showIf": "anzahl>=4",
                     "requiredIf": "anzahl>=4",
-                    "notes": "Kommt auf die Gästeliste."
+                    "notes": "Kommt auf die Gästeliste.",
+                    "placeholder": "Vor- und Nachname der 4. Person"
                 },
                 "person_5": {
                     "type": "Text",
@@ -162,7 +169,8 @@
                     "maxlength": 2048,
                     "showIf": "anzahl>=5",
                     "requiredIf": "anzahl>=5",
-                    "notes": "Kommt auf die Gästeliste."
+                    "notes": "Kommt auf die Gästeliste.",
+                    "placeholder": "Vor- und Nachname der 5. Person"
                 },
                 "person_6": {
                     "type": "Text",
@@ -172,7 +180,8 @@
                     "maxlength": 2048,
                     "showIf": "anzahl>=6",
                     "requiredIf": "anzahl>=6",
-                    "notes": "Kommt auf die Gästeliste."
+                    "notes": "Kommt auf die Gästeliste.",
+                    "placeholder": "Vor- und Nachname der 6. Person"
                 },
                 "person_7": {
                     "type": "Text",
@@ -182,7 +191,8 @@
                     "maxlength": 2048,
                     "showIf": "anzahl>=7",
                     "requiredIf": "anzahl>=7",
-                    "notes": "Kommt auf die Gästeliste."
+                    "notes": "Kommt auf die Gästeliste.",
+                    "placeholder": "Vor- und Nachname der 7. Person"
                 },
                 "person_8": {
                     "type": "Text",
@@ -192,7 +202,8 @@
                     "maxlength": 2048,
                     "showIf": "anzahl>=8",
                     "requiredIf": "anzahl>=8",
-                    "notes": "Kommt auf die Gästeliste."
+                    "notes": "Kommt auf die Gästeliste.",
+                    "placeholder": "Vor- und Nachname der 8. Person"
                 }
             }
         },
@@ -204,19 +215,21 @@
             "children": {
                 "tischwunsch": {
                     "type": "Text",
-                    "label": "Tischwunsch (freiwillig)",
+                    "label": "Tischwunsch",
                     "required": 0,
                     "columnWidth": 100,
                     "maxlength": 2048,
-                    "notes": "Mit wem möchten Sie gern an einem Tisch sitzen?"
+                    "notes": "Tischwünsche berücksichtigen wir, soweit es die Plätze erlauben.",
+                    "placeholder": "Tischwunsch"
                 },
                 "bemerkung": {
                     "type": "Textarea",
-                    "label": "Bemerkung (freiwillig)",
+                    "label": "Bemerkung",
                     "required": false,
                     "columnWidth": 100,
                     "maxlength": 4000,
-                    "rows": 3
+                    "rows": 3,
+                    "placeholder": "Bemerkung"
                 }
             }
         },
@@ -229,11 +242,11 @@
         },
         "datenschutz": {
             "type": "Checkbox",
-            "label": "Ich bin einverstanden, dass meine Angaben und die meiner Begleitpersonen zur Organisation des Balls gespeichert werden.",
+            "label": "Ich bin einverstanden, dass meine Angaben und die meiner Begleitpersonen zur Organisation des Balls gespeichert werden. Mehr dazu in der Datenschutzerklärung.",
             "required": 1,
             "columnWidth": 100,
             "checkedValue": "1",
-            "notes": "Mehr dazu in der [Datenschutzerklärung des Dekanats](https://www.dekanat-freising.de/vkdatenschutz)."
+            "notes": ""
         },
         "intern": {
             "type": "Fieldset",
