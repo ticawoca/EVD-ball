@@ -30,3 +30,24 @@
   @include fontutils.schrift("button");
   color: var(--color-akzent);
 }
+
+// Hinweis über dem Kartenbild — als HTML, damit er in jeder Größe lesbar
+// bleibt (im Bild wäre er bei 500 px Breite nur noch 8 px hoch)
+.anfahrt-karte a { position: relative; display: block; border-radius: var(--radius-bild); }
+.anfahrt-maps {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border-radius: 999px;
+  background: var(--color-akzent);
+  color: var(--color-white);
+  @include fontutils.schrift("button");
+  box-shadow: 0 6px 18px -6px rgb(43 23 71 / .5);
+  transition: var(--transition);
+}
+.anfahrt-karte a:hover .anfahrt-maps,
+.anfahrt-karte a:focus-visible .anfahrt-maps { background: var(--color-nacht); }
