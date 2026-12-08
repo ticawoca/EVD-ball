@@ -1,0 +1,124 @@
+// ===========================================================================
+//  Browser-Ausgleich
+//
+//  Was Browser von sich aus anders oder ungünstig machen — und nur das.
+//  Gestaltung des Kits steht in den übrigen Dateien von basis/.
+//
+//  Bis Oktober 2026 stand hier normalize.css v8 (2018) mit 340 Zeilen,
+//  überwiegend für IE 10/11, das alte Edge und längst behobene Chrome-
+//  und Firefox-Versionen. Geblieben ist, was heutige Browser noch
+//  brauchen; dazu die Rücksetzungen, die vorher im Preset standen.
+// ===========================================================================
+
+
+// Box-Modell: border-box für alles. inherit statt direkt border-box,
+// damit ein Bereich (etwa ein fremdes Widget) es für sich umstellen kann.
+html {
+	box-sizing: border-box;
+	// iOS vergrößert die Schrift sonst, wenn das Gerät quer gedreht wird
+	-webkit-text-size-adjust: 100%;
+}
+
+* {
+	box-sizing: inherit;
+
+	&::before, &::after {
+		box-sizing: inherit;
+	}
+}
+
+// Browser geben dem body 8px Rand
+body {
+	margin: 0;
+}
+
+
+// Bilder und Einbettungen: nie breiter als ihr Platz, keine Lücke unter
+// der Grundlinie, kein Rahmen um iframes
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+iframe {
+	border: none;
+}
+
+iframe, img {
+	vertical-align: middle;
+}
+
+
+// Text
+a {
+	display: inline-block;
+	text-decoration: none;
+}
+
+strong {
+	font-weight: bold;
+}
+
+// <i> nur für Icons, nicht als Kursivschrift
+i {
+	font-style: normal;
+}
+
+// Hoch- und tiefgestellt, ohne den Zeilenabstand aufzureißen
+sub,
+sup {
+	font-size: 75%;
+	line-height: 0;
+	position: relative;
+	vertical-align: baseline;
+}
+
+sub {
+	bottom: -0.25em;
+}
+
+sup {
+	top: -0.5em;
+}
+
+// Listen ohne Punkte — Aufzählungszeichen setzt _typografie.scss selbst
+li {
+	list-style: none;
+	position: relative;
+}
+
+
+// Formularfelder erben die Schrift der Seite nicht von selbst
+// (FormBuilder, Akkordeon, Burger-Knopf)
+button,
+input,
+optgroup,
+select,
+textarea {
+	font-family: inherit;
+	font-size: 100%;
+	line-height: 1.15;
+	margin: 0;
+}
+
+// Safari auf iOS lässt Absende-Knöpfe sonst nicht gestalten
+button,
+[type="button"],
+[type="reset"],
+[type="submit"] {
+	-webkit-appearance: button;
+}
+
+// Knopf "Datei auswählen" (Datei-Upload in FormBuilder)
+::-webkit-file-upload-button {
+	-webkit-appearance: button;
+	font: inherit;
+}
+
+
+// Akkordeon und Checkboxen verstecken Bereiche mit dem Attribut hidden.
+// Der Browser tut das selbst, eine eigene display-Regel am Element
+// würde es aber aufheben.
+[hidden] {
+	display: none;
+}

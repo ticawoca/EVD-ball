@@ -1,0 +1,85 @@
+// ===========================================================================
+//  Overlay-Bilder — eine Form über der Kante eines Bereichs
+//
+//  Welche Bereiche eine bekommen, steht ausschließlich in
+//  scss/einstellungen/_design.scss unter $overlays. Ist dort für einen Bereich
+//  null eingetragen, gibt dieses Mixin nichts aus — kein ::after, keine
+//  Regel, kein Byte im Stylesheet.
+//
+//  Benutzung:  @include overlays.overlay("footer");
+//              — innerhalb des Blocks, der die Form tragen soll.
+//
+//  Der Bildpfad ist relativ zum fertigen Stylesheet in min/, deshalb
+//  "../img/". Ob die Datei dort wirklich liegt, kann Sass nicht prüfen:
+//  Fehlt sie, bleibt die Fläche einfach leer.
+// ===========================================================================
+
+@use "sass:map";
+@use "../einstellungen/design";
+
+// "unten" und "oben" heißen im CSS bottom und top. Der Umweg über diese
+// Zuordnung erspart es, in _design.scss englische Eigenschaftsnamen
+// einzutragen — dort stehen sonst nirgends welche.
+$-kanten: (
+  "unten": bottom,
+  "oben":  top,
+);
+
+@mixin overlay($bereich) {
+  $einstellung: map.get(design.$overlays, $bereich);
+
+  @if $einstellung {
+    $kante: map.get($einstellung, "kante");
+
+    // Die Form wird am Bereich ausgerichtet, also muss er ein
+    // Bezugspunkt sein. Steht hier und nicht fest in den Komponenten,
+    // damit ohne Overlay auch diese Zeile nicht entsteht.
+    position: relative;
+
+    // Wie viel Platz die Form verdeckt
+    //
+    // Sie liegt ÜBER dem Inhalt — was darunter steht, ist nicht mehr zu
+    // lesen. Der Bereich braucht an der betroffenen Kante also so viel
+    // Innenabstand, wie die Form hoch ist.
+    //
+    // Der Wert steht hier als CSS-Variable statt als fertiges padding,
+    // weil jeder Bereich ihn anders verrechnet: Der CTA nimmt ihn pur,
+    // eine eingefärbte Bahn addiert ihn zu ihrem eigenen Abstand. Ohne
+    // Overlay bleiben beide Variablen ungesetzt, und die Rückfallwerte
+    // an den Verwendungsstellen ergeben 0.
+    //
+    // Über dem Headerbild ist das Verdecken dagegen gewollt — dort wird
+    // die Variable schlicht nicht benutzt.
+    --overlay-luft-#{$kante}: #{min(map.get($einstellung, "hoehe"), map.get($einstellung, "max-hoehe"))};
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      #{map.get($-kanten, $kante)}: 0;
+      height: map.get($einstellung, "hoehe");
+      max-height: map.get($einstellung, "max-hoehe");
+      background-image: url('../img/#{map.get($einstellung, "datei")}');
+      background-size: 100% 100%;
+      background-repeat: no-repeat;
+
+      // Ohne z-index bleibt die Form über dem Headerbild unsichtbar.
+      //
+      // Swiper bringt .swiper-wrapper { position: relative; z-index: 1 }
+      // mit. Ein positiver z-index schlägt "auto", der Wrapper mit den
+      // Slides malt also über das ::after. Mit z-index: 1 stehen beide
+      // auf derselben Ebene, und die spätere DOM-Reihenfolge des
+      // ::after entscheidet.
+      //
+      // An Footer und CTA gibt es nichts mit positivem z-index; dort
+      // ändert die Zeile nichts.
+      z-index: 1;
+
+      // Reine Dekoration: Klicks und Berührungen gehen hindurch. Ohne
+      // das läge die Form über den Links darunter — im Footer fällt das
+      // sofort auf.
+      pointer-events: none;
+    }
+  }
+}

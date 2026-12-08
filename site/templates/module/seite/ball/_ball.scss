@@ -1,0 +1,95 @@
+// Baustein "Ball" — was alle Ball-Bausteine teilen:
+// Kopfzeile in Nacht, Button-Varianten, Wellenkanten, Hinweise, Formular
+@use "../../../scss/werkzeuge/fontutils";
+@use "../../../scss/werkzeuge/breakpoints";
+
+body { overflow-x: clip; }
+
+// Kopfzeile: Nacht, klebt oben, Anmelde-Button rechts
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin-bottom: 0;
+  background: rgb(43 23 71 / .94);
+  backdrop-filter: blur(8px);
+
+  .logo-line { padding-block: 0; }
+  .logo-line .logo { padding-block: 12px; }
+  .logo-line .logo img { width: clamp(180px, 22vw, 230px); }
+}
+.ball-kopfbutton { justify-self: end; }
+@include breakpoints.bis(480) {
+  .ball-kopfbutton { padding: 10px 16px !important; }
+}
+
+// Buttons: rund, gold auf dunklem Grund (Farben aus den Flächen)
+.button, button[type=submit] {
+  @include fontutils.schrift("button");
+  min-height: 48px;
+  padding: 14px 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.button.ball-gold { background: var(--color-gold); color: var(--color-nacht); }
+.button.ball-gold:hover { background: var(--color-gold-hell); color: var(--color-nacht); }
+.button.ball-linie { background: transparent; color: var(--color-white); box-shadow: inset 0 0 0 2px currentColor; }
+.button.ball-linie:hover { background: rgb(255 255 255 / .12); color: var(--color-white); }
+.button.ball-rand { background: transparent; color: var(--color-akzent); box-shadow: inset 0 0 0 2px currentColor; }
+.button.ball-rand:hover { background: var(--color-akzent); color: var(--color-white); }
+
+// Wellenkanten oben und unten an dunklen Abschnitten (Eckdaten, Schritte,
+// Schluss) — in der Farbe des Abschnitts über die Nachbarn gelegt.
+$-welle-oben: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 46C240 92 460 4 720 30s520 52 720 6v44H0Z'/%3E%3C/svg%3E");
+$-welle-unten: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0h1440v34c-220 46-470-30-720-6S210 74 0 30Z'/%3E%3C/svg%3E");
+$-welle-hoehe: clamp(36px, 5vw, 72px);
+
+.ball-wellen {
+  position: relative;
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: $-welle-hoehe;
+    background: var(--color-bg);
+    z-index: 1;
+    pointer-events: none;
+    -webkit-mask: var(--welle) 0 0 / 100% 100% no-repeat;
+    mask: var(--welle) 0 0 / 100% 100% no-repeat;
+  }
+  &::before { --welle: #{$-welle-oben}; bottom: calc(100% - 1px); }
+  &::after  { --welle: #{$-welle-unten}; top: calc(100% - 1px); }
+}
+// Der Hero bringt seine Welle nach unten selbst mit: Eckdaten direkt
+// darunter brauchen oben keine.
+.ballhero-section + .ball-wellen::before { display: none; }
+.ballhero-section + section { margin-top: 0 !important; }
+
+.ball-welle { display: block; width: 100%; height: $-welle-hoehe; }
+
+// Hinweise über dem Formular und anderswo
+.ball-meldung {
+  background: var(--color-white);
+  border-left: 5px solid var(--color-gold);
+  border-radius: 8px;
+  padding: 14px 18px;
+  @include fontutils.schrift("formular");
+  margin: 0 0 28px;
+
+  &.gross h2 { margin-bottom: 10px; }
+}
+
+// FormBuilder-Formular „anmeldung“ — das Aussehen kommt aus dem Baustein
+// formular; hier nur, was dieses Formular zusätzlich braucht
+#FormBuilder_anmeldung {
+  // Honeypot: für Menschen unsichtbar, für Bots ein Feld wie jedes andere
+  .Inputfield_website { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+  // Namen der Begleitpersonen: eingerückt, damit sie zur Kartenzahl gehören
+  [id^=wrap_Inputfield_person_] { padding-left: 16px; border-left: 3px solid var(--color-flieder); }
+  [id^=wrap_Inputfield_person_][hidden] { display: none !important; }
+}

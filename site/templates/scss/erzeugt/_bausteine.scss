@@ -1,0 +1,19 @@
+// ERZEUGT von module/_basis/bausteine.php beim Seitenaufruf mit
+// $config->bausteineScss = true (lokale config.php). Nicht von Hand ändern.
+
+@use "../../module/seite/buttons/buttons";
+@use "../../module/inhalt/accordion/accordion";
+@use "../../module/seite/adresse/adresse";
+@use "../../module/inhalt/anfahrt/anfahrt";
+@use "../../module/seite/ball/ball";
+@use "../../module/inhalt/ballhero/ballhero";
+@use "../../module/inhalt/ballschluss/ballschluss";
+@use "../../module/inhalt/band/band";
+@use "../../module/inhalt/eckdaten/eckdaten";
+@use "../../module/inhalt/formular/formular";
+@use "../../module/inhalt/gallery/gallery";
+@use "../../module/seite/kopfzeile/kopfzeile";
+@use "../../module/inhalt/schritte/schritte";
+@use "../../module/seite/scroll-to-top/scroll-to-top";
+@use "../../module/inhalt/tanzkarte/tanzkarte";
+@use "../../module/inhalt/two_columns/two_columns";

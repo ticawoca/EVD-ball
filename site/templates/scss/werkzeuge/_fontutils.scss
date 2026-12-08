@@ -1,0 +1,117 @@
+// ===========================================================================
+//  Schriftgrößen
+//
+//  @include fontutils.schrift("h2");          Rolle aus _schriften.scss
+//  @include fontutils.font-attribute(16px, 24px, 1.4);   frei
+//
+//  Die Größe wächst zwischen 400px und $wrapper gleichmäßig mit.
+// ===========================================================================
+
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "../einstellungen/design";
+@use "../einstellungen/schriften";
+
+// Mixin für fließende Schriftgrößen und Schriftattribute
+// Parameter:
+// $min-font-size: Schriftgröße bis 400px Fensterbreite (z.B. 16px)
+// $max-font-size: Schriftgröße ab der Wrapper-Breite (z.B. 24px);
+//                 dazwischen wächst sie gleichmäßig
+// $line-height: Zeilenhöhe (optional, z.B. 1.4)
+// $font-weight: Schriftstärke (optional, z.B. 700)
+// $ausgleich: Leerraum über und unter der Schrift wegnehmen (optional,
+//             braucht $line-height) — siehe unten
+@mixin font-attribute(
+	$min-font-size: 0,
+	$max-font-size: 0,
+	$line-height: null,
+	$font-weight: null,
+	$ausgleich: false
+) {
+	// Definierte minimale und maximale Viewport-Breiten für den Fluid-Effekt
+	$min-vw: 400px;
+	$max-vw: design.$wrapper; // max. Containerbreite aus einstellungen/_design.scss
+
+	// Ausgleich: Die Zeilenhöhe legt über und unter die Schrift je die
+	// Hälfte von (Zeilenhöhe − 1) × Schriftgröße Leerraum. Bei großen
+	// Überschriften stünde der Text dadurch sichtbar weiter von seinen
+	// Nachbarn ab, als die Abstände in $abstaende sagen.
+	//
+	// In em, damit der Ausgleich mit der fließenden Schriftgröße mitwächst.
+	// Browser, die text-box kennen (Chrome, Safari), schneiden statt dessen
+	// exakt bis zur Oberkante der Großbuchstaben und zur Grundlinie.
+	@if $ausgleich and $line-height != null {
+		margin-block: calc((1 - #{$line-height}) / 2 * 1em);
+
+		@supports (text-box: trim-both cap alphabetic) {
+			margin-block: 0;
+			text-box: trim-both cap alphabetic;
+		}
+	}
+
+	// Optional Zeilenhöhe setzen, wenn übergeben
+	@if $line-height != null {
+		line-height: $line-height;
+	}
+
+	// Optional Schriftgewicht setzen, wenn übergeben
+	@if $font-weight != null {
+		font-weight: $font-weight;
+	}
+
+	// Fließende Größe ohne Media Queries: clamp() hält sie zwischen
+	// kleinster und größter, dazwischen eine Gerade. Die Steigung rechnet
+	// Sass aus — px durch px ergibt eine Zahl ohne Einheit.
+	@if $min-font-size == $max-font-size {
+		font-size: $min-font-size;
+	} @else {
+		$steigung: math.div($max-font-size - $min-font-size, $max-vw - $min-vw);
+		font-size: clamp(#{$min-font-size}, calc(#{$min-font-size} + #{$steigung} * (100vw - #{$min-vw})), #{$max-font-size});
+	}
+}
+
+
+// Grundschrift: die erste in $schriften
+$-grundschrift: list.nth(map.keys(schriften.$schriften), 1);
+
+// Schrift und Größe einer Rolle aus einstellungen/_schriften.scss
+// ($groessen, die Schrift aus $schriften)
+@mixin schrift($rolle) {
+	$g: map.get(schriften.$groessen, $rolle);
+	@if not $g {
+		@error "Schriftgröße \"#{$rolle}\" fehlt in einstellungen/_schriften.scss ($groessen)";
+	}
+	$name: map.get($g, "schrift") or $-grundschrift;
+	$s: map.get(schriften.$schriften, $name);
+	@if not $s {
+		@error "Schrift \"#{$rolle}\": \"#{$name}\" fehlt in einstellungen/_schriften.scss ($schriften)";
+	}
+	font-family: map.get($s, "familie");
+	@include font-attribute(
+		map.get($g, "min"),
+		map.get($g, "max"),
+		map.get($g, "zeile"),
+		map.get($g, "gewicht"),
+		map.get($g, "ausgleich") or false
+	);
+	// Fett innerhalb der Rolle
+	$gewicht: map.get($g, "gewicht");
+	$fett: map.get($g, "fett") or map.get($s, "fett");
+	@each $wert in ($gewicht, $fett) {
+		@if $wert and not list.index(map.get($s, "schnitte"), $wert) {
+			@warn "Schrift \"#{$rolle}\": Gewicht #{$wert} ist für \"#{$name}\" nicht geladen (\"schnitte\" in $schriften, einstellungen/_schriften.scss)";
+		}
+	}
+	// Nur warnen, wenn das Fett von der Schrift geerbt ist: Ein eigenes
+	// "fett" an der Rolle, gleich schwer wie das Grundgewicht, ist Absicht
+	// (z. B. Überschriften, in denen <strong> nichts hervorheben soll).
+	// Bei nur einem Schnitt gibt es nichts Schwereres — auch keine Warnung.
+	@if $gewicht and not map.get($g, "fett") and $fett <= $gewicht and list.length(map.get($s, "schnitte")) > 1 {
+		@warn "Schrift \"#{$rolle}\": fett (#{$fett}) ist nicht schwerer als das Grundgewicht (#{$gewicht})";
+	}
+
+	strong, b {
+		font-weight: $fett;
+	}
+}

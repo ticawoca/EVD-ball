@@ -1,0 +1,142 @@
+{
+    "required": false,
+    "columnWidth": 0,
+    "roles": {
+        "form-submit": [
+            "guest"
+        ],
+        "form-list": [],
+        "form-edit": [],
+        "form-delete": [],
+        "entries-list": [],
+        "entries-edit": [],
+        "entries-delete": [],
+        "entries-page": [],
+        "entries-resend": []
+    },
+    "flags": 512,
+    "pluginActions": [],
+    "framework": "Basic",
+    "submitText": "Senden",
+    "successMessage": "Vielen Dank für Ihre Nachricht!",
+    "errorMessage": "Es ist ein Fehler aufgetreten!",
+    "emailSubject": "Neue Nachricht über das Kontaktformular",
+    "responderSubject": "Ihre Nachricht",
+    "saveFlags": 99,
+    "honeypot": [
+        "address"
+    ],
+    "emailTo": "",
+    "emailFrom": "email_address",
+    "emailFrom2": "",
+    "responderTo": "email_address",
+    "responderFrom": "",
+    "responderBody": "Vielen Dank für Ihre Nachricht! Wir melden uns schnellstmöglich bei Ihnen.\n\nMit freundlichen Grüßen",
+    "listFields": [
+        "firstname_lastname",
+        "email_address",
+        "message",
+        "phone"
+    ],
+    "turingTest": {
+        "frage": "2"
+    },
+    "allowPreset": 0,
+    "skipSessionKey": 0,
+    "useCookies": 0,
+    "partialEntryDays": 14,
+    "spamEntryDays": 7,
+    "mobilePx": 0,
+    "frBasic_noLoad": [],
+    "frBasic_cssURL": "/site/modules/FormBuilder/frameworks/basic/main.css",
+    "frBasic_itemContent": [
+        "description",
+        "out",
+        "error",
+        "notes"
+    ],
+    "spamFlags": 0,
+    "entryDays": 0,
+    "spamWords": [],
+    "spamTimer": 0,
+    "children": {
+        "firstname_lastname": {
+            "type": "Text",
+            "label": "Vorname/Nachname",
+            "required": 1,
+            "columnWidth": 100,
+            "requiredAttr": 1,
+            "maxlength": 2048,
+            "collapsed": "0",
+            "minlength": 0,
+            "showCount": "0",
+            "size": 0,
+            "placeholder": "Vorname/Nachname"
+        },
+        "address": {
+            "type": "Text",
+            "label": "Adresse",
+            "required": false,
+            "columnWidth": 100,
+            "maxlength": 2048
+        },
+        "email_address": {
+            "type": "Email",
+            "label": "E-Mail-Adresse",
+            "required": 1,
+            "columnWidth": 100,
+            "maxlength": 512,
+            "requiredAttr": 1,
+            "collapsed": "0",
+            "minlength": 0,
+            "showCount": "0",
+            "size": 0,
+            "placeholder": "E-Mail-Adresse",
+            "allowIDN": "0"
+        },
+        "phone": {
+            "type": "Text",
+            "label": "Telefon",
+            "required": false,
+            "columnWidth": 100,
+            "maxlength": 2048,
+            "collapsed": "0",
+            "minlength": 0,
+            "showCount": "0",
+            "size": 0,
+            "placeholder": "Telefon"
+        },
+        "message": {
+            "type": "Textarea",
+            "label": "Nachricht",
+            "required": false,
+            "columnWidth": 100,
+            "maxlength": 8192,
+            "rows": 6,
+            "collapsed": "0",
+            "minlength": 0,
+            "showCount": "0",
+            "placeholder": "Nachricht"
+        },
+        "frage": {
+            "type": "Text",
+            "label": "Sicherheitsfrage: Was ist 6 geteilt durch 3?",
+            "required": false,
+            "columnWidth": 100,
+            "maxlength": 2048,
+            "collapsed": "0",
+            "minlength": 0,
+            "showCount": "0",
+            "size": 0,
+            "placeholder": "Sicherheitsfrage: Was ist 6 geteilt durch 3?"
+        },
+        "datenschutz": {
+            "type": "Checkbox",
+            "label": "Ich habe die Datenschutzbestimmungen gelesen und stimme diesen zu.",
+            "required": 1,
+            "columnWidth": 100,
+            "checkedValue": "1",
+            "collapsed": "0"
+        }
+    }
+}

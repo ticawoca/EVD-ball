@@ -1,0 +1,70 @@
+// ===========================================================================
+//  Abstände der Abschnitte — .abstand am <section> jedes Bausteins
+//
+//  Außen der Abschnittsabstand, mit Hintergrundfläche auch innen. .attach
+//  rückt Streifen und Flächen dicht aneinander, .anschluss halbiert den
+//  Abstand nach oben. Die Werte sind Rollen aus $abstaende in
+//  einstellungen/_design.scss; die Abstände im Text stehen in
+//  basis/_textfluss.scss.
+// ===========================================================================
+
+@use "sass:string";
+@use "../einstellungen/design";
+
+.abstand {
+  margin-top: var(--abstand);
+  margin-bottom: var(--abstand);
+}
+
+/**
+ * Ein Abschnitt mit Hintergrundfläche (".bg-…" aus $flaechen in
+ * einstellungen/_design.scss)
+ *
+ * Innen derselbe Abstand wie außen: Die Fläche soll den Inhalt so weit
+ * umgeben, wie sie von ihren Nachbarn absteht — sonst klebt der Text an
+ * der Farbkante. Das <section> läuft über die volle Breite, der .wrapper
+ * darin hält den Inhalt auf Textbreite (matrix.php).
+ *
+ * Liegt ein Overlay auf einer Kante, kommt dessen Höhe obendrauf, sonst
+ * verschwände der Text unter der Form. Die beiden Variablen setzt das
+ * Overlay-Mixin; ohne Overlay ergeben die Rückfallwerte 0.
+ */
+@each $selektor, $rollen in design.$flaechen {
+  @if string.index($selektor, ".bg-") == 1 {
+    .abstand#{$selektor} {
+      padding-top: calc(var(--abstand) + var(--overlay-luft-oben, 0px));
+      padding-bottom: calc(var(--abstand) + var(--overlay-luft-unten, 0px));
+    }
+  }
+}
+// "Gehört zum Abschnitt darüber" (Haken anschluss, matrix.php) — halber
+// Abstand zum Vorgänger. Die Ränder fallen zusammen, der negative Rand
+// zieht den vollen Abstand des Vorgängers auf --abstand-anschluss.
+// Steht vor den .attach-Regeln: Hat ein Abschnitt beides, gilt attach.
+.abstand + .abstand.anschluss {
+  margin-top: calc(var(--abstand-anschluss) - var(--abstand));
+}
+
+// Erster Abschnitt direkt unter dem Header: Vorgänger ist kein Abschnitt,
+// also gleich der halbe Abstand
+main > .abstand.anschluss:first-child {
+  margin-top: var(--abstand-anschluss);
+}
+
+.abstand.attach + .abstand.attach {
+  margin-top: calc(var(--abstand-attach) - var(--abstand));
+}
+main .abstand:first-child {
+  &.attach {
+    margin-top: var(--abstand-attach);
+  }
+}
+main .abstand:last-child {
+  &.attach {
+    margin-bottom: var(--abstand-attach);
+  }
+}
+
+.content-elem + .content-elem {
+  margin-top: var(--abstand-element);
+}

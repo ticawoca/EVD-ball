@@ -1,0 +1,37 @@
+/*
+ * Sprunglink "Zum Inhalt springen"
+ *
+ * Wer mit der Tastatur navigiert, muss sonst auf jeder Seite durch Logo,
+ * Hauptnavigation und Sprachumschalter tabben, bevor der Inhalt kommt - auf
+ * jeder Seite dieselben Stationen. Der Sprunglink ueberspringt das in einem
+ * Schritt. WCAG 2.4.1 "Bypass Blocks".
+ *
+ * Er ist ausserhalb des Sichtfelds geparkt statt mit display:none versteckt:
+ * Was nicht angezeigt wird, kann auch keinen Fokus bekommen. Mit dem Fokus
+ * springt er an seinen Platz oben links.
+ *
+ * :focus und nicht :focus-visible - der Link ist ohnehin nur per Tastatur
+ * erreichbar, und aeltere Browser kennen :focus-visible nicht.
+ */
+.sprunglink {
+	position: absolute;
+	left: -10000px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	z-index: 1000;
+	
+	&:focus {
+		left: 1rem;
+		top: 1rem;
+		width: auto;
+		height: auto;
+		overflow: visible;
+		padding: 0.8rem 1.4rem;
+		background-color: var(--color-bg);
+		color: var(--color-text);
+		text-decoration: none;
+		outline: 3px solid var(--color-fokus);
+	}
+}

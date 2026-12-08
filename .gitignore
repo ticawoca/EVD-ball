@@ -1,0 +1,107 @@
+# =====================================================================
+#  macOS / Editor
+# =====================================================================
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+.idea/
+.nova/
+
+#  Claude-Code-Einstellungen: bleiben lokal, damit sie nicht in jedes
+#  Projekt mitwandern, das aus diesem Kit kopiert wird.
+/.claude/
+
+# =====================================================================
+#  Zugangsdaten — gehoeren in den Passwortmanager, nicht ins Repo
+# =====================================================================
+#  config.php enthaelt dbPass, userAuthSalt und tableSalt. Die beiden
+#  Salts sind keine Konfiguration, sondern gehoeren zum Datenbestand:
+#  bei einer bestehenden Datenbank muessen exakt die urspruenglichen
+#  Werte eingetragen sein, sonst kann sich niemand mehr anmelden.
+#  Als Dokumentation dient config-example.php mit Platzhaltern.
+/site/config.php
+/site/config-dev.php
+/site/config-local.php
+
+# =====================================================================
+#  ProcessWire-Laufzeitordner — entstehen im Betrieb neu
+# =====================================================================
+#  Die .htaccess je Ordner bleibt per Negation drin: sie sperrt den
+#  Web-Zugriff und muss in jedem Checkout vorhanden sein.
+
+/site/assets/backups/*
+!/site/assets/backups/.htaccess
+
+/site/assets/cache/*
+!/site/assets/cache/.htaccess
+
+/site/assets/logs/*
+!/site/assets/logs/.htaccess
+
+/site/assets/sessions/*
+!/site/assets/sessions/.htaccess
+
+#  ProCache haengt an seinen Cache-Ordner einen zufaelligen Namensteil:
+#  site/assets/ProCache-ffedb90f9c09968699003ce64933c3/. Ein Muster ohne
+#  Stern trifft ihn deshalb nicht. Aeltere Fassungen nutzen site/assets/pwpc.
+/site/assets/ProCache*/
+/site/assets/pwpc
+
+# =====================================================================
+#  Berechnete Bildvarianten — erzeugt der ImageSizer bei Bedarf neu
+# =====================================================================
+#  Muster: name.1000x0.jpg, name.0x260.webp, name.400x400-suffix.png
+#  Die Originaldateien (name.jpg) bleiben versioniert.
+/site/assets/files/*/*.[0-9]*x[0-9]*.jpg
+/site/assets/files/*/*.[0-9]*x[0-9]*.jpeg
+/site/assets/files/*/*.[0-9]*x[0-9]*.png
+/site/assets/files/*/*.[0-9]*x[0-9]*.gif
+/site/assets/files/*/*.[0-9]*x[0-9]*.webp
+
+# =====================================================================
+#  Sicherungskopien, die ProcessWireUpgrade beim Modul-Update anlegt
+# =====================================================================
+/site/modules/.*/
+
+# =====================================================================
+#  Site-Profil-Schnappschuesse
+# =====================================================================
+#  ZIP-Dateien sind Binaerdaten: Git kann zwischen zwei Fassungen keine
+#  Unterschiede speichern, sondern legt jede vollstaendig ab — fuer
+#  immer. Schnappschuesse gehoeren deshalb nicht ins Repo.
+/site-*.zip
+
+# Rollback-Sicherungen des ProcessWire-Upgraders
+#
+# Beim Core-Upgrade benennt ProcessWireUpgrade den alten Stand um, statt
+# ihn zu loeschen: wire/ wird zu .wire-<alteVersion>/, dazu die beiden
+# Dateien im Wurzelverzeichnis. Sie sind der Rueckweg, falls das Upgrade
+# Aerger macht — und gehoeren nicht ins Repo, das den aktuellen Core
+# ohnehin versioniert.
+/.wire-*/
+/.index-*.php
+/.htaccess-*
+
+# =====================================================================
+#  Hilfsskripte aus werkzeuge/, die zum Laufen im Wurzelverzeichnis
+#  liegen muessen
+# =====================================================================
+#  Sie gehoeren dem Kit und werden nur voruebergehend in ein Projekt
+#  kopiert. Im Kit selbst greift die Regel nicht, dort liegen sie unter
+#  werkzeuge/ — der Schraegstrich vorn meint nur das Wurzelverzeichnis.
+#  load_database.php traegt dann echte Zugangsdaten, daneben liegen die
+#  SQL-Datei und die Hilfsdateien des Imports (<datei>_filepointer,
+#  <datei>_error).
+/bildvarianten-loeschen.php
+/load_database.php
+/phpversion.php
+/*.sql
+/*_filepointer
+/*_error
+
+#  Pruefstaende aus werkzeuge/pruefung/: als _pruefung/ ins Projekt kopiert,
+#  mit Einstellungen und aufgenommenem HTML je Stand (viele MB)
+/_pruefung/

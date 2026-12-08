@@ -1,0 +1,90 @@
+@use "../werkzeuge/fontutils";
+@use "../werkzeuge/breakpoints";
+
+// ===========================================================================
+//  Bilder im Inhalt
+//
+//  Textfeld-Bilder: der Editor setzt align_left / align_right /
+//  align_center ans <img>; hat das Bild eine Bildunterschrift, steht die
+//  Klasse am umgebenden <figure>. Beide Fälle verhalten sich gleich.
+//
+//  Die Galerie gibt ihre Kacheln ebenfalls als <figure> aus
+//  (figure.thumbnail) — die Regeln hier lassen sie aus, sie bringt ihre
+//  eigenen mit.
+// ===========================================================================
+
+
+// Rundung | Wert in einstellungen/_design.scss unter $formen, 0 = eckig.
+// .column-image: Baustein "Bild" und das Bild im CTA.
+.column-image img,
+img.align_left,
+img.align_right,
+img.align_center,
+figure:not(.thumbnail) img {
+	border-radius: var(--radius-bild);
+}
+
+
+// Bild mit Bildunterschrift. display: table macht die Unterschrift
+// (display: table-caption) genau so breit wie das Bild.
+figure:not(.thumbnail) {
+	margin: 0;
+	display: table;
+
+	img {
+		display: block;
+		width: 100%;
+	}
+}
+
+
+// Ausrichtung — für <img> und <figure> dieselben Regeln
+img,
+figure:not(.thumbnail) {
+
+	&.align_right {
+		float: right;
+		margin: 0 0 var(--abstand-bild-text) var(--abstand-bild-text);
+	}
+
+	&.align_left {
+		float: left;
+		margin: 0 var(--abstand-bild-text) var(--abstand-bild-text) 0;
+	}
+
+	&.align_right,
+	&.align_left {
+		&:not(:first-child) {
+			margin-top: var(--abstand-bild-text);
+		}
+
+		// Umflossene Bilder lassen dem Text auf schmaleren Schirmen Platz
+		@include breakpoints.bis(1400) {
+			max-width: 60%;
+			height: auto;
+		}
+
+		@include breakpoints.bis(900) {
+			max-width: 50%;
+		}
+	}
+
+	&.align_center {
+		width: 100%;
+		height: auto;
+		margin-bottom: var(--abstand-bild-text);
+
+		&:not(:first-child) {
+			margin-top: var(--abstand-bild-text);
+		}
+	}
+}
+
+
+figcaption {
+	display: table-caption;
+	caption-side: bottom;
+	color: var(--color-grey);
+	margin-top: 8px;
+	@include fontutils.schrift("klein");
+}

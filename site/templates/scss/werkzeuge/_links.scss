@@ -1,0 +1,47 @@
+// ===========================================================================
+//  Links im Text
+//
+//  @include links.textlink;         — im Block, dessen Links so aussehen
+//                                     sollen (Fließtext, Team ...)
+//  @include links.textlink-footer;  — Variante für den Footer
+//
+//  Das CSS entsteht genau dort, wo das Mixin steht.
+//
+//  Unterstrichen in Textfarbe; beim Überfahren hinterlegt mit den Rollen
+//  hover / bg-hover der Fläche aus einstellungen/_design.scss.
+//
+//  Buttons (a.button) sind ausgenommen — sie haben ihr eigenes Aussehen
+//  (module/seite/buttons/_buttons.scss), das Hover hier färbte sie sonst
+//  um.
+// ===========================================================================
+
+@mixin textlink {
+	a:not(.button) {
+		text-decoration: underline;
+		text-underline-position: under;
+		text-decoration-thickness: from-font;
+		color: var(--color-text);
+		transition: var(--transition);
+
+		&:hover {
+			text-decoration-color: var(--color-bg-hover);
+			background-color: var(--color-bg-hover);
+			color: var(--color-hover);
+		}
+	}
+}
+
+// Links im Footer: ohne Unterstreichung, beim Überfahren hinterlegt —
+// Adresse und Footer-Navi (übernommen aus BAU-raum-bauer)
+@mixin textlink-footer {
+	a:not(.button) {
+		text-decoration: none;
+		color: var(--color-text);
+		transition: var(--transition);
+
+		&:hover {
+			background-color: var(--color-bg-hover);
+			color: var(--color-hover);
+		}
+	}
+}

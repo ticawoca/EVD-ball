@@ -1,0 +1,33 @@
+// Dieser Baustein bringt kein eigenes Aussehen mit — er stellt nur die
+// beiden Spalten bereit, den Inhalt liefern andere Bausteine.
+//
+// Die eine Zeile hier ist trotzdem nötig: Sie sagt, dass dieser Baustein
+// das Spaltenlayout braucht. Ohne sie würde .two-columns aus dem CSS
+// verschwinden, sobald Akkordeon und CTA entfernt sind — und dieser
+// Baustein stünde ohne Layout da.
+@use "../../_basis/spalten";
+
+
+// ---------------------------------------------------------------------
+// Aufteilung 2 : 1 und 1 : 2 (konfiguration.php, 'aufteilungen')
+//
+// Nur nebeneinander, also über dem Umbruch von 900 px aus _spalten.scss.
+// Darunter stehen die Spalten wie bisher untereinander.
+//
+// Die schmale Spalte trägt die Klasse .schmal — für eigenes Styling im
+// Projekt, z. B. Listen mit Trennlinien. Das Kit selbst gestaltet sie
+// nicht anders.
+// ---------------------------------------------------------------------
+
+@media (min-width: 901px) {
+  .two-columns.aufteilung-2-1,
+  .two-columns.aufteilung-1-2 {
+    .column {
+      width: calc((100% - var(--column-abstand)) * 2 / 3);
+    }
+
+    .column.schmal {
+      width: calc((100% - var(--column-abstand)) / 3);
+    }
+  }
+}

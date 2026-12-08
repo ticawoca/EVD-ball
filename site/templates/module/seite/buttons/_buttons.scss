@@ -1,0 +1,41 @@
+@use "../../../scss/werkzeuge/fontutils";
+@use "../../../scss/werkzeuge/breakpoints";
+
+// Vordefiniertes CSS für Buttons | änderbar/löschbar
+.button, button[type=submit] {
+  position: relative;
+  margin: 0;
+  display: inline-block;
+  border: none;
+  user-select: none;
+  cursor: pointer;
+  text-align: left;
+  background-color: var(--color-button-bg);
+  color: var(--color-button);
+  padding: 7px 11px;
+  border-radius: var(--radius-button);
+  text-decoration: none;
+  transition: var(--transition);
+  
+  @include fontutils.schrift("button");
+  
+  @include breakpoints.bis(450) {
+    display: block;
+  }
+  
+  &:hover {
+    background-color: var(--color-button-bg-hover);
+    color: var(--color-button-hover);
+  }
+}
+
+// Fokus bei Tastaturbedienung — Farbe aus der Rolle "fokus", die jede
+// Fläche selbst setzen kann (hell auf dunklen Flächen)
+body.user-is-tabbing {
+  .button, button[type=submit] {
+    &:focus {
+      outline: 3px solid var(--color-fokus);
+      outline-offset: 2px;
+    }
+  }
+}

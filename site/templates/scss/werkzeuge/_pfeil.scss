@@ -1,0 +1,18 @@
+// ===========================================================================
+//  Pfeil eines Bausteins als Maske
+//
+//  mask: pfeil.maske(konfiguration.$news) center / contain no-repeat;
+//
+//  Übergeben wird die Konfiguration des Bausteins (scss/erzeugt/
+//  _konfiguration.scss). Steht dort unter 'pfeil' eine Datei, gilt sie,
+//  sonst $pfeil aus einstellungen/_design.scss.
+// ===========================================================================
+
+@use "sass:map";
+@use "../einstellungen/design";
+
+@function maske($konfiguration) {
+	$datei: map.get($konfiguration, "pfeil") or design.$pfeil;
+	// Pfad relativ zum fertigen Stylesheet in min/
+	@return url("../img/#{$datei}");
+}

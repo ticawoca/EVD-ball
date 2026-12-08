@@ -1,0 +1,42 @@
+{
+    "file": "site\/modules\/FormBuilder\/FormBuilderProcessor.php",
+    "textdomain": "site--modules--formbuilder--formbuilderprocessor-php",
+    "translations": {
+        "5a5933bf1becf9eedace9b1e6c5f1193": {
+            "text": "Vielen Dank, Ihre Nachricht ist bei uns angekommen."
+        },
+        "5674b48e3a208727c8a2290c744e487b": {
+            "text": "Ihre Nachricht wurde noch nicht gesendet. Bitte pr\u00fcfen Sie die markierten Felder."
+        },
+        "15c25de1b9b155a580ecae82d211d055": {
+            "text": "Dieses Formular wurde bereits gesendet."
+        },
+        "b4c4d5a034747efdad4a5849002b7b47": {
+            "text": "Das Formular konnte nicht gesendet werden. Bitte versuchen Sie es noch einmal."
+        },
+        "a03a4afd6dc4a0aa7dbd39fa08981d74": {
+            "text": "Die Sitzung ist abgelaufen. Bitte senden Sie das Formular noch einmal."
+        },
+        "ed8687d3fa857268e4096eba0fed9fe2": {
+            "text": "Ihre Nachricht wurde vom Spamschutz zur\u00fcckgehalten."
+        },
+        "8d5e5500e5267ada7e581d5da1d942a7": {
+            "text": "Diese Formularseite gibt es nicht."
+        },
+        "71444089fdd9efe7c4bcaa8fba12dee8": {
+            "text": "Das Formular ist derzeit nicht verf\u00fcgbar."
+        },
+        "ee4fea90aebd53a6ff5271fc062d4e88": {
+            "text": "Dieses Formular ist f\u00fcr Sie nicht verf\u00fcgbar."
+        },
+        "761f9f42dfa769eee4d92d1b9cbe3827": {
+            "text": "Dieses Formular ist derzeit nicht verf\u00fcgbar."
+        },
+        "1dee5691871db4252b167d6f7624d27c": {
+            "text": "Ihre Nachricht konnte m\u00f6glicherweise nicht zugestellt werden. Bitte kontaktieren Sie uns telefonisch oder per E-Mail."
+        },
+        "a84034c8b321d38f2d543cb16f2f0c24": {
+            "text": "Vielen Dank, Ihre Nachricht ist bei uns angekommen."
+        }
+    }
+}

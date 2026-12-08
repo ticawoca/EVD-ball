@@ -1,0 +1,64 @@
+// ===========================================================================
+//  Knopf "nach oben" — erscheint, sobald weit genug gescrollt ist
+//
+//  Farben und Rundung sind die des Buttons aus einstellungen/_design.scss
+//  (Rollen button-bg, button, button-bg-hover, button-hover; "radius-
+//  button"). Der Pfeil ist eine Maske und nimmt die Schriftfarbe an.
+//  Der Knopf hat keinen sichtbaren Text, nur aria-label (body-ende.php).
+// ===========================================================================
+
+@use "../../../scss/einstellungen/design";
+@use "../../../scss/erzeugt/konfiguration";
+@use "../../../scss/werkzeuge/pfeil";
+
+// Größe und Abstand zum Fensterrand
+$-groesse: 35px;
+$-abstand-unten: 20px;
+$-abstand-rechts: 30px;
+
+.back-to-top {
+  position: fixed;
+  bottom: $-abstand-unten;
+  right: $-abstand-rechts;
+  z-index: 99;
+  width: $-groesse;
+  height: $-groesse;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-button);
+  background-color: var(--color-button-bg);
+  color: var(--color-button);
+  cursor: pointer;
+
+  // Verborgen, bis das Skript .is-visible setzt
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease, visibility 0s 200ms, background-color 150ms ease, color 150ms ease;
+
+  &.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 200ms ease, background-color 150ms ease, color 150ms ease;
+  }
+
+  // Der Pfeil ('pfeil' in konfiguration.php, sonst $pfeil),
+  // nach oben gedreht
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: currentColor;
+    mask: pfeil.maske(konfiguration.$scroll-to-top) center / 50% no-repeat;
+    transform: rotate(-90deg);
+  }
+
+  &:hover {
+    background-color: var(--color-button-bg-hover);
+    color: var(--color-button-hover);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--color-fokus);
+    outline-offset: 2px;
+  }
+}

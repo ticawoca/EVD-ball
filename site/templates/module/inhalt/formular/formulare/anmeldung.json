@@ -1,0 +1,262 @@
+{
+    "required": false,
+    "columnWidth": 0,
+    "roles": {
+        "form-submit": [
+            "guest"
+        ],
+        "form-list": [],
+        "form-edit": [],
+        "form-delete": [],
+        "entries-list": [],
+        "entries-edit": [],
+        "entries-delete": [],
+        "entries-page": [],
+        "entries-resend": []
+    },
+    "flags": 512,
+    "pluginActions": [],
+    "framework": "Basic",
+    "submitText": "Verbindlich anmelden",
+    "successMessage": "Vielen Dank für Ihre Anmeldung!",
+    "errorMessage": "Bitte prüfen Sie Ihre Angaben.",
+    "emailSubject": "Neue Anmeldung zum Dekanatsball",
+    "responderSubject": "",
+    "saveFlags": 35,
+    "honeypot": [
+        "website"
+    ],
+    "emailTo": "bettina.castell-ruedenhausen@elkb.de",
+    "emailFrom": "email",
+    "emailFrom2": "",
+    "responderTo": "",
+    "responderFrom": "",
+    "responderBody": "",
+    "listFields": [
+        "vorname",
+        "nachname",
+        "email",
+        "anzahl",
+        "gemeinde",
+        "warteliste",
+        "bezahlt"
+    ],
+    "allowPreset": 0,
+    "skipSessionKey": 0,
+    "useCookies": 0,
+    "partialEntryDays": 14,
+    "spamEntryDays": 7,
+    "mobilePx": 0,
+    "frBasic_noLoad": [],
+    "frBasic_cssURL": "/site/modules/FormBuilder/frameworks/basic/main.css",
+    "frBasic_itemContent": [
+        "description",
+        "out",
+        "error",
+        "notes"
+    ],
+    "spamFlags": 0,
+    "entryDays": 0,
+    "spamWords": [],
+    "spamTimer": 3,
+    "children": {
+        "angaben": {
+            "type": "Fieldset",
+            "label": "Ihre Angaben",
+            "required": false,
+            "columnWidth": 100,
+            "children": {
+                "vorname": {
+                    "type": "Text",
+                    "label": "Vorname",
+                    "required": 1,
+                    "columnWidth": 50,
+                    "maxlength": 2048,
+                    "requiredAttr": 1,
+                    "autocomplete": "given-name"
+                },
+                "nachname": {
+                    "type": "Text",
+                    "label": "Nachname",
+                    "required": 1,
+                    "columnWidth": 50,
+                    "maxlength": 2048,
+                    "requiredAttr": 1,
+                    "autocomplete": "family-name"
+                },
+                "email": {
+                    "type": "Email",
+                    "label": "E-Mail-Adresse",
+                    "required": 1,
+                    "requiredAttr": 1,
+                    "columnWidth": 100,
+                    "maxlength": 512,
+                    "notes": "Hierhin schicken wir die Bestätigung mit den Zahlungsdaten."
+                },
+                "telefon": {
+                    "type": "Text",
+                    "label": "Telefon (freiwillig)",
+                    "required": 0,
+                    "columnWidth": 50,
+                    "maxlength": 2048
+                },
+                "gemeinde": {
+                    "type": "Select",
+                    "label": "Kirchengemeinde (freiwillig)",
+                    "required": false,
+                    "columnWidth": 50,
+                    "options": "=Bitte wählen\nAu\nEching\nErding\nFreising\nMarkt Schwaben\nMoosburg\nNeufahrn – Hallbergmoos\nOberallershausen\nPoing\nTaufkirchen – Dorfen\nAndere Gemeinde\nKeine Angabe"
+                }
+            }
+        },
+        "karten": {
+            "type": "Fieldset",
+            "label": "Karten",
+            "required": false,
+            "columnWidth": 100,
+            "children": {
+                "anzahl": {
+                    "type": "Select",
+                    "label": "Anzahl der Karten",
+                    "required": 1,
+                    "columnWidth": 100,
+                    "options": "1\n2\n3\n4\n5\n6\n7\n8",
+                    "defaultValue": "1",
+                    "notes": "Bis zu 8 Karten pro Anmeldung, je 40 €. Für jede weitere Person erscheint ein Feld für ihren Namen."
+                },
+                "person_2": {
+                    "type": "Text",
+                    "label": "Vor- und Nachname der 2. Person",
+                    "required": 0,
+                    "columnWidth": 100,
+                    "maxlength": 2048,
+                    "showIf": "anzahl>=2",
+                    "requiredIf": "anzahl>=2",
+                    "notes": "Kommt auf die Gästeliste."
+                },
+                "person_3": {
+                    "type": "Text",
+                    "label": "Vor- und Nachname der 3. Person",
+                    "required": 0,
+                    "columnWidth": 100,
+                    "maxlength": 2048,
+                    "showIf": "anzahl>=3",
+                    "requiredIf": "anzahl>=3",
+                    "notes": "Kommt auf die Gästeliste."
+                },
+                "person_4": {
+                    "type": "Text",
+                    "label": "Vor- und Nachname der 4. Person",
+                    "required": 0,
+                    "columnWidth": 100,
+                    "maxlength": 2048,
+                    "showIf": "anzahl>=4",
+                    "requiredIf": "anzahl>=4",
+                    "notes": "Kommt auf die Gästeliste."
+                },
+                "person_5": {
+                    "type": "Text",
+                    "label": "Vor- und Nachname der 5. Person",
+                    "required": 0,
+                    "columnWidth": 100,
+                    "maxlength": 2048,
+                    "showIf": "anzahl>=5",
+                    "requiredIf": "anzahl>=5",
+                    "notes": "Kommt auf die Gästeliste."
+                },
+                "person_6": {
+                    "type": "Text",
+                    "label": "Vor- und Nachname der 6. Person",
+                    "required": 0,
+                    "columnWidth": 100,
+                    "maxlength": 2048,
+                    "showIf": "anzahl>=6",
+                    "requiredIf": "anzahl>=6",
+                    "notes": "Kommt auf die Gästeliste."
+                },
+                "person_7": {
+                    "type": "Text",
+                    "label": "Vor- und Nachname der 7. Person",
+                    "required": 0,
+                    "columnWidth": 100,
+                    "maxlength": 2048,
+                    "showIf": "anzahl>=7",
+                    "requiredIf": "anzahl>=7",
+                    "notes": "Kommt auf die Gästeliste."
+                },
+                "person_8": {
+                    "type": "Text",
+                    "label": "Vor- und Nachname der 8. Person",
+                    "required": 0,
+                    "columnWidth": 100,
+                    "maxlength": 2048,
+                    "showIf": "anzahl>=8",
+                    "requiredIf": "anzahl>=8",
+                    "notes": "Kommt auf die Gästeliste."
+                }
+            }
+        },
+        "wuensche": {
+            "type": "Fieldset",
+            "label": "Wünsche",
+            "required": false,
+            "columnWidth": 100,
+            "children": {
+                "tischwunsch": {
+                    "type": "Text",
+                    "label": "Tischwunsch (freiwillig)",
+                    "required": 0,
+                    "columnWidth": 100,
+                    "maxlength": 2048,
+                    "notes": "Mit wem möchten Sie gern an einem Tisch sitzen?"
+                },
+                "bemerkung": {
+                    "type": "Textarea",
+                    "label": "Bemerkung (freiwillig)",
+                    "required": false,
+                    "columnWidth": 100,
+                    "maxlength": 4000,
+                    "rows": 3
+                }
+            }
+        },
+        "website": {
+            "type": "Text",
+            "label": "Website",
+            "required": 0,
+            "columnWidth": 100,
+            "maxlength": 2048
+        },
+        "datenschutz": {
+            "type": "Checkbox",
+            "label": "Ich bin einverstanden, dass meine Angaben und die meiner Begleitpersonen zur Organisation des Balls gespeichert werden.",
+            "required": 1,
+            "columnWidth": 100,
+            "checkedValue": "1",
+            "notes": "Mehr dazu in der [Datenschutzerklärung des Dekanats](https://www.dekanat-freising.de/vkdatenschutz)."
+        },
+        "intern": {
+            "type": "Fieldset",
+            "label": "Nur intern (im Frontend unsichtbar)",
+            "required": false,
+            "columnWidth": 100,
+            "description": "Haken „Warteliste“ entfernen = Gast rückt nach und bekommt die Zahlungsdaten per E-Mail. Haken „Bezahlt“ setzen = Bestätigung per E-Mail.",
+            "children": {
+                "warteliste": {
+                    "type": "Checkbox",
+                    "label": "Warteliste",
+                    "required": false,
+                    "columnWidth": 50,
+                    "checkedValue": "1"
+                },
+                "bezahlt": {
+                    "type": "Checkbox",
+                    "label": "Bezahlt",
+                    "required": false,
+                    "columnWidth": 50,
+                    "checkedValue": "1"
+                }
+            }
+        }
+    }
+}

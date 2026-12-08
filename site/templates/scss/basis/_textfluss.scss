@@ -1,0 +1,64 @@
+// ===========================================================================
+//  Abstände im Textfluss — Überschriften, Absätze, Listen, Tabellen
+//
+//  Eingebunden von master.scss und editor.scss: Der Editor zeigt so
+//  dieselben Abstände wie die Seite.
+//
+//  Ein Abstand entsteht immer am FOLGENDEN Element, nie am vorigen. So
+//  addiert sich nichts, und das erste Element eines Blocks steht bündig
+//  oben. Die Werte sind Rollen aus $abstaende in
+//  einstellungen/_design.scss (text-gross, text-mittel, text-klein,
+//  ueberschrift-raster).
+//
+//  Alle Regeln haben dieselbe Spezifität. Passen zwei, gilt die spätere —
+//  die Reihenfolge hier ist also Teil der Regel.
+// ===========================================================================
+
+h1, h2, h3, h4, h5, h6, p, table {
+	margin: 0;
+}
+
+ul, ol {
+	padding: 0 0 0 1px;
+	margin: 0;
+}
+
+// Nach Überschriften: zum Absatz mittel, zu allem anderen groß
+:is(h1, h2, h3, h4, h5, h6) + :is(h1, h2, h3, h4, h5, h6, ul, ol, table, form) {
+	margin-top: var(--abstand-text-gross);
+}
+
+:is(h1, h2, h3, h4, h5, h6) + p {
+	margin-top: var(--abstand-text-mittel);
+}
+
+// Nach Absätzen und Tabellen: zur Überschrift groß, sonst klein
+:is(p, table) + :is(h1, h2, h3, h4, h5, h6) {
+	margin-top: var(--abstand-text-gross);
+}
+
+:is(p, table) + :is(p, ul, ol, table, form) {
+	margin-top: var(--abstand-text-klein);
+}
+
+// Nach Listen: groß
+:is(ul, ol) + :is(h1, h2, h3, h4, h5, h6, p) {
+	margin-top: var(--abstand-text-gross);
+}
+
+// Blöcke mit der Klasse "margin": die Inhalte der Bausteine unter ihrer
+// Überschrift (Galerie, News, Teaser, Leistungen, Karte, YouTube, Zwei
+// Spalten, Akkordeon, Team, Stellen). Einstellbar in _design.scss,
+// $abstaende "ueberschrift-raster".
+// Im Kit kommt davon nur einer vor: die Überschrift des Bausteins, dann
+// sein Raster. Die übrigen Kombinationen sind für eigene Inhalte da.
+.margin + .margin,
+.margin + :is(h1, h2, h3, h4, h5, h6, p, ul, ol, table),
+:is(h1, h2, h3, h4, h5, h6, p, table, ul, ol) + .margin {
+	margin-top: var(--abstand-ueberschrift-raster);
+}
+
+// Links im Fließtext laufen mit der Zeile
+p a, table a {
+	display: inline;
+}

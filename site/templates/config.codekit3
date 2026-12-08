@@ -1,0 +1,5680 @@
+{
+  "AAInfo" : "This is a CodeKit 3 project config file. EDITING THIS FILE IS A POOR LIFE DECISION. Doing so may cause CodeKit to crash and\/or corrupt your project. Several critical values in this file are 64-bit integers, which JavaScript JSON parsers do not support because JavaScript cannot handle 64-bit integers. These values will be corrupted if the file is parsed with JavaScript. This file is not backwards-compatible with CodeKit 1 or 2. For details, see https:\/\/codekitapp.com\/",
+  "buildSteps" : [
+    {
+      "name" : "Process All Remaining Files and Folders",
+      "stepType" : 1,
+      "uuidString" : "49B6E0D0-AA51-4723-8F73-82D7F5782EBE"
+    }
+  ],
+  "creatorBuild" : "36870",
+  "files" : {
+    "\/_controller.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/_controller.php",
+      "oF" : 0
+    },
+    "\/_functions.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 1,
+      "oAP" : "\/_functions.php",
+      "oF" : 0
+    },
+    "\/.htaccess" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/.htaccess",
+      "oF" : 0
+    },
+    "\/admin.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/admin.php",
+      "oF" : 0
+    },
+    "\/contentmatrix.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/contentmatrix.php",
+      "oF" : 0
+    },
+    "\/fonts\/alegreya-latin-400-italic.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/fonts\/alegreya-latin-400-italic.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/alegreya-latin-400-normal.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/fonts\/alegreya-latin-400-normal.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/alegreya-latin-700-normal.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/fonts\/alegreya-latin-700-normal.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/alegreya-sans-latin-400-normal.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/fonts\/alegreya-sans-latin-400-normal.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/alegreya-sans-latin-500-normal.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/fonts\/alegreya-sans-latin-500-normal.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/alegreya-sans-latin-700-normal.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/fonts\/alegreya-sans-latin-700-normal.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/parisienne-latin-400-normal.woff2" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/fonts\/parisienne-latin-400-normal.woff2",
+      "oF" : 0
+    },
+    "\/fonts\/vorladen.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/fonts\/vorladen.php",
+      "oF" : 0
+    },
+    "\/footer.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/footer.php",
+      "oF" : 0
+    },
+    "\/form-builder.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/form-builder.php",
+      "oF" : 0
+    },
+    "\/head.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/head.php",
+      "oF" : 0
+    },
+    "\/header.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/header.php",
+      "oF" : 0
+    },
+    "\/img\/cagey-strings.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/img\/cagey-strings.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/img\/logo-dunkel.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/img\/logo-dunkel.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/img\/logo-negativ.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/img\/logo-negativ.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/img\/logo.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/img\/logo.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/img\/og-dekanatsball.png" : {
+      "ft" : 32768,
+      "iS" : 528146,
+      "oA" : 0,
+      "oAP" : "\/img\/og-dekanatsball.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/img\/pfeil-basic.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/img\/pfeil-basic.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/img\/pfeil-rechts.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/img\/pfeil-rechts.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/js\/gallery.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/min\/gallery.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/js\/glightbox-bundle.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 2,
+      "oAP" : "\/min\/glightbox-bundle.js",
+      "oF" : 1,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/js\/keyvisual-swiper.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/min\/keyvisual-swiper.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/js\/navigation.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/min\/navigation.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/js\/script.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/min\/script.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/js\/swiper-bundle.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 2,
+      "oAP" : "\/min\/swiper-bundle.js",
+      "oF" : 1,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/matrix.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/matrix.php",
+      "oF" : 0
+    },
+    "\/min" : {
+      "ft" : 65536,
+      "oA" : 1,
+      "oAP" : "\/min",
+      "oF" : 0
+    },
+    "\/module\/_basis\/_einbettung.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/_basis\/_spalten.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/_basis\/admin-editor.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/admin-editor.js",
+      "oF" : 1,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/module\/_basis\/admin-hanna.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/admin-hanna.js",
+      "oF" : 1,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/module\/_basis\/admin-spalten.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/admin-spalten.js",
+      "oF" : 1,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/module\/_basis\/admin-tastatur.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/admin-tastatur.js",
+      "oF" : 1,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/module\/_basis\/admin-werkzeuge.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/admin-werkzeuge.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/admin.css" : {
+      "aP" : 1,
+      "ci" : 0,
+      "co" : 0,
+      "ft" : 16,
+      "ma" : 0,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/admin-min.css",
+      "oF" : 1,
+      "pg" : 0
+    },
+    "\/module\/_basis\/bausteine.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/bausteine.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/beispiel-bilder\/arbeit-baustelle.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/arbeit-baustelle.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/arbeit-fabrik.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/arbeit-fabrik.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/arbeit-labor.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/arbeit-labor.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/buero-laptop.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/buero-laptop.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/buero-planung.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/buero-planung.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/buero-team.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/buero-team.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/gebaeude-fassade.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/gebaeude-fassade.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/gemeinschaft-freunde.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/gemeinschaft-freunde.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/gemeinschaft-weg.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/gemeinschaft-weg.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/icon-gespraech.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/icon-gespraech.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/_basis\/beispiel-bilder\/icon-idee.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/icon-idee.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/_basis\/beispiel-bilder\/icon-werkzeug.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/icon-werkzeug.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/_basis\/beispiel-bilder\/maschine-mechanik.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/maschine-mechanik.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/maschine-rad.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/maschine-rad.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/natur-gemeinschaft.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/natur-gemeinschaft.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiel-bilder\/natur-wasser.jpg" : {
+      "ft" : 16384,
+      "iS" : 0,
+      "jF" : 0,
+      "oA" : 0,
+      "oAP" : "\/module\/_basis\/beispiel-bilder\/natur-wasser.jpg",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
+    "\/module\/_basis\/beispiele.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/beispiele.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/combo-aufraeumen.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/combo-aufraeumen.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/combo-plaetze.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/combo-plaetze.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/editor.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/editor.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/funktionen.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/funktionen.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/hanna-dialog.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/hanna-dialog.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/hintergrund.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/hintergrund.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/AdminThemeUikit.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/AdminThemeUikit.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/FieldtypeCombo.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/FieldtypeCombo.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/FieldtypeOptions.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/FieldtypeOptions.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/FieldtypeRepeater.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/FieldtypeRepeater.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/FieldtypeRepeaterMatrix.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/FieldtypeRepeaterMatrix.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/FileValidatorSvgSanitizer.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/FileValidatorSvgSanitizer.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ImportPagesCSV.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ImportPagesCSV.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/InputfieldCombo.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/InputfieldCombo.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/InputfieldIcon.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/InputfieldIcon.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/InputfieldPage.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/InputfieldPage.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/InputfieldPageAutocomplete.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/InputfieldPageAutocomplete.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/InputfieldTextTags.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/InputfieldTextTags.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/InputfieldTinyMCE.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/InputfieldTinyMCE.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/InputfieldToggle.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/InputfieldToggle.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/LanguageSupport.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/LanguageSupport.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/LanguageSupportFields.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/LanguageSupportFields.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/LanguageSupportPageNames.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/LanguageSupportPageNames.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/LanguageTabs.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/LanguageTabs.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/PageFrontEdit.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/PageFrontEdit.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/PagePathHistory.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/PagePathHistory.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/PageRenameOptions.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/PageRenameOptions.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessDatabaseBackups.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessDatabaseBackups.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessJumplinks.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessJumplinks.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessLogger.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessLogger.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessPageClone.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessPageClone.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessPageEditLink.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessPageEditLink.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessPageList.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessPageList.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessPageListerPro.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessPageListerPro.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessPageSearch.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessPageSearch.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessPermission.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessPermission.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessProfile.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessProfile.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessRecentPages.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessRecentPages.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessUser.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessUser.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/ProcessWireUpgrade.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/ProcessWireUpgrade.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/TextformatterHannaCode.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/TextformatterHannaCode.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/TextformatterNewlineBR.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/TextformatterNewlineBR.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/TracyDebugger.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/TracyDebugger.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/module-einstellungen\/WireMailSmtp.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/module-einstellungen\/WireMailSmtp.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/rechte.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/rechte.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/seiten.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/seiten.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/sprache.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/sprache.php",
+      "oF" : 0
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--formbuilder--formbuilderprocessor-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--formbuilder--formbuilderprocessor-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--formbuilder--formbuilderprocessorspam-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--formbuilder--formbuilderprocessorspam-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--formbuilder--processformbuilder-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--formbuilder--processformbuilder-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--formbuilder--processformbuilderentries-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--formbuilder--processformbuilderentries-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--processjumplinks--processjumplinks-module-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--processjumplinks--processjumplinks-module-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--processpagelisterpro--listerproactions-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--processpagelisterpro--listerproactions-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--processpagelisterpro--listerproconfig-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--processpagelisterpro--listerproconfig-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--processpagelisterpro--processpagelisterpro-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--processpagelisterpro--processpagelisterpro-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--processwireupgrade--processwireupgrade-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--processwireupgrade--processwireupgrade-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--processwireupgrade--processwireupgradecheck-config-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--processwireupgrade--processwireupgradecheck-config-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/site--modules--processwireupgrade--processwireupgradecheck-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/site--modules--processwireupgrade--processwireupgradecheck-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/VERSION" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/sprachpaket\/VERSION",
+      "oF" : 0
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--admin-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--admin-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--admintheme-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--admintheme-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--adminthemeframework-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--adminthemeframework-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--field-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--field-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--fieldgroups-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--fieldgroups-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--fields-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--fields-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--fieldselectorinfo-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--fieldselectorinfo-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--fieldstabletools-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--fieldstabletools-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--fieldtype-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--fieldtype-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--fieldtypemulti-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--fieldtypemulti-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--filecompiler-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--filecompiler-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--filecompilermodule-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--filecompilermodule-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--filevalidatormodule-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--filevalidatormodule-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--functions-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--functions-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--imagesizerengine-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--imagesizerengine-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--imagesizerenginegd-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--imagesizerenginegd-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--inputfield-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--inputfield-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--inputfieldwrapper-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--inputfieldwrapper-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--interfaces-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--interfaces-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--languagefunctions-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--languagefunctions-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--markupqa-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--markupqa-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--modules-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--modules-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--modulesduplicates-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--modulesduplicates-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--modulesinfo-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--modulesinfo-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--modulesinstaller-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--modulesinstaller-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--modulesloader-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--modulesloader-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--notices-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--notices-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--pageimage-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--pageimage-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--pageseditor-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--pageseditor-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--pagesexportimport-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--pagesexportimport-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--pagesnames-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--pagesnames-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--paginatedarray-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--paginatedarray-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--password-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--password-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--permissions-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--permissions-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--process-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--process-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--processcontroller-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--processcontroller-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--processwire-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--processwire-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--sanitizer-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--sanitizer-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--selector-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--selector-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--session-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--session-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--sessioncsrf-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--sessioncsrf-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--tfa-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--tfa-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--wire-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--wire-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--wirecache-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--wirecache-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--wiredatetime-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--wiredatetime-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--wirehttp-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--wirehttp-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--wirenumbertools-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--wirenumbertools-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--wireshutdown-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--wireshutdown-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--wiretexttools-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--wiretexttools-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--core--wireupload-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--core--wireupload-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemedefault--adminthemedefault-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemedefault--adminthemedefault-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemedefault--adminthemedefaulthelpers-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemedefault--adminthemedefaulthelpers-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemedefault--default-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemedefault--default-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemereno--adminthemereno-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemereno--adminthemereno-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemereno--adminthemerenohelpers-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemereno--adminthemerenohelpers-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemereno--debug-inc.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemereno--debug-inc-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemereno--default-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemereno--default-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_footer-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_footer-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_main-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_main-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_masthead-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_masthead-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav--_sidenav-init-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav--_sidenav-init-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav--_sidenav-masthead-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav--_sidenav-masthead-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav--_sidenav-side-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav--_sidenav-side-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav--_sidenav-tree-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav--_sidenav-tree-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav-masthead-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--_sidenav-masthead-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--adminthemeuikit-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--adminthemeuikit-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--adminthemeuikitcss-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--adminthemeuikitcss-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--config-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--config-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--themes--default--ask-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--themes--default--ask-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--themes--default--config-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--themes--default--config-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--themes--default--init-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--admintheme--adminthemeuikit--themes--default--init-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentfilterakismet-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentfilterakismet-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentform-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentform-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentlist-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentlist-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentlistcustom-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentlistcustom-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentnotifications-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentnotifications-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentstars-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--commentstars-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--fieldtypecomments-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--fieldtypecomments-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--inputfieldcommentsadmin-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypecomments--inputfieldcommentsadmin-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypedatetime-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypedatetime-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypedecimal-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypedecimal-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefieldsettabopen-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefieldsettabopen-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefile--config-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefile--config-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefile--fieldtypefile-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefile--fieldtypefile-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefile-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefile-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefloat-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypefloat-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeinteger-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeinteger-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypemodule-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypemodule-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeoptions--fieldtypeoptions-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeoptions--fieldtypeoptions-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeoptions--selectableoptionconfig-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeoptions--selectableoptionconfig-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeoptions--selectableoptionmanager-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeoptions--selectableoptionmanager-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypepage-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypepage-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypepagetable-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypepagetable-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--config-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--config-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--fieldsetpageinstructions-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--fieldsetpageinstructions-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--fieldtypefieldsetpage-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--fieldtypefieldsetpage-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--fieldtyperepeater-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--fieldtyperepeater-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--inputfieldrepeater-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtyperepeater--inputfieldrepeater-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeselector-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeselector-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypetext-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypetext-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypetextareahelper-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypetextareahelper-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypetoggle-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypetoggle-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeurl-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--fieldtype--fieldtypeurl-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--filecompilertags-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--filecompilertags-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--image--imagesizerengineanimatedgif--imagesizerengineanimatedgif-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--image--imagesizerengineanimatedgif--imagesizerengineanimatedgif-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--image--imagesizerengineimagick--imagesizerengineimagick-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--image--imagesizerengineimagick--imagesizerengineimagick-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldasmselect--inputfieldasmselect-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldasmselect--inputfieldasmselect-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldbutton-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldbutton-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldcheckbox--inputfieldcheckbox-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldcheckbox--inputfieldcheckbox-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldcheckbox-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldcheckbox-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldcheckboxes--inputfieldcheckboxes-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldcheckboxes--inputfieldcheckboxes-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldckeditor--inputfieldckeditor-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldckeditor--inputfieldckeditor-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfielddatetime--inputfielddatetime-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfielddatetime--inputfielddatetime-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfielddatetime--types--inputfielddatetimehtml-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfielddatetime--types--inputfielddatetimehtml-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfielddatetime--types--inputfielddatetimeselect-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfielddatetime--types--inputfielddatetimeselect-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfielddatetime--types--inputfielddatetimetext-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfielddatetime--types--inputfielddatetimetext-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldemail-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldemail-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldfieldset-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldfieldset-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldfile--config-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldfile--config-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldfile--inputfieldfile-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldfile--inputfieldfile-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldfloat-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldfloat-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldform-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldform-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldhidden-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldhidden-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldicon--inputfieldicon-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldicon--inputfieldicon-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldimage--config-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldimage--config-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldimage--inputfieldimage-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldimage--inputfieldimage-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldinteger-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldinteger-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldmarkup-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldmarkup-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldname-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldname-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpage--inputfieldpage-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpage--inputfieldpage-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpageautocomplete--inputfieldpageautocomplete-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpageautocomplete--inputfieldpageautocomplete-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagelistselect--inputfieldpagelistselect-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagelistselect--inputfieldpagelistselect-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagelistselect--inputfieldpagelistselectcommon-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagelistselect--inputfieldpagelistselectcommon-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagelistselect--inputfieldpagelistselectmultiple-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagelistselect--inputfieldpagelistselectmultiple-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagename--inputfieldpagename-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagename--inputfieldpagename-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagetable--inputfieldpagetable-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagetable--inputfieldpagetable-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagetable--inputfieldpagetableajax-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagetable--inputfieldpagetableajax-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagetitle--inputfieldpagetitle-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpagetitle--inputfieldpagetitle-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpassword--inputfieldpassword-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldpassword--inputfieldpassword-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldradios--inputfieldradios-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldradios--inputfieldradios-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldselect-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldselect-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldselectmultiple-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldselectmultiple-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldselector--inputfieldselector-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldselector--inputfieldselector-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldsubmit--inputfieldsubmit-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldsubmit--inputfieldsubmit-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtext--inputfieldtext-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtext--inputfieldtext-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtext-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtext-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtextarea-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtextarea-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtexttags--inputfieldtexttags-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtexttags--inputfieldtexttags-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtinymce--inputfieldtinymce-module-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtinymce--inputfieldtinymce-module-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtinymce--inputfieldtinymceconfigs-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtinymce--inputfieldtinymceconfigs-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtinymce--inputfieldtinymcesettings-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtinymce--inputfieldtinymcesettings-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtinymce--inputfieldtinymcetools-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtinymce--inputfieldtinymcetools-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtoggle--inputfieldtoggle-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldtoggle--inputfieldtoggle-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldurl-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--inputfield--inputfieldurl-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--jquery--jqueryui--jqueryui-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--jquery--jqueryui--jqueryui-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--jquery--jquerywiretabs--jquerywiretabs-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--jquery--jquerywiretabs--jquerywiretabs-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languageparser-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languageparser-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagesupport-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagesupport-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagesupportfields-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagesupportfields-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagesupportinstall-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagesupportinstall-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagesupportpagenames-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagesupportpagenames-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagetabs-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagetabs-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagetranslator-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--languagetranslator-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--processlanguage-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--processlanguage-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--processlanguagetranslator-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--languagesupport--processlanguagetranslator-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--markup--markuppagefields-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--markup--markuppagefields-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--markup--markuppagernav--markuppagernav-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--markup--markuppagernav--markuppagernav-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--page--pagefrontedit--pagefrontedit-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--page--pagefrontedit--pagefrontedit-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--page--pagefrontedit--pagefronteditconfig-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--page--pagefrontedit--pagefronteditconfig-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--pagepathhistory-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--pagepathhistory-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--pagepaths-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--pagepaths-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--pagerender-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--pagerender-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--pages--pagesversions--pagesversions-module-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--pages--pagesversions--pagesversions-module-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processcommentsmanager--processcommentsmanager-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processcommentsmanager--processcommentsmanager-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processfield--processfield-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processfield--processfield-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processfield--processfieldexportimport-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processfield--processfieldexportimport-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processforgotpassword--processforgotpassword-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processforgotpassword--processforgotpassword-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processforgotpassword-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processforgotpassword-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processhome-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processhome-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processlist-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processlist-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processlogger--processlogger-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processlogger--processlogger-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processlogin--processlogin-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processlogin--processlogin-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processmodule--processmodule-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processmodule--processmodule-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processmodule--processmoduleinstall-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processmodule--processmoduleinstall-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageadd--processpageadd-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageadd--processpageadd-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageclone-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageclone-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageedit--pagebookmarks-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageedit--pagebookmarks-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageedit--processpageedit-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageedit--processpageedit-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageeditimageselect--processpageeditimageselect-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageeditimageselect--processpageeditimageselect-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageeditlink--processpageeditlink-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageeditlink--processpageeditlink-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelist--processpagelist-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelist--processpagelist-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelist--processpagelistactions-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelist--processpagelistactions-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelist--processpagelistrender-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelist--processpagelistrender-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelist--processpagelistrenderjson-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelist--processpagelistrenderjson-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelister--processpagelister-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelister--processpagelister-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelister--processpagelisterbookmarks-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagelister--processpagelisterbookmarks-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagesearch--processpagesearch-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagesearch--processpagesearch-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagesearch--processpagesearchlive-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagesearch--processpagesearchlive-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagesexportimport--processpagesexportimport-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagesexportimport--processpagesexportimport-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagesort-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagesort-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagetrash-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagetrash-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagetype--processpagetype-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpagetype--processpagetype-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageview-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpageview-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processpermission--processpermission-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processpermission--processpermission-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processprofile--processprofile-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processprofile--processprofile-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processrecentpages--processrecentpages-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processrecentpages--processrecentpages-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processrole--processrole-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processrole--processrole-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processtemplate--processtemplate-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processtemplate--processtemplate-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processtemplate--processtemplateexportimport-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processtemplate--processtemplateexportimport-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processuser--processuser-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processuser--processuser-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--process--processuser--processuserconfig-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--process--processuser--processuserconfig-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--session--sessionhandlerdb--processsessiondb-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--session--sessionhandlerdb--processsessiondb-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--session--sessionhandlerdb--sessionhandlerdb-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--session--sessionhandlerdb--sessionhandlerdb-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--session--sessionloginthrottle--sessionloginthrottle-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--session--sessionloginthrottle--sessionloginthrottle-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--system--systemnotifications--systemnotifications-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--system--systemnotifications--systemnotifications-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--system--systemnotifications--systemnotificationsconfig-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--system--systemnotifications--systemnotificationsconfig-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--system--systemupdater--systemupdater-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--system--systemupdater--systemupdater-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--system--systemupdater--systemupdaterchecks-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--system--systemupdater--systemupdaterchecks-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--textformatter--textformatterentities-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--textformatter--textformatterentities-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--textformatter--textformattermarkdownextra--parsedown--parsedown-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--textformatter--textformattermarkdownextra--parsedown--parsedown-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--textformatter--textformattermarkdownextra--textformattermarkdownextra-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--textformatter--textformattermarkdownextra--textformattermarkdownextra-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--modules--textformatter--textformattersmartypants--textformattersmartypants-module.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--modules--textformatter--textformattersmartypants--textformattersmartypants-module-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--templates-admin--debug-inc.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--templates-admin--debug-inc-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--templates-admin--default-php.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--templates-admin--default-php-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/sprachpaket\/wire--templates-admin--topnav-inc.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/_basis\/sprachpaket\/wire--templates-admin--topnav-inc-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/_basis\/ueberschriften.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/_basis\/ueberschriften.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/accordion\/_accordion.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/accordion\/beispiel.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/accordion\/beispiel.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/accordion\/element.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/accordion\/element.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/accordion\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/accordion\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/accordion\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/accordion\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/accordion\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/accordion\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/accordion\/vorschau-contentmatrix.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/accordion\/vorschau-contentmatrix.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/inhalt\/accordion\/vorschau.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/accordion\/vorschau.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/inhalt\/anfahrt\/_anfahrt.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/anfahrt\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/anfahrt\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/anfahrt\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/anfahrt\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/ballhero\/_ballhero.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/ballhero\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/ballhero\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/ballhero\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/ballhero\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/ballschluss\/_ballschluss.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/ballschluss\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/ballschluss\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/ballschluss\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/ballschluss\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/band\/_band.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/band\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/band\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/band\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/band\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/body\/beispiel.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/body\/beispiel.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/body\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/body\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/body\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/body\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/body\/vorschau.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/body\/vorschau.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/inhalt\/eckdaten\/_eckdaten.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/eckdaten\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/eckdaten\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/eckdaten\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/eckdaten\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/formular\/_formular.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/formular\/beispiel.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/formular\/beispiel.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/formular\/formulare\/anmeldung.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/inhalt\/formular\/formulare\/anmeldung-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/inhalt\/formular\/formulare\/contact.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/inhalt\/formular\/formulare\/contact-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/inhalt\/formular\/formulare\/testformular.json" : {
+      "ft" : 524288,
+      "oA" : 1,
+      "oAP" : "\/module\/inhalt\/formular\/formulare\/testformular-min.json",
+      "oF" : 0,
+      "oO" : 0,
+      "oS" : 1
+    },
+    "\/module\/inhalt\/formular\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/formular\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/formular\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/formular\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/formular\/modul-FormBuilder.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/formular\/modul-FormBuilder.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/formular\/ready.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/formular\/ready.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/formular\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/formular\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/formular\/vorschau.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/formular\/vorschau.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/inhalt\/gallery\/_gallery.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/gallery\/_glightbox.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/gallery\/beispiel.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/gallery\/beispiel.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/gallery\/body-ende.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/gallery\/body-ende.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/gallery\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/gallery\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/gallery\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/gallery\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/gallery\/vorschau.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/gallery\/vorschau.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/inhalt\/schritte\/_schritte.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/schritte\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/schritte\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/schritte\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/schritte\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/tanzkarte\/_tanzkarte.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/tanzkarte\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/tanzkarte\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/tanzkarte\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/tanzkarte\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/two_columns\/_two_columns.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/inhalt\/two_columns\/beispiel.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/two_columns\/beispiel.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/two_columns\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/two_columns\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/two_columns\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/two_columns\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/two_columns\/render.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/two_columns\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/two_columns\/vorschau.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/two_columns\/vorschau.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/seite\/adresse\/_adresse.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/seite\/adresse\/im-footer.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/adresse\/im-footer.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/adresse\/katalog.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/adresse\/katalog.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/adresse\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/adresse\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/adresse\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/adresse\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/ball\/_ball.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/seite\/ball\/beispiel.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/ball\/beispiel.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/ball\/beispiel\/cagey-strings.svg" : {
+      "ft" : 2097152,
+      "miP" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/ball\/beispiel\/cagey-strings.svg",
+      "oF" : 0,
+      "opt" : 0,
+      "plM" : 3758088159,
+      "prP" : 0
+    },
+    "\/module\/seite\/ball\/body-ende.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/ball\/body-ende.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/ball\/funktionen.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/ball\/funktionen.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/ball\/im-header.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/ball\/im-header.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/ball\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/ball\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/ball\/mail.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/ball\/mail.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/ball\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/ball\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/ball\/ready.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/ball\/ready.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/buttons\/_buttons.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/seite\/buttons\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/buttons\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/buttons\/modul-ProcessPageEditLink.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/buttons\/modul-ProcessPageEditLink.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/buttons\/ready.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/buttons\/ready.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/datensicherung\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/datensicherung\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/datensicherung\/modul-LazyCron.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/datensicherung\/modul-LazyCron.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/datensicherung\/ready.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/datensicherung\/ready.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/kopfzeile\/_fix.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/seite\/kopfzeile\/_kopfzeile.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/seite\/kopfzeile\/_mit-button.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/seite\/kopfzeile\/_ueber-bild.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/seite\/kopfzeile\/body-ende.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/kopfzeile\/body-ende.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/kopfzeile\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/kopfzeile\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/kopfzeile\/kopfzeile.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/min\/kopfzeile.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/module\/seite\/kopfzeile\/kopfzeile.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/kopfzeile\/kopfzeile.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/scroll-to-top\/_scroll-to-top.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/module\/seite\/scroll-to-top\/body-ende.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/scroll-to-top\/body-ende.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/scroll-to-top\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/scroll-to-top\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/scroll-to-top\/scroll-to-top.js" : {
+      "bF" : 0,
+      "ft" : 64,
+      "ma" : 0,
+      "mi" : 1,
+      "oA" : 0,
+      "oAP" : "\/min\/scroll-to-top.js",
+      "oF" : 0,
+      "sC" : 3,
+      "tS" : 0
+    },
+    "\/module\/seite\/sitemap\/konfiguration.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/sitemap\/konfiguration.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/sitemap\/migrate.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/sitemap\/migrate.php",
+      "oF" : 0
+    },
+    "\/module\/seite\/sitemap\/ready.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/seite\/sitemap\/ready.php",
+      "oF" : 0
+    },
+    "\/scss\/basis\/_abstaende.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/basis\/_bilder.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/basis\/_browser-ausgleich.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/basis\/_footer.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/basis\/_schriftdateien.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/basis\/_seite.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/basis\/_sprunglink.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/basis\/_textfluss.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/basis\/_typografie.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/basis\/_variablen.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/editor.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 0,
+      "oA" : 0,
+      "oAP" : "\/min\/editor.css",
+      "oF" : 2,
+      "oS" : 3,
+      "pg" : 0
+    },
+    "\/scss\/einstellungen\/_design.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/einstellungen\/_schriften.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/erzeugt\/_bausteine.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/erzeugt\/_konfiguration.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/master.scss" : {
+      "aP" : 1,
+      "co" : 0,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 0,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 3,
+      "pg" : 0
+    },
+    "\/scss\/werkzeuge\/_breakpoints.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/werkzeuge\/_farben.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/werkzeuge\/_fontutils.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/werkzeuge\/_links.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/werkzeuge\/_overlays.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/scss\/werkzeuge\/_pfeil.scss" : {
+      "aP" : 1,
+      "co" : 1,
+      "ec" : 1,
+      "ft" : 4,
+      "ma" : 1,
+      "oA" : 1,
+      "oAP" : "\/min\/style.css",
+      "oF" : 0,
+      "oS" : 1,
+      "pg" : 0
+    },
+    "\/sprunglink.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/sprunglink.php",
+      "oF" : 0
+    },
+    "\/structured-data.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/structured-data.php",
+      "oF" : 0
+    },
+    "\/template.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 0,
+      "oAP" : "\/template.php",
+      "oF" : 0
+    }
+  },
+  "hooks" : [
+
+  ],
+  "manualImportLinks" : {
+
+  },
+  "projectAttributes" : {
+    "creationDate" : 519556156,
+    "displayValue" : "EVD-ball",
+    "displayValueWasSetByUser" : 1,
+    "iconImageName" : "brackets_green",
+    "iconImageWasSetByUser" : 1
+  },
+  "projectSettings" : {
+    "abortBuildOnError" : 1,
+    "allowInjectionReloads" : 1,
+    "alwaysUseExternalServer" : 1,
+    "animateCSSInjections" : 1,
+    "autoBuildNewItems" : 1,
+    "autoprefixerEnableIEGrid" : 0,
+    "babel7PresetType" : 1,
+    "babelAllowRCFiles" : 0,
+    "babelAuxiliaryCommentAfter" : "",
+    "babelAuxiliaryCommentBefore" : "",
+    "babelConfigType" : 0,
+    "babelCustomPluginsList" : "",
+    "babelCustomPresetsList" : "",
+    "babelExcludeString" : "\/\\\/node_modules\\\/\/, \/\\\/core-js\\\/\/, \/\\\/bower_components\\\/\/",
+    "babelInsertModuleIDs" : 0,
+    "babelModuleID" : "",
+    "babelNoComments" : 0,
+    "babelPlugins" : {
+      "arrow-functions" : {
+        "active" : 0
+      },
+      "async-generator-functions" : {
+        "active" : 0
+      },
+      "async-to-generator" : {
+        "active" : 0
+      },
+      "block-scoped-functions" : {
+        "active" : 0
+      },
+      "block-scoping" : {
+        "active" : 0
+      },
+      "class-properties" : {
+        "active" : 0
+      },
+      "classes" : {
+        "active" : 0
+      },
+      "computed-properties" : {
+        "active" : 0
+      },
+      "decorators" : {
+        "active" : 0
+      },
+      "destructuring" : {
+        "active" : 0
+      },
+      "do-expressions" : {
+        "active" : 0
+      },
+      "dotall-regex" : {
+        "active" : 0
+      },
+      "duplicate-keys" : {
+        "active" : 0
+      },
+      "exponentiation-operator" : {
+        "active" : 0
+      },
+      "export-default-from" : {
+        "active" : 0
+      },
+      "export-namespace-from" : {
+        "active" : 0
+      },
+      "external-helpers" : {
+        "active" : 0
+      },
+      "flow-strip-types" : {
+        "active" : 0
+      },
+      "for-of" : {
+        "active" : 0
+      },
+      "function-bind" : {
+        "active" : 0
+      },
+      "function-name" : {
+        "active" : 0
+      },
+      "function-sent" : {
+        "active" : 0
+      },
+      "inline-consecutive-adds" : {
+        "active" : 0
+      },
+      "inline-environment-variables" : {
+        "active" : 0
+      },
+      "instanceof" : {
+        "active" : 0
+      },
+      "jscript" : {
+        "active" : 0
+      },
+      "literals" : {
+        "active" : 0
+      },
+      "logical-assignment-operators" : {
+        "active" : 0
+      },
+      "member-expression-literals" : {
+        "active" : 0
+      },
+      "merge-sibling-variables" : {
+        "active" : 0
+      },
+      "minify-booleans" : {
+        "active" : 0
+      },
+      "minify-builtins" : {
+        "active" : 0
+      },
+      "minify-constant-folding" : {
+        "active" : 0
+      },
+      "minify-dead-code-elimination" : {
+        "active" : 0
+      },
+      "minify-flip-comparisons" : {
+        "active" : 0
+      },
+      "minify-guarded-expressions" : {
+        "active" : 0
+      },
+      "minify-infinity" : {
+        "active" : 0
+      },
+      "minify-mangle-names" : {
+        "active" : 0
+      },
+      "minify-numeric-literals" : {
+        "active" : 0
+      },
+      "minify-simplify" : {
+        "active" : 0
+      },
+      "minify-type-constructors" : {
+        "active" : 0
+      },
+      "modules-amd" : {
+        "active" : 0
+      },
+      "modules-commonjs" : {
+        "active" : 0
+      },
+      "modules-systemjs" : {
+        "active" : 0
+      },
+      "modules-umd" : {
+        "active" : 0
+      },
+      "named-capturing-groups-regex" : {
+        "active" : 0
+      },
+      "new-target" : {
+        "active" : 0
+      },
+      "node-env-inline" : {
+        "active" : 0
+      },
+      "nullish-coalescing-operator" : {
+        "active" : 0
+      },
+      "numeric-separator" : {
+        "active" : 0
+      },
+      "object-assign" : {
+        "active" : 0
+      },
+      "object-rest-spread" : {
+        "active" : 0
+      },
+      "object-set-prototype-of-to-assign" : {
+        "active" : 0
+      },
+      "object-super" : {
+        "active" : 0
+      },
+      "optional-catch-binding" : {
+        "active" : 0
+      },
+      "optional-chaining" : {
+        "active" : 0
+      },
+      "parameters" : {
+        "active" : 0
+      },
+      "partial-application" : {
+        "active" : 0
+      },
+      "pipeline-operator" : {
+        "active" : 0
+      },
+      "private-methods" : {
+        "active" : 0
+      },
+      "property-literals" : {
+        "active" : 0
+      },
+      "property-mutators" : {
+        "active" : 0
+      },
+      "proto-to-assign" : {
+        "active" : 0
+      },
+      "react-constant-elements" : {
+        "active" : 0
+      },
+      "react-display-name" : {
+        "active" : 0
+      },
+      "react-inline-elements" : {
+        "active" : 0
+      },
+      "react-jsx" : {
+        "active" : 0
+      },
+      "react-jsx-compat" : {
+        "active" : 0
+      },
+      "react-jsx-self" : {
+        "active" : 0
+      },
+      "react-jsx-source" : {
+        "active" : 0
+      },
+      "regenerator" : {
+        "active" : 0
+      },
+      "regexp-constructors" : {
+        "active" : 0
+      },
+      "remove-console" : {
+        "active" : 0
+      },
+      "remove-debugger" : {
+        "active" : 0
+      },
+      "remove-undefined" : {
+        "active" : 0
+      },
+      "reserved-words" : {
+        "active" : 0
+      },
+      "runtime" : {
+        "active" : 0
+      },
+      "shorthand-properties" : {
+        "active" : 0
+      },
+      "simplify-comparison-operators" : {
+        "active" : 0
+      },
+      "spread" : {
+        "active" : 0
+      },
+      "sticky-regex" : {
+        "active" : 0
+      },
+      "strict-mode" : {
+        "active" : 0
+      },
+      "template-literals" : {
+        "active" : 0
+      },
+      "throw-expressions" : {
+        "active" : 0
+      },
+      "typeof-symbol" : {
+        "active" : 0
+      },
+      "undefined-to-void" : {
+        "active" : 0
+      },
+      "unicode-property-regex" : {
+        "active" : 0
+      },
+      "unicode-regex" : {
+        "active" : 0
+      }
+    },
+    "babelRetainLines" : 0,
+    "babelUseBuiltInsType" : 0,
+    "browserRefreshDelay" : 0,
+    "browserslistString" : ">0.2%, last 2 versions, Firefox ESR, not dead",
+    "buildEnvironment" : 1,
+    "buildFolderActive" : 0,
+    "buildFolderName" : "build",
+    "cleanBuild" : 1,
+    "environmentVariableEntries" : [
+      "NODE_ENV:::development"
+    ],
+    "esLintConfigFileHandlingType" : 0,
+    "esLintECMAVersion" : 15,
+    "esLintEnvironmentsMask" : 1,
+    "esLintRules" : {
+      "accessor-pairs" : {
+        "active" : 0,
+        "optionString" : "{'setWithoutGet': true, 'getWithoutSet': false}"
+      },
+      "array-callback-return" : {
+        "active" : 0,
+        "optionString" : ""
+      },
+      "arrow-body-style" : {
+        "active" : 0,
+        "optionString" : "'as-needed', {'requireReturnForObjectLiteral': false}"
+      },
+      "block-scoped-var" : {
+        "active" : 0
+      },
+      "camelcase" : {
+        "active" : 0,
+        "optionString" : "{'properties': 'always'}"
+      },
+      "capitalized-comments" : {
+        "active" : 0,
+        "optionString" : "'always', {'ignoreInlineComments': false, 'ignoreConsecutiveComments': false}"
+      },
+      "class-methods-use-this" : {
+        "active" : 0,
+        "optionString" : "{'exceptMethods': []}"
+      },
+      "complexity" : {
+        "active" : 0,
+        "optionString" : "20"
+      },
+      "consistent-return" : {
+        "active" : 0,
+        "optionString" : "{'treatUndefinedAsUnspecified': false}"
+      },
+      "consistent-this" : {
+        "active" : 0,
+        "optionString" : "'that'"
+      },
+      "constructor-super" : {
+        "active" : 1
+      },
+      "curly" : {
+        "active" : 0,
+        "optionString" : "'all'"
+      },
+      "default-case" : {
+        "active" : 0
+      },
+      "default-case-last" : {
+        "active" : 0
+      },
+      "default-param-last" : {
+        "active" : 0
+      },
+      "dot-notation" : {
+        "active" : 0,
+        "optionString" : "{'allowKeywords': false}"
+      },
+      "eqeqeq" : {
+        "active" : 0,
+        "optionString" : "'always', {'null': 'always'}"
+      },
+      "for-direction" : {
+        "active" : 0
+      },
+      "func-name-matching" : {
+        "active" : 0,
+        "optionString" : "'always', {'includeCommonJSModuleExports': false}"
+      },
+      "func-names" : {
+        "active" : 0,
+        "optionString" : "'always'"
+      },
+      "func-style" : {
+        "active" : 0,
+        "optionString" : "'expression'"
+      },
+      "getter-return" : {
+        "active" : 0,
+        "optionString" : "{'allowImplicit': false}"
+      },
+      "grouped-accessor-pairs" : {
+        "active" : 0,
+        "optionString" : "'anyOrder'"
+      },
+      "guard-for-in" : {
+        "active" : 0
+      },
+      "id-denylist" : {
+        "active" : 0,
+        "optionString" : "'data', 'err', 'e', 'cb', 'callback'"
+      },
+      "id-length" : {
+        "active" : 0,
+        "optionString" : "{'min': 2, 'max': 1000, 'properties': 'always', 'exceptions': ['x', 'i', 'y']}"
+      },
+      "id-match" : {
+        "active" : 0,
+        "optionString" : "'^[a-z]+([A-Z][a-z]+)*$', {'properties': false, 'onlyDeclarations': true}"
+      },
+      "init-declarations" : {
+        "active" : 0,
+        "optionString" : "'always',  {'ignoreForLoopInit': true}"
+      },
+      "logical-assignment-operators" : {
+        "active" : 0,
+        "optionString" : "'always',  {'enforceForIfStatements': false}"
+      },
+      "max-classes-per-file" : {
+        "active" : 0,
+        "optionString" : "1"
+      },
+      "max-depth" : {
+        "active" : 0,
+        "optionString" : "{'max': 4}"
+      },
+      "max-lines" : {
+        "active" : 0,
+        "optionString" : "{'max': 300, 'skipBlankLines': true, 'skipComments': true}"
+      },
+      "max-lines-per-function" : {
+        "active" : 0,
+        "optionString" : "{'max': 50, 'skipBlankLines': true, 'skipComments': true, 'IIFEs': false}"
+      },
+      "max-nested-callbacks" : {
+        "active" : 0,
+        "optionString" : "{'max': 10}"
+      },
+      "max-params" : {
+        "active" : 0,
+        "optionString" : "{'max': 4}"
+      },
+      "max-statements" : {
+        "active" : 0,
+        "optionString" : "{'max': 10}, {'ignoreTopLevelFunctions': true}"
+      },
+      "new-cap" : {
+        "active" : 0,
+        "optionString" : "{'newIsCap': true, 'capIsNew': true, 'newIsCapExceptions': [], 'capIsNewExceptions': ['Array', 'Boolean', 'Date', 'Error', 'Function', 'Number', 'Object', 'RegExp', 'String', 'Symbol'], 'properties': true}"
+      },
+      "no-alert" : {
+        "active" : 0
+      },
+      "no-array-constructor" : {
+        "active" : 0
+      },
+      "no-async-promise-executor" : {
+        "active" : 0
+      },
+      "no-await-in-loop" : {
+        "active" : 0
+      },
+      "no-bitwise" : {
+        "active" : 0,
+        "optionString" : "{'allow': ['~'], 'int32Hint': true}"
+      },
+      "no-caller" : {
+        "active" : 0
+      },
+      "no-case-declarations" : {
+        "active" : 1
+      },
+      "no-class-assign" : {
+        "active" : 1
+      },
+      "no-compare-neg-zero" : {
+        "active" : 0
+      },
+      "no-cond-assign" : {
+        "active" : 1,
+        "optionString" : "'except-parens'"
+      },
+      "no-console" : {
+        "active" : 1,
+        "optionString" : "{'allow': ['warn', 'error']}"
+      },
+      "no-const-assign" : {
+        "active" : 1
+      },
+      "no-constant-binary-expression" : {
+        "active" : 0
+      },
+      "no-constant-condition" : {
+        "active" : 1,
+        "optionString" : "{'checkLoops': true}"
+      },
+      "no-constructor-return" : {
+        "active" : 0
+      },
+      "no-continue" : {
+        "active" : 0
+      },
+      "no-control-regex" : {
+        "active" : 1
+      },
+      "no-debugger" : {
+        "active" : 1
+      },
+      "no-delete-var" : {
+        "active" : 1
+      },
+      "no-div-regex" : {
+        "active" : 0
+      },
+      "no-dupe-args" : {
+        "active" : 1
+      },
+      "no-dupe-class-members" : {
+        "active" : 1
+      },
+      "no-dupe-else-if" : {
+        "active" : 1
+      },
+      "no-dupe-keys" : {
+        "active" : 1
+      },
+      "no-duplicate-case" : {
+        "active" : 1
+      },
+      "no-duplicate-imports" : {
+        "active" : 0,
+        "optionString" : "{'includeExports': false}"
+      },
+      "no-else-return" : {
+        "active" : 0
+      },
+      "no-empty" : {
+        "active" : 1,
+        "optionString" : "{'allowEmptyCatch': false}"
+      },
+      "no-empty-character-class" : {
+        "active" : 1
+      },
+      "no-empty-function" : {
+        "active" : 0,
+        "optionString" : "{'allow': []}"
+      },
+      "no-empty-pattern" : {
+        "active" : 1
+      },
+      "no-empty-static-block" : {
+        "active" : 0
+      },
+      "no-eq-null" : {
+        "active" : 0
+      },
+      "no-eval" : {
+        "active" : 0,
+        "optionString" : "{'allowIndirect': false}"
+      },
+      "no-ex-assign" : {
+        "active" : 1
+      },
+      "no-extend-native" : {
+        "active" : 0,
+        "optionString" : "{'exceptions': []}"
+      },
+      "no-extra-bind" : {
+        "active" : 0
+      },
+      "no-extra-boolean-cast" : {
+        "active" : 1,
+        "optionString" : "{'enforceForInnerExpressions': false}"
+      },
+      "no-extra-label" : {
+        "active" : 0
+      },
+      "no-fallthrough" : {
+        "active" : 1,
+        "optionString" : "{'allowEmptyCase': false}"
+      },
+      "no-func-assign" : {
+        "active" : 1
+      },
+      "no-global-assign" : {
+        "active" : 1,
+        "optionString" : "{'exceptions': []}"
+      },
+      "no-implicit-coercion" : {
+        "active" : 0,
+        "optionString" : "{'boolean': true, 'number': true, 'string': true, 'allow': []}"
+      },
+      "no-implicit-globals" : {
+        "active" : 0
+      },
+      "no-implied-eval" : {
+        "active" : 0
+      },
+      "no-import-assign" : {
+        "active" : 1
+      },
+      "no-inline-comments" : {
+        "active" : 0
+      },
+      "no-inner-declarations" : {
+        "active" : 1,
+        "optionString" : "'functions'"
+      },
+      "no-invalid-regexp" : {
+        "active" : 1,
+        "optionString" : "{'allowConstructorFlags': ['u', 'y']}"
+      },
+      "no-invalid-this" : {
+        "active" : 0,
+        "optionString" : ""
+      },
+      "no-irregular-whitespace" : {
+        "active" : 1,
+        "optionString" : "{'skipStrings': true, 'skipComments': false, 'skipRegExps': true, 'skipTemplates': true}"
+      },
+      "no-iterator" : {
+        "active" : 0
+      },
+      "no-label-var" : {
+        "active" : 0
+      },
+      "no-labels" : {
+        "active" : 0,
+        "optionString" : "{'allowLoop': false, 'allowSwitch': false}"
+      },
+      "no-lone-blocks" : {
+        "active" : 0
+      },
+      "no-lonely-if" : {
+        "active" : 0
+      },
+      "no-loop-func" : {
+        "active" : 0
+      },
+      "no-loss-of-precision" : {
+        "active" : 0
+      },
+      "no-magic-numbers" : {
+        "active" : 0,
+        "optionString" : "{'ignore': [], 'ignoreArrayIndexes': true, 'enforceConst': false, 'detectObjects': false}"
+      },
+      "no-misleading-character-class" : {
+        "active" : 0,
+        "optionString" : "{'allowEscape': false}"
+      },
+      "no-multi-assign" : {
+        "active" : 0,
+        "optionString" : "{'ignoreNonDeclaration': false}"
+      },
+      "no-multi-str" : {
+        "active" : 0
+      },
+      "no-negated-condition" : {
+        "active" : 0
+      },
+      "no-nested-ternary" : {
+        "active" : 0
+      },
+      "no-new" : {
+        "active" : 0
+      },
+      "no-new-func" : {
+        "active" : 0
+      },
+      "no-new-native-nonconstructor" : {
+        "active" : 0
+      },
+      "no-new-wrappers" : {
+        "active" : 0
+      },
+      "no-nonoctal-decimal-escape" : {
+        "active" : 1
+      },
+      "no-obj-calls" : {
+        "active" : 1
+      },
+      "no-object-constructor" : {
+        "active" : 0
+      },
+      "no-octal" : {
+        "active" : 1
+      },
+      "no-octal-escape" : {
+        "active" : 0
+      },
+      "no-param-reassign" : {
+        "active" : 0,
+        "optionString" : "{'props': false}"
+      },
+      "no-plusplus" : {
+        "active" : 0,
+        "optionString" : "{'allowForLoopAfterthoughts': false}"
+      },
+      "no-promise-executor-return" : {
+        "active" : 0
+      },
+      "no-proto" : {
+        "active" : 0
+      },
+      "no-prototype-builtins" : {
+        "active" : 0
+      },
+      "no-redeclare" : {
+        "active" : 1,
+        "optionString" : "{'builtinGlobals': false}"
+      },
+      "no-regex-spaces" : {
+        "active" : 1
+      },
+      "no-restricted-exports" : {
+        "active" : 0,
+        "optionString" : "{'restrictedNamedExports': []}"
+      },
+      "no-restricted-globals" : {
+        "active" : 0,
+        "optionString" : "'event', 'fdescribe'"
+      },
+      "no-restricted-imports" : {
+        "active" : 0,
+        "optionString" : ""
+      },
+      "no-restricted-properties" : {
+        "active" : 0,
+        "optionString" : "[{'object': 'disallowedObjectName', 'property': 'disallowedPropertyName'}, {'object': 'disallowedObjectName', 'property': 'anotherDisallowedPropertyName', 'message': 'Please use allowedObjectName.allowedPropertyName.'}]"
+      },
+      "no-restricted-syntax" : {
+        "active" : 0,
+        "optionString" : "'FunctionExpression', 'WithStatement'"
+      },
+      "no-return-assign" : {
+        "active" : 0,
+        "optionString" : "'except-parens'"
+      },
+      "no-script-url" : {
+        "active" : 0
+      },
+      "no-self-assign" : {
+        "active" : 1,
+        "optionString" : "{'props': false}"
+      },
+      "no-self-compare" : {
+        "active" : 0
+      },
+      "no-sequences" : {
+        "active" : 0,
+        "optionString" : "{'allowInParentheses': true}"
+      },
+      "no-setter-return" : {
+        "active" : 1
+      },
+      "no-shadow" : {
+        "active" : 0,
+        "optionString" : "{'builtinGlobals': false, 'hoist': 'functions', 'allow': []}"
+      },
+      "no-shadow-restricted-names" : {
+        "active" : 0
+      },
+      "no-sparse-arrays" : {
+        "active" : 1
+      },
+      "no-template-curly-in-string" : {
+        "active" : 0
+      },
+      "no-ternary" : {
+        "active" : 0
+      },
+      "no-this-before-super" : {
+        "active" : 1
+      },
+      "no-throw-literal" : {
+        "active" : 0
+      },
+      "no-unassigned-vars" : {
+        "active" : 0
+      },
+      "no-undef" : {
+        "active" : 1,
+        "optionString" : "{'typeof': false}"
+      },
+      "no-undef-init" : {
+        "active" : 0
+      },
+      "no-undefined" : {
+        "active" : 0
+      },
+      "no-underscore-dangle" : {
+        "active" : 0,
+        "optionString" : "{'allow': [], 'allowAfterThis': false, 'allowAfterSuper': false}"
+      },
+      "no-unexpected-multiline" : {
+        "active" : 1
+      },
+      "no-unmodified-loop-condition" : {
+        "active" : 0
+      },
+      "no-unneeded-ternary" : {
+        "active" : 0,
+        "optionString" : "{'defaultAssignment': true}"
+      },
+      "no-unreachable" : {
+        "active" : 1
+      },
+      "no-unreachable-loop" : {
+        "active" : 0,
+        "optionString" : "{'ignore': []}"
+      },
+      "no-unsafe-finally" : {
+        "active" : 1
+      },
+      "no-unsafe-negation" : {
+        "active" : 1,
+        "optionString" : ""
+      },
+      "no-unsafe-optional-chaining" : {
+        "active" : 1,
+        "optionString" : "{'disallowArithmeticOperators': false}"
+      },
+      "no-unused-expressions" : {
+        "active" : 0,
+        "optionString" : "{'allowShortCircuit': false, 'allowTernary': false, 'allowTaggedTemplates': false}"
+      },
+      "no-unused-labels" : {
+        "active" : 1
+      },
+      "no-unused-private-class-members" : {
+        "active" : 0
+      },
+      "no-unused-vars" : {
+        "active" : 1,
+        "optionString" : "{'vars': 'all', 'args': 'after-used', 'caughtErrors': 'none', 'ignoreRestSiblings': false}"
+      },
+      "no-use-before-define" : {
+        "active" : 0,
+        "optionString" : "{'functions': true, 'classes': true, 'variables': true}"
+      },
+      "no-useless-assignment" : {
+        "active" : 1
+      },
+      "no-useless-backreference" : {
+        "active" : 0
+      },
+      "no-useless-call" : {
+        "active" : 0
+      },
+      "no-useless-catch" : {
+        "active" : 0
+      },
+      "no-useless-computed-key" : {
+        "active" : 0,
+        "optionString" : ""
+      },
+      "no-useless-concat" : {
+        "active" : 0
+      },
+      "no-useless-constructor" : {
+        "active" : 0
+      },
+      "no-useless-escape" : {
+        "active" : 0,
+        "optionString" : "{'allowRegexCharacters': []}"
+      },
+      "no-useless-rename" : {
+        "active" : 0,
+        "optionString" : "{'ignoreDestructuring': false, 'ignoreImport': false, 'ignoreExport': false}"
+      },
+      "no-useless-return" : {
+        "active" : 0
+      },
+      "no-var" : {
+        "active" : 0
+      },
+      "no-void" : {
+        "active" : 0,
+        "optionString" : ""
+      },
+      "no-warning-comments" : {
+        "active" : 0,
+        "optionString" : "{'terms': ['todo', 'fixme', 'xxx'], 'location': 'start'}"
+      },
+      "no-with" : {
+        "active" : 0
+      },
+      "object-shorthand" : {
+        "active" : 0,
+        "optionString" : "'always', {'avoidQuotes': false, 'ignoreConstructors': false}"
+      },
+      "one-var" : {
+        "active" : 0,
+        "optionString" : "'always'"
+      },
+      "operator-assignment" : {
+        "active" : 0,
+        "optionString" : "'always'"
+      },
+      "prefer-arrow-callback" : {
+        "active" : 0
+      },
+      "prefer-const" : {
+        "active" : 0,
+        "optionString" : "{'destructuring': 'any', 'ignoreReadBeforeAssign': false}"
+      },
+      "prefer-destructuring" : {
+        "active" : 0,
+        "optionString" : "{'array': true, 'object': true}, {'enforceForRenamedProperties': false}"
+      },
+      "prefer-exponentiation-operator" : {
+        "active" : 0
+      },
+      "prefer-named-capture-group" : {
+        "active" : 0
+      },
+      "prefer-numeric-literals" : {
+        "active" : 0
+      },
+      "prefer-object-has-own" : {
+        "active" : 0
+      },
+      "prefer-object-spread" : {
+        "active" : 0
+      },
+      "prefer-promise-reject-errors" : {
+        "active" : 0,
+        "optionString" : "{'allowEmptyReject': false}"
+      },
+      "prefer-regex-literals" : {
+        "active" : 0
+      },
+      "prefer-rest-params" : {
+        "active" : 0
+      },
+      "prefer-spread" : {
+        "active" : 0
+      },
+      "prefer-template" : {
+        "active" : 0
+      },
+      "preserve-caught-error" : {
+        "active" : 1,
+        "optionString" : "{'requireCatchParameter': false}"
+      },
+      "radix" : {
+        "active" : 0
+      },
+      "require-atomic-updates" : {
+        "active" : 0,
+        "optionString" : "{'allowProperties': false}"
+      },
+      "require-await" : {
+        "active" : 0
+      },
+      "require-unicode-regexp" : {
+        "active" : 0,
+        "optionString" : "{'requireFlag': 'u'}"
+      },
+      "require-yield" : {
+        "active" : 1
+      },
+      "sort-imports" : {
+        "active" : 0,
+        "optionString" : "{'ignoreCase': false, 'ignoreMemberSort': true, 'memberSyntaxSortOrder': ['none', 'all', 'multiple', 'single']}"
+      },
+      "sort-keys" : {
+        "active" : 0,
+        "optionString" : "'asc', {'caseSensitive': true, 'natural': false}"
+      },
+      "sort-vars" : {
+        "active" : 0,
+        "optionString" : "{'ignoreCase': false}"
+      },
+      "strict" : {
+        "active" : 0,
+        "optionString" : "'safe'"
+      },
+      "symbol-description" : {
+        "active" : 0
+      },
+      "unicode-bom" : {
+        "active" : 0,
+        "optionString" : "'never'"
+      },
+      "use-isnan" : {
+        "active" : 1,
+        "optionString" : ""
+      },
+      "valid-typeof" : {
+        "active" : 1,
+        "optionString" : "{'requireStringLiterals': true}"
+      },
+      "vars-on-top" : {
+        "active" : 0
+      },
+      "yoda" : {
+        "active" : 0,
+        "optionString" : "'never', {'exceptRange': false, 'onlyEquality': false}"
+      }
+    },
+    "esLintSourceType" : 0,
+    "externalServerAddress" : "https:\/\/evd-ball:8890\/",
+    "gitIgnoreBuildFolder" : 1,
+    "hideConfigFile" : 0,
+    "jsCheckerReservedNamesString" : "",
+    "languageDefaultsCOFFEE" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.js",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "minifierStyle" : 1,
+      "outputStyle" : 0,
+      "sourceMapStyle" : 0,
+      "transpilerStyle" : 1
+    },
+    "languageDefaultsCSS" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*-min.css",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "combineImports" : 0,
+      "cssoStyle" : 0,
+      "purgeCSSStyle" : 0,
+      "shouldRunAutoprefixer" : 1,
+      "sourceMapStyle" : 0
+    },
+    "languageDefaultsGIF" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.gif",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "webpOptimizationPresetUUID" : "lpckwebp-none",
+      "webpRGBQuality" : 75
+    },
+    "languageDefaultsHAML" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.html",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "escapeHTMLCharacters" : 0,
+      "htmlMinifierStyle" : 0,
+      "noEscapeInAttributes" : 0,
+      "outputFormat" : 2,
+      "shouldRunCacheBuster" : 0,
+      "useCDATA" : 0,
+      "useDoubleQuotes" : 0,
+      "useUnixNewlines" : 0
+    },
+    "languageDefaultsJPG" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.jpg",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "outputFormat" : 0,
+      "quality" : 100,
+      "webpOptimizationPresetUUID" : "lpckwebp-none",
+      "webpRGBQuality" : 75
+    },
+    "languageDefaultsJS" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.js",
+      "autoOutputPathRelativePath" : "\/min",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 1,
+      "bundleFormat" : 0,
+      "minifierStyle" : 1,
+      "sourceMapStyle" : 0,
+      "syntaxCheckerStyle" : 3,
+      "transpilerStyle" : 0
+    },
+    "languageDefaultsJSON" : {
+      "autoOutputAction" : 1,
+      "autoOutputPathFilenamePattern" : "*-min.json",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "orderOutput" : 0,
+      "outputStyle" : 1
+    },
+    "languageDefaultsKIT" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.html",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "htmlMinifierStyle" : 0,
+      "shouldRunCacheBuster" : 0
+    },
+    "languageDefaultsLESS" : {
+      "allowInsecureImports" : 0,
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.css",
+      "autoOutputPathRelativePath" : "..\/css",
+      "autoOutputPathReplace1" : "less",
+      "autoOutputPathReplace2" : "css",
+      "autoOutputPathStyle" : 2,
+      "cssoStyle" : 0,
+      "enableJavascript" : 0,
+      "mathStyle" : 0,
+      "outputStyle" : 0,
+      "purgeCSSStyle" : 0,
+      "rewriteURLStyle" : 0,
+      "shouldRunAutoprefixer" : 1,
+      "sourceMapStyle" : 0,
+      "strictImports" : 0,
+      "strictUnits" : 0
+    },
+    "languageDefaultsMARKDOWN" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.html",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "criticStyle" : 0,
+      "enableFootnotes" : 1,
+      "enableLabels" : 1,
+      "enableSmartQuotes" : 1,
+      "htmlMinifierStyle" : 0,
+      "maskEmailAddresses" : 1,
+      "outputFormat" : 0,
+      "outputStyle" : 0,
+      "parseMetadata" : 1,
+      "processHTML" : 0,
+      "randomFootnoteNumbers" : 0,
+      "shouldRunCacheBuster" : 0,
+      "useCompatibilityMode" : 0
+    },
+    "languageDefaultsOTHER" : {
+      "autoOutputAction" : 2,
+      "autoOutputPathFilenamePattern" : "*.*",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "htmlMinifierStyle" : 0,
+      "shouldRunCacheBuster" : 0
+    },
+    "languageDefaultsPNG" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.png",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "optimizerType" : 1,
+      "quality" : 100,
+      "webpOptimizationPresetUUID" : "lpckwebp-none",
+      "webpRGBQuality" : 75
+    },
+    "languageDefaultsPUG" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.html",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "compileDebug" : 1,
+      "htmlMinifierStyle" : 0,
+      "outputStyle" : 0,
+      "shouldRunCacheBuster" : 0
+    },
+    "languageDefaultsSASS" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "style.css",
+      "autoOutputPathRelativePath" : "\/min",
+      "autoOutputPathReplace1" : "sass",
+      "autoOutputPathReplace2" : "css",
+      "autoOutputPathStyle" : 1,
+      "cssoStyle" : 1,
+      "emitCharset" : 1,
+      "outputStyle" : 1,
+      "purgeCSSStyle" : 0,
+      "shouldRunAutoprefixer" : 1,
+      "sourceMapStyle" : 1
+    },
+    "languageDefaultsSLIM" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.html",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "compileOnly" : 0,
+      "htmlMinifierStyle" : 0,
+      "logicless" : 0,
+      "outputFormat" : 0,
+      "outputStyle" : 1,
+      "railsCompatible" : 0,
+      "shouldRunCacheBuster" : 0
+    },
+    "languageDefaultsSTYLUS" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.css",
+      "autoOutputPathRelativePath" : "..\/css",
+      "autoOutputPathReplace1" : "stylus",
+      "autoOutputPathReplace2" : "css",
+      "autoOutputPathStyle" : 2,
+      "cssoStyle" : 0,
+      "debugStyle" : 0,
+      "importCSS" : 0,
+      "outputStyle" : 1,
+      "purgeCSSStyle" : 0,
+      "resolveRelativeURLS" : 0,
+      "shouldRunAutoprefixer" : 1,
+      "sourceMapStyle" : 1
+    },
+    "languageDefaultsSVG" : {
+      "autoOutputAction" : 2,
+      "autoOutputPathFilenamePattern" : "*.svg",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "pluginMask" : 3758088159,
+      "prettyPrinted" : 0,
+      "useMultipass" : 0
+    },
+    "languageDefaultsTS" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.js",
+      "autoOutputPathRelativePath" : "\/js",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 2,
+      "bundleFormat" : 0,
+      "createDeclarationFile" : 0,
+      "jsxMode" : 0,
+      "minifierStyle" : 0,
+      "moduleDetectionType" : 0,
+      "moduleResolutionType" : 5,
+      "moduleType" : 0,
+      "removeComments" : 0,
+      "sourceMapStyle" : 0,
+      "targetECMAVersion" : 2018
+    },
+    "languageDefaultsUserDefined" : [
+
+    ],
+    "languageDefaultsWEBP" : {
+      "autoOutputAction" : 0,
+      "autoOutputPathFilenamePattern" : "*.webp",
+      "autoOutputPathRelativePath" : "",
+      "autoOutputPathReplace1" : "",
+      "autoOutputPathReplace2" : "",
+      "autoOutputPathStyle" : 0,
+      "optimizationPresetUUID" : "lpckwebp-default",
+      "rgbQuality" : 75
+    },
+    "npmAbbreviatedPath" : "",
+    "npmCreatePackageLock" : 1,
+    "npmInstallOptionalDependencies" : 0,
+    "npmSaveExactVersion" : 0,
+    "npmTargetDependencyListType" : 1,
+    "overrideExternalServerCSS" : 0,
+    "previewPathAddition" : "",
+    "purgeCSS" : {
+      "blocklistEntries" : [
+
+      ],
+      "contentEntries" : [
+        "**\/*.html",
+        "**\/*.htm",
+        "**\/*.shtml",
+        "**\/*.xhtml",
+        "**\/*.php",
+        "**\/*.js",
+        "**\/*.ts",
+        "**\/*.coffee",
+        "**\/*.erb",
+        "**\/*.pug",
+        "**\/*.jade",
+        "**\/*.slim",
+        "**\/*.haml",
+        "**\/*.md",
+        "**\/*.kit"
+      ],
+      "removeFontFace" : 0,
+      "removeKeyframes" : 0,
+      "removeVariables" : 0,
+      "safelistEntries" : [
+
+      ],
+      "skippedEntries" : [
+        "node_modules\/**"
+      ]
+    },
+    "rollupContext" : "",
+    "rollupExternalEntries" : [
+
+    ],
+    "rollupReplacementEntries" : [
+      "process.env.NODE_ENV:::$NODE_ENV",
+      "ENVIRONMENT:::$NODE_ENV"
+    ],
+    "rollupTreeshakingEnabled" : 1,
+    "rollupTreeshakingModuleSideEffects" : 1,
+    "sassWarningStyle" : 1,
+    "skippedFoldersString" : "\/storage\/framework\/sessions,node_modules,_logs,logs,log,_cache,cache,\/min",
+    "sourceFolderName" : "source",
+    "susyVersion" : 3,
+    "tsAllowArbitraryExtensions" : 0,
+    "tsAllowImportingTSExtensions" : 0,
+    "tsAllowUMDGlobalAccess" : 0,
+    "tsAllowUnreachableCode" : 0,
+    "tsAllowUnusedLabels" : 0,
+    "tsConfigFileHandlingType" : 0,
+    "tsEmitBOM" : 0,
+    "tsEmitDecoratorMetadata" : 0,
+    "tsExactOptionalPropertyTypes" : 0,
+    "tsExperimentalDecorators" : 0,
+    "tsForceConsistentCasingInFileNames" : 0,
+    "tsImportHelpers" : 0,
+    "tsIsolatedModules" : 0,
+    "tsJSXFactory" : "React.createElement",
+    "tsJSXFragmentFactory" : "Fragment",
+    "tsLibString" : "",
+    "tsNoEmitHelpers" : 0,
+    "tsNoFallthroughCasesInSwitch" : 0,
+    "tsNoImplicitAny" : 0,
+    "tsNoImplicitOverride" : 0,
+    "tsNoImplicitReturns" : 0,
+    "tsNoImplicitThis" : 0,
+    "tsNoLib" : 0,
+    "tsNoPropertyAccessFromIndexSignature" : 0,
+    "tsNoResolve" : 0,
+    "tsNoUncheckedIndexAccess" : 0,
+    "tsNoUncheckedSideEffectImports" : 0,
+    "tsNoUnusedLocals" : 0,
+    "tsNoUnusedParameters" : 0,
+    "tsPreserveConstEnums" : 0,
+    "tsPreserveSymlinks" : 0,
+    "tsResolveJsonModule" : 0,
+    "tsSkipDefaultLibCheck" : 0,
+    "tsSkipLibCheck" : 0,
+    "tsStrictBindCallApply" : 0,
+    "tsStrictFunctionTypes" : 0,
+    "tsStrictNullChecks" : 0,
+    "tsStrictPropertyInitialization" : 0,
+    "tsStripInternal" : 0,
+    "tsTypesString" : "*",
+    "tsUseDefineForClassFields" : 0,
+    "tsUseUnknownInCatchVariables" : 0,
+    "tsVerbatimModuleSyntax" : 0,
+    "uglifyDefinesString" : "",
+    "uglifyFlags2" : {
+      "arguments" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "arrows" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "ascii_only" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "booleans" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "booleans_as_integers" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "braces" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "collapse_vars" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "comments" : {
+        "active" : 0,
+        "flagValue" : 1
+      },
+      "comparisons" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "computed_props" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "conditionals" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "dead_code" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "directives" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "drop_console" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "drop_debugger" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "ecma" : {
+        "active" : 1,
+        "flagValue" : 5
+      },
+      "eval" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "evaluate" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "expression" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "hoist_funs" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "hoist_props" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "hoist_vars" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "ie8" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "if_return" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "indent_level" : {
+        "active" : 0,
+        "flagValue" : 4
+      },
+      "indent_start" : {
+        "active" : 0,
+        "flagValue" : 0
+      },
+      "inline" : {
+        "active" : 1,
+        "flagValue" : 3
+      },
+      "inline_script" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "join_vars" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "keep_classnames" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "keep_fargs" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "keep_fnames" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "keep_infinity" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "keep_numbers" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "keep_quoted_props" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "loops" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "max_line_len" : {
+        "active" : 1,
+        "flagValue" : 32000
+      },
+      "module" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "negate_iife" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "passes" : {
+        "active" : 1,
+        "flagValue" : 1
+      },
+      "preserve_annotations" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "properties" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "pure_getters" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "quote_keys" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "quote_style" : {
+        "active" : 1,
+        "flagValue" : 0
+      },
+      "reduce_funcs" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "reduce_vars" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "safari10" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "semicolons" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "sequences" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "shebang" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "side_effects" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "switches" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "toplevel" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "typeofs" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "unsafe" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "unsafe_arrows" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "unsafe_comps" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "unsafe_Function" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "unsafe_math" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "unsafe_methods" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "unsafe_proto" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "unsafe_regexp" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "unsafe_undefined" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "unused" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "warnings" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "webkit" : {
+        "active" : 0,
+        "flagValue" : -1
+      },
+      "wrap_func_args" : {
+        "active" : 1,
+        "flagValue" : -1
+      },
+      "wrap_iife" : {
+        "active" : 0,
+        "flagValue" : -1
+      }
+    },
+    "uglifyMangleNames" : 1,
+    "uglifyReservedNamesString" : "$",
+    "webpPresets" : {
+
+    },
+    "websiteRelativeRoot" : ""
+  },
+  "settingsFileVersion" : "3"
+}

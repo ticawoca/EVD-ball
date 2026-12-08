@@ -1,0 +1,211 @@
+// ===========================================================================
+//  Vorschau im Editor (TinyMCE)
+//
+//  Wird zu min/editor.css kompiliert; site/migrate.php trägt die Datei
+//  als content_css am Modul InputfieldTinyMCE ein. Bis November 2026
+//  hieß sie ckeditor.scss (Ausgabe ckeditor/ckeditor-basic.css).
+//  Gilt nur innerhalb der Editorfläche (iframe), nicht für die Menüs.
+//
+//  Die Redakteure sollen im Editor sehen, was auf der Seite herauskommt:
+//  Farben, Schrift, Überschriften, Abstände, Links, Buttons und
+//  ausgerichtete Bilder kommen deshalb aus denselben Einstellungen wie das
+//  Stylesheet der Seite. Was nur dem Bearbeiten dient (Rahmen um
+//  verlinkte Bilder, Markierungen), steht am Ende.
+//
+//  Davor war das das Standard-Stylesheet von CKEditor mit eigenen Farben
+//  (#0782C1, #333) und eigener Schrift — Buttons erschienen blau.
+// ===========================================================================
+
+@use "sass:list";
+@use "sass:map";
+@use "sass:meta";
+@use "einstellungen/design";
+@use "basis/schriftdateien";       // @font-face
+@use "werkzeuge/fontutils";
+@use "werkzeuge/links";
+@use "erzeugt/konfiguration";
+@use "basis/variablen";            // CSS-Variablen und Flächen
+@use "basis/textfluss";            // Abstände wie auf der Seite
+
+$-bild-text: map.get(design.$abstaende, "bild-text");
+
+
+// ---------------------------------------------------------------------------
+//  Grundlage
+// ---------------------------------------------------------------------------
+
+body {
+  margin: 10px 15px;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  @include fontutils.schrift("text");
+}
+
+// Links wie auf der Seite. (Unter CKEditor luden auch die Auswahllisten
+// diese Datei und waren hier ausgenommen; bei TinyMCE nicht mehr.)
+body {
+  @include links.textlink;
+}
+
+h1 {
+  color: var(--color-headline1);
+  @include fontutils.schrift("h1");
+}
+
+h2 {
+  color: var(--color-headline2);
+  @include fontutils.schrift("h2");
+}
+
+h3 {
+  color: var(--color-headline3);
+  @include fontutils.schrift("h3");
+}
+
+// Absatzformat "Einleitung" (module/_basis/editor.php)
+p.einleitung {
+  @include fontutils.schrift("einleitung");
+}
+
+// Listen behalten im Editor ihre Punkte und den Einzug — so sieht man
+// beim Schreiben, was Liste ist
+ul, ol {
+  padding-left: 1.5em;
+}
+
+li + li {
+  margin-top: var(--abstand-liste);
+}
+
+small {
+  font-size: smaller;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-strich);
+}
+
+
+// ---------------------------------------------------------------------------
+//  Buttons — Klassen aus dem Link-Dialog (module/seite/buttons)
+//
+//  Dasselbe CSS wie auf der Seite, also auch eigene Varianten aus
+//  _buttons.scss. Ohne den Baustein gibt es die Klassen nicht.
+// ---------------------------------------------------------------------------
+
+@if list.index(konfiguration.$bausteine, "buttons") {
+  @include meta.load-css("../module/seite/buttons/buttons");
+}
+
+
+// ---------------------------------------------------------------------------
+//  Bilder — Ausrichtung wie auf der Seite (basis/_bilder.scss)
+// ---------------------------------------------------------------------------
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+img.align_left,
+img.align_right,
+img.align_center,
+figure img {
+  border-radius: var(--radius-bild);
+}
+
+figure {
+  display: table;
+}
+
+figure img {
+  display: block;
+  width: 100%;
+}
+
+figcaption {
+  display: table-caption;
+  caption-side: bottom;
+  margin-top: 8px;
+  color: var(--color-grey);
+  @include fontutils.schrift("klein");
+}
+
+img.align_right,
+figure.align_right {
+  float: right;
+  margin: 0 0 $-bild-text $-bild-text;
+}
+
+img.align_left,
+figure.align_left {
+  float: left;
+  margin: 0 $-bild-text $-bild-text 0;
+}
+
+img.align_center,
+figure.align_center {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 0 $-bild-text;
+}
+
+
+// ---------------------------------------------------------------------------
+//  Nur zum Bearbeiten
+// ---------------------------------------------------------------------------
+
+// Kein Hover im Editor: Beim Schreiben stört es, wenn Links und Buttons
+// unter dem Mauszeiger die Farbe wechseln. Die Regeln oben kommen von der
+// Seite (Textlink-Mixin, Buttons-Baustein) und werden hier zurückgesetzt.
+// Eigene Button-Varianten mit eigenem Hover brauchen hier eine eigene
+// Zeile.
+body a,
+.button,
+button[type=submit] {
+  cursor: text;
+}
+
+// Gleich spezifisch wie die Regel aus dem Mixin und weiter unten, gewinnt also
+body a:not(.button):hover {
+  color: var(--color-text);
+  background-color: transparent;
+  text-decoration-color: currentColor;
+}
+
+.button:hover,
+button[type=submit]:hover {
+  background-color: var(--color-button-bg);
+  color: var(--color-button);
+}
+
+// Verlinkte Bilder erkennbar machen
+a > img {
+  outline: 2px solid var(--color-highlight);
+  outline-offset: 2px;
+}
+
+img:hover {
+  opacity: 0.9;
+}
+
+// Sprachauszeichnung (<span lang="en">) sichtbar machen
+span[lang] {
+  font-style: italic;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  tab-size: 4;
+}
+
+code {
+  background: #fff2a8;
+}
+
+.marker {
+  background-color: yellow;
+}

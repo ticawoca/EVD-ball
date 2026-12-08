@@ -1,0 +1,80 @@
+// Baustein "Tanzkarte"
+@use "../../../scss/werkzeuge/fontutils";
+@use "../../../scss/werkzeuge/breakpoints";
+
+.tanzkarte-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(32px, 6vw, 80px);
+  align-items: center;
+  scroll-margin-top: 100px;
+
+  @include breakpoints.bis(900) { grid-template-columns: minmax(0, 1fr); }
+}
+.tanzkarte-text > * { max-width: 36em; }
+
+.tanzkarte-zitat {
+  margin: 30px 0 0;
+  padding: 0;
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--color-akzent);
+
+  cite { display: block; margin-top: 6px; font-style: normal; @include fontutils.schrift("klein"); color: var(--color-text); }
+}
+
+.tanzkarte {
+  position: relative;
+  background: var(--color-white);
+  border: 1px solid var(--color-flieder);
+  border-radius: 14px;
+  padding: 34px 34px 28px;
+  box-shadow: 0 24px 60px -24px rgb(43 23 71 / .45);
+  transform: rotate(-2deg);
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid var(--color-flieder);
+    border-radius: 8px;
+    pointer-events: none;
+  }
+  @include breakpoints.bis(900) { transform: none; max-width: 520px; }
+  @include breakpoints.bis(560) { padding: 28px 22px 20px; }
+
+  ol { list-style: none; margin: 0; padding: 0; counter-reset: tanz; }
+  li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    align-items: baseline;
+    padding: 12px 0;
+    margin: 0;
+    border-bottom: 1px dotted var(--color-lila);
+    &:last-child { border-bottom: 0; }
+    &::before {
+      counter-increment: tanz;
+      content: counter(tanz);
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--color-lila);
+      color: var(--color-white);
+      @include fontutils.schrift("klein");
+      font-weight: 700;
+    }
+  }
+  small { display: block; @include fontutils.schrift("klein"); font-size: 16px; color: #4a3a5e; }
+}
+.tanzkarte-titel {
+  @include fontutils.schrift("ballname-klein");
+  font-size: 46px;
+  color: var(--color-akzent);
+  text-align: center;
+  margin: 0 0 18px;
+}
+
+// Wie bei den Schritten: keine Ziffern und kein Einzug aus basis/_typografie.scss
+main .tanzkarte ol li { list-style-type: none; margin-left: 0; margin-top: 0; }

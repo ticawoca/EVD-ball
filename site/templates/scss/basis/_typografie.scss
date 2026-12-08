@@ -1,0 +1,105 @@
+// ===========================================================================
+//  Typografie — Schriften der Überschriften und des Texts, Listenzeichen
+//
+//  Größen und Schriftnamen in einstellungen/_schriften.scss, die Art der
+//  Listenzeichen in $liste (einstellungen/_design.scss).
+// ===========================================================================
+
+@use "sass:map";
+@use "../werkzeuge/fontutils";
+@use "../einstellungen/design";
+@use "../werkzeuge/farben";
+@use "../werkzeuge/links";
+// Schriften der Seite — Schrift und Größe je Rolle in einstellungen/_schriften.scss
+body {
+	@include fontutils.schrift("text");
+}
+
+h1 {
+	color: var(--color-headline1);
+	@include fontutils.schrift("h1");
+}
+
+h2 {
+	color: var(--color-headline2);
+	@include fontutils.schrift("h2");
+}
+
+h3 {
+	color: var(--color-headline3);
+	@include fontutils.schrift("h3");
+}
+
+// Absatzformat "Einleitung" im Editor (module/_basis/editor.php)
+p.einleitung {
+	@include fontutils.schrift("einleitung");
+}
+
+main p, main li {
+	@include links.textlink;
+}
+
+// ---------------------------------------------------------------------------
+//  Listen — Einstellungen in $liste (einstellungen/_design.scss)
+// ---------------------------------------------------------------------------
+
+$-liste: design.$liste;
+$-art: map.get($-liste, "art");
+$-groesse: map.get($-liste, "groesse");
+
+// Farbe des Zeichens. Eine Fläche kann mit der Rolle "listenzeichen" eine
+// eigene setzen; sonst gilt die Rolle aus $liste (null = keine Farbe).
+$-zeichenfarbe: null;
+@if map.get($-liste, "farbe") {
+	$-zeichenfarbe: var(--color-listenzeichen, #{farben.rolle(map.get($-liste, "farbe"))});
+}
+
+main ul li {
+	padding-left: map.get($-liste, "einzug");
+
+	& + li {
+		margin-top: var(--abstand-liste);
+	}
+
+	&::before {
+		position: absolute;
+		left: map.get($-liste, "zeichen-links");
+
+		@if $-art == "zeichen" {
+			content: "#{map.get($-liste, "zeichen")}";
+			color: $-zeichenfarbe;
+			top: 0;
+		} @else {
+			content: "";
+			width: $-groesse;
+			height: $-groesse;
+			// mittig auf der ersten Zeile
+			top: calc(0.5lh - #{$-groesse} / 2);
+		}
+
+		@if $-art == "punkt" {
+			border-radius: 50%;
+			background-color: $-zeichenfarbe;
+		}
+
+		@if $-art == "bild" {
+			$bild: url("../img/#{map.get($-liste, "bild")}");
+			@if $-zeichenfarbe {
+				// Das SVG als Maske — die Farbrolle färbt es ein
+				background-color: $-zeichenfarbe;
+				mask: $bild center / contain no-repeat;
+			} @else {
+				background: $bild center / contain no-repeat;
+			}
+		}
+	}
+}
+
+main ol li {
+	list-style-type: decimal;
+	margin-left: map.get($-liste, "einzug-nummern");
+
+	& + li {
+		margin-top: var(--abstand-liste);
+	}
+}

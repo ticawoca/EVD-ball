@@ -1,0 +1,6 @@
+# Vorlage aus dem Kit - vor dem Livegang DOMAIN ersetzen und Admin-Pfad
+# pruefen (TYP-preset-dev/doku/PROJEKTE-AUF-STAND-BRINGEN.md, 8.1).
+User-agent: *
+Disallow: /control/
+
+Sitemap: https://DOMAIN/sitemap.xml

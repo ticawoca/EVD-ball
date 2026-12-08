@@ -1,0 +1,46 @@
+// ===========================================================================
+//  Zweispaltiges Layout
+//
+//  Wird von mehreren Bausteinen benutzt (Akkordeon, Zweispalter, CTA) und
+//  gehört deshalb keinem einzelnen. Steht hier statt in scss/basis/_abstaende,
+//  damit es nur dann im CSS landet, wenn es auch jemand braucht.
+//
+//  Einbinden im SCSS des Bausteins:
+//      @use "../_basis/spalten";
+//
+//  Sass gibt den Block nur einmal aus, egal wie viele Bausteine ihn
+//  einbinden. Nimmt ein Projekt alle diese Bausteine heraus, verschwindet
+//  auch dieses CSS — ohne dass jemand daran denken muss.
+// ===========================================================================
+
+@use "../../scss/werkzeuge/breakpoints";
+
+.two-columns {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+
+  .column {
+    width: calc(50% - var(--column-abstand) / 2);
+  }
+
+  /**
+   * Unter 900px untereinander statt nebeneinander. Vorher gab es keinen
+   * Umbruch — auf dem Handy standen die beiden Spalten weiter mit je
+   * 50 % nebeneinander. Wert und Vorgehen aus EDS.
+   */
+  @include breakpoints.bis(900) {
+    flex-wrap: wrap;
+
+    .column {
+      width: 100%;
+
+      // Gestapelt ein fester Abstand wie in SWA. --column-abstand wäre
+      // hier zu groß (bis 90px, fast der Abstand zwischen Abschnitten) -
+      // die beiden Spalten gehören aber zusammen.
+      & + .column {
+        margin-top: 2rem;
+      }
+    }
+  }
+}

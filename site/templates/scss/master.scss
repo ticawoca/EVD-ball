@@ -1,0 +1,47 @@
+// ===========================================================================
+//  Stylesheet des Projekts
+//
+//  Die Reihenfolge hier ist die Reihenfolge im CSS — spätere Regeln
+//  stechen frühere bei gleicher Spezifität.
+//
+//  einstellungen/  Was stelle ich je Projekt ein? _design.scss (Farben,
+//                  Flächen, Formen, Maße, Pfeil), _schriften.scss
+//                  (Schriftnamen, @font-face, Größen); was vorgeladen
+//                  wird, steht in fonts/vorladen.php
+//  werkzeuge/      Welche Mixins und Funktionen gibt es? Erzeugen kein
+//                  CSS; jede Datei bindet sich ein, was sie braucht
+//  basis/          Das CSS jeder Seite außerhalb der Bausteine: Elemente
+//                  (Typografie, Textfluss, Bilder), Seitenaufbau
+//                  (.wrapper, Abschnittsabstände), Sprunglink, Footer
+//  erzeugt/        vom Generator geschrieben, nie von Hand ändern
+//  ../module/      die Bausteine, eingesammelt über erzeugt/_bausteine.scss.
+//                  module/_basis/ sind deren gemeinsame Helfer (Spalten,
+//                  Einbettung) — nicht zu verwechseln mit basis/ hier.
+// ===========================================================================
+
+
+// CSS-Variablen der Einstellungen und die Flächen — vor allem anderen
+@use "basis/variablen";
+@use "basis/schriftdateien";
+
+// Reset und Grundgerüst der Elemente
+@use "basis/browser-ausgleich";
+@use "basis/seite";
+@use "basis/textfluss";
+@use "basis/abstaende";
+@use "basis/typografie";
+
+// Sprunglink, Bilder im Text, Footer
+@use "basis/sprunglink";
+@use "basis/bilder";
+@use "basis/footer";
+
+
+/*
+Bausteine aus site/templates/module/inhalt/ und module/seite/
+
+Die Liste schreibt module/_basis/bausteine.php bei jedem Seitenaufruf
+mit $config->bausteineScss = true. Baustein entfernen = Ordner löschen und eine
+Seite aufrufen; hier ist nichts zu ändern.
+*/
+@use "erzeugt/bausteine";

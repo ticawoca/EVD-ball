@@ -1,0 +1,77 @@
+// ===========================================================================
+//  Fixe Kopfzeile — 'fix' => true
+//
+//  Eingebunden von _kopfzeile.scss. .ist-fix setzt das Skript aus
+//  body-ende.php, sobald der Header aus dem Bild ist. Größen in
+//  $kopfzeile-fix (einstellungen/_design.scss).
+// ===========================================================================
+
+@use "sass:map";
+@use "../../../scss/einstellungen/design";
+
+$-logo: map.get(design.$kopfzeile-fix, "logo-breite");
+
+// Sprungziele und per Tab erreichte Elemente nicht unter der Zeile
+// verstecken. Vor dem ersten Fixieren gilt der Schätzwert.
+html {
+  scroll-padding-top: var(--kopfzeile-fix-hoehe, 6rem);
+}
+
+// Logo der fixen Zeile ('logo-fix') nur dort zeigen
+.logo-bild-fix {
+  display: none;
+}
+
+header .logo-line-outer.ist-fix {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  // Über Keyvisual (5) und der Zeile bei 'ueber-bild' (10)
+  z-index: 100;
+  background-color: var(--color-bg);
+  box-shadow: 0 2px 12px #00000026;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: kopfzeile-einblenden 300ms ease-out;
+  }
+
+  // Etwas Luft, falls der Burger-Knopf höher ist als das kleine Logo
+  .logo-line {
+    row-gap: 0;
+    padding-block: 0.4rem;
+  }
+
+  .logo {
+    padding-block: map.get(design.$kopfzeile-fix, "abstand");
+
+    img {
+      width: clamp(#{map.get($-logo, "min")}, #{map.get($-logo, "fluid")}, #{map.get($-logo, "max")});
+    }
+
+    &:has(.logo-bild-fix) .logo-bild {
+      display: none;
+    }
+    .logo-bild-fix {
+      display: block;
+    }
+  }
+
+  // Abstände, die nur neben dem großen Logo Sinn haben
+  .navigation {
+    margin-bottom: 0;
+  }
+
+  // Ein langer Burger darf nicht unten aus dem Fenster laufen. Er beginnt
+  // an der Oberkante der Zeile, also am Fensterrand.
+  .nav-mobile-outer {
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+}
+
+@keyframes kopfzeile-einblenden {
+  from {
+    transform: translateY(-100%);
+  }
+}

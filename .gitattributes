@@ -1,0 +1,4 @@
+#  .module-Dateien sind PHP: GitHub zaehlt und faerbt sie entsprechend,
+#  git diff zeigt im Abschnittskopf die zugehoerige Funktion.
+*.module linguist-language=PHP
+*.module diff=php

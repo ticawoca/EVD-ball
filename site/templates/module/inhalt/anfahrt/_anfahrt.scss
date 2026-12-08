@@ -1,0 +1,32 @@
+// Baustein "Anfahrt"
+@use "../../../scss/werkzeuge/fontutils";
+@use "../../../scss/werkzeuge/breakpoints";
+
+.anfahrt {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+  scroll-margin-top: 100px;
+  @include breakpoints.bis(900) { grid-template-columns: minmax(0, 1fr); }
+}
+.anfahrt-adresse { font-style: normal; font-size: 22px; line-height: 1.45; margin: 16px 0 22px; }
+.anfahrt-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.anfahrt-karte {
+  margin: 0;
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius-bild); display: block; }
+  figcaption { @include fontutils.schrift("klein"); margin-top: 6px; }
+}
+.anfahrt-ohne-bild {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-bild);
+  border: 2px dashed var(--color-lila);
+  background:
+    repeating-linear-gradient(35deg, transparent 0 38px, rgb(136 94 164 / .16) 38px 40px),
+    repeating-linear-gradient(-55deg, transparent 0 52px, rgb(136 94 164 / .12) 52px 54px),
+    var(--color-white);
+  @include fontutils.schrift("button");
+  color: var(--color-akzent);
+}

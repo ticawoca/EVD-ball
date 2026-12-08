@@ -1,0 +1,122 @@
+// Baustein "Ball-Hero" — Kopf der Startseite wie auf dem Plakat
+@use "../../../scss/werkzeuge/fontutils";
+
+.ballhero-section { padding: 0 !important; margin: 0 !important; }
+
+.ballhero {
+  position: relative;
+  isolation: isolate;
+  text-align: center;
+  color: var(--color-hauch);
+  padding-top: clamp(24px, 3.5vw, 40px);
+  background:
+    radial-gradient(60% 50% at 50% 38%, rgb(201 185 220 / .22), transparent 70%),
+    radial-gradient(90% 70% at 10% 100%, rgb(43 23 71 / .7), transparent 70%),
+    var(--color-akzent);
+
+  .wrapper { position: relative; }
+}
+
+.ballhero-absender {
+  @include fontutils.schrift("klein");
+  font-size: 17px;
+  letter-spacing: .04em;
+  margin: 0;
+}
+
+.ballhero-bild {
+  --mond: min(400px, 78vw);
+  position: relative;
+  width: var(--mond);
+  aspect-ratio: 1;
+  margin: clamp(10px, 2vw, 20px) auto 0;
+
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+}
+
+// Das Tanzpaar sitzt im Mond: 300 von 400 Einheiten = 75 %
+.ballhero-paar {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 62%;
+  height: 62%;
+  object-fit: contain;
+  transform: translate(-50%, -52%);
+}
+
+.ballhero-linie {
+  fill: none;
+  stroke: var(--color-gold);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+.ballhero-stern { fill: var(--color-gold); }
+
+.ballhero-titel {
+  position: relative;
+  z-index: 2;
+  margin: calc(min(400px, 78vw) * -.30) 0 0 !important;
+  color: inherit;
+}
+.ballhero-vortitel {
+  display: block;
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: translateX(-36%);
+}
+.ballhero-name {
+  display: block;
+  @include fontutils.schrift("ballname");
+  color: var(--color-gold);
+  margin: .04em 0 .08em;
+  text-shadow: 0 4px 30px rgb(43 23 71 / .55);
+}
+.ballhero-untertitel {
+  @include fontutils.schrift("untertitel");
+  margin: 0;
+}
+.ballhero-termin {
+  margin: 28px auto 0;
+  font-size: clamp(19px, 2.2vw, 23px);
+  line-height: 1.45;
+
+  strong { color: var(--color-gold); }
+}
+.ballhero-hinweis {
+  display: inline-block;
+  margin: 22px auto 0;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: var(--color-gold);
+  color: var(--color-nacht);
+  @include fontutils.schrift("button");
+}
+.ballhero-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 30px;
+}
+.ballhero .ball-welle { margin-top: clamp(40px, 6vw, 72px); fill: var(--color-nacht); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ballhero-linie { stroke-dashoffset: 1; animation: ball-zeichnen 2.6s cubic-bezier(.6, .05, .3, 1) .3s forwards; }
+  .ballhero-stern { transform-box: fill-box; transform-origin: center; animation: ball-funkeln 3.4s ease-in-out infinite; }
+  g:nth-of-type(2n) > .ballhero-stern { animation-delay: 1.1s; }
+  g:nth-of-type(3n) > .ballhero-stern { animation-delay: 2.2s; }
+  .ballhero-name { animation: ball-auf 1.2s ease-out both; }
+}
+@keyframes ball-zeichnen { to { stroke-dashoffset: 0; } }
+@keyframes ball-funkeln { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.7); } }
+@keyframes ball-auf { from { opacity: 0; transform: translateY(14px); } }
+
+@media (max-width: 640px) {
+  .ballhero-vortitel { transform: translateX(-30%); }
+}

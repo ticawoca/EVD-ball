@@ -1,0 +1,46 @@
+// Baustein "Schritte"
+@use "../../../scss/werkzeuge/fontutils";
+@use "../../../scss/werkzeuge/breakpoints";
+
+.schritte {
+  scroll-margin-top: 100px;
+
+  .schritte-titel { text-align: center; margin-bottom: clamp(28px, 4vw, 48px); }
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+    counter-reset: schritt;
+    @include breakpoints.bis(700) { grid-template-columns: minmax(0, 1fr); }
+  }
+  li {
+    position: relative;
+    padding: 78px 0 0;
+    margin: 0;
+    &::before {
+      counter-increment: schritt;
+      content: counter(schritt);
+      position: absolute;
+      top: 0; left: 0;
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      border: 2px solid var(--color-gold);
+      color: var(--color-gold);
+      display: grid; place-items: center;
+      padding-right: 4px;
+      @include fontutils.schrift("ballname-klein");
+      font-size: 40px;
+    }
+  }
+  h3 { color: var(--color-gold); margin-bottom: 8px; }
+  .schritte-hinweis { text-align: center; margin-top: 28px; }
+  .schritte-aktion { text-align: center; margin-top: clamp(28px, 4vw, 44px); }
+}
+
+// Die nummerierte Liste im Fließtext (basis/_typografie.scss) bringt Ziffern
+// und Einzug mit — hier zählt der Kreis
+main .schritte ol li { list-style-type: none; margin-left: 0; }

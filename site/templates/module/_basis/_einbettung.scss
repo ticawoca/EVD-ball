@@ -1,0 +1,32 @@
+// Rahmen für eingebettete Fremdinhalte — YouTube, Google Maps
+//
+// Geteilt zwischen den Bausteinen "youtube" und "googlemap": Beide
+// brauchen denselben Rahmen, einen Kasten mit festem Seitenverhältnis,
+// in dem das iframe die ganze Fläche einnimmt.
+//
+// Eingebunden wird die Datei per @use nur von diesen beiden Modulen.
+// Sass gibt sie dabei nur einmal aus, auch wenn beide im Projekt sind.
+// Ist keiner von beiden da, entsteht aus dieser Datei keine einzige
+// Regel.
+//
+// Die Klassennamen stammen aus dem EDS-Projekt und bleiben absichtlich
+// so: Der Zustimmungs-Manager Prive sucht nach genau .embed-iframe mit
+// data-service (module/seite/zustimmung-prive).
+
+.embed-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-bild);
+
+  // Seitenverhältnis 16:9 — aspect-ratio genügt, weil der Kasten nichts
+  // weiter enthält als das iframe.
+  aspect-ratio: 16 / 9;
+
+  .embed-iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+}

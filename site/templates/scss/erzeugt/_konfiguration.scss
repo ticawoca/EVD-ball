@@ -1,0 +1,35 @@
+// ERZEUGT von module/_basis/bausteine.php beim Seitenaufruf mit
+// $config->bausteineScss = true (lokale config.php). Nicht von Hand ändern.
+
+// Alle Bausteine, die es im Projekt gibt
+$bausteine: ("buttons", "accordion", "adresse", "anfahrt", "ball", "ballhero", "ballschluss", "band", "body", "datensicherung", "eckdaten", "formular", "gallery", "kopfzeile", "schritte", "scroll-to-top", "sitemap", "tanzkarte", "two_columns",);
+
+// seite/buttons/konfiguration.php
+$buttons: ("link-klassen": ("button",),);
+
+// inhalt/accordion/konfiguration.php
+$accordion: ("felder": ("matrix", "contentmatrix",), "pfeil": null,);
+
+// seite/adresse/konfiguration.php
+$adresse: ("adresse": ("company", "street", "city",), "kontakt": ("phone", "email",), "socialmedia": (), "oeffnungszeiten": false,);
+
+// seite/ball/konfiguration.php
+$ball: ("formular": "anmeldung", "anmeldeseite": "anmeldung", "preis": 40, "max-karten": 8, "zweck": "Dekanatsball 2027", "absender": "noreply@freising-evangelisch.de", "termin": "Samstag, 24. April 2027, ab 19 Uhr", "ort": "Gasthaus Stulberger, Erdinger Straße 6, 85447 Fraunberg", "ausblenden": ("zu": ("matrix_schritte",), "danach": ("matrix_eckdaten", "matrix_tanzkarte", "matrix_band", "matrix_schritte", "matrix_anfahrt", "matrix_accordion", "matrix_two_columns",),), "nur-danach": ("matrix_gallery",),);
+
+// seite/datensicherung/konfiguration.php
+$datensicherung: ("alle-tage": 2, "aufbewahren-tage": 365, "schutzwort": "protected", "ohne-inhalt": ("caches", "process_jumplinks_nf",),);
+
+// inhalt/formular/konfiguration.php
+$formular: ("formular": "", "datenschutz-feld": "datenschutz", "datenschutz-wort": "", "pfeil": null,);
+
+// seite/kopfzeile/konfiguration.php
+$kopfzeile: ("variante": "ohne-button", "logo": "logo.svg", "fix": false, "logo-fix": "",);
+
+// seite/scroll-to-top/konfiguration.php
+$scroll-to-top: ("ab": 600, "pfeil": null,);
+
+// seite/sitemap/konfiguration.php
+$sitemap: ("ohne-templates": (),);
+
+// inhalt/two_columns/konfiguration.php
+$two_columns: ("hintergrund-klasse": "bg-1", "aufteilungen": ("1-1", "2-1", "1-2",),);

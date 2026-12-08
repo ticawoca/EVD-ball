@@ -1,0 +1,271 @@
+<html>
+<head>
+	<title>ProFields Combo Fieldtype</title>
+</head>
+<body>
+<h1 id='headline-text' class='uk-margin-remove-top uk-margin-bottom'>ProFields: Combo field</h1>
+<div id='content-body'>
+
+<p class="uk-text-lead">A single Combo field can have as many other fields in it as you want, but it’s still just one field in ProcessWire, and it consumes no more resources than one field in ProcessWire, making it especially efficient.</p>
+
+<p>The word “Combo” in this case refers to “Combination”. A Combo field lets you have a combination of different fields within it. But unlike other ProFields modules, or other solutions in ProcessWire, the fields in your Combo don’t use other ProcessWire fields, and it doesn’t use other ProcessWire pages. Combo is easy to use, supports numerous input types, is built for use with multiple languages (when enabled in ProcessWire), and is highly efficient and well optimized for searching. <a href="https://processwire.com/blog/posts/about-the-new-processwire-profields-combo-field/">Read more about Combo fields in this blog post</a></p>
+
+<h3>Combo field documentation</h3>
+
+<ul class='jumplinks'><li class='n1 jumplinks-parent'><a href='#getting-started'>Getting started</a>
+<ul class='jumplinks'><li class='n2'><a href='#requirements'>Requirements</a></li><li class='n3'><a href='#installation'>Installation</a></li></ul><li class='n4 jumplinks-parent'><a href='#usage'>Usage</a><ul class='jumplinks'><li class='n5'><a href='#creating-a-combo-field'>Creating a Combo field</a></li><li class='n6 jumplinks-parent'><a href='#using-your-combo-field-from-template-files'>Using your Combo field from template files</a><ul class='jumplinks'><li class='n7'><a href='#formatted-vs-unformatted-values'>Formatted vs. unformatted values</a></li></ul><li class='n8'><a href='#modifying-combo-fields-from-the-api'>Modifying Combo fields from the API</a></li><li class='n9'><a href='#searching-combo-fields'>Searching Combo fields</a></li><li class='n10'><a href='#using-combo-fields-in-formbuilder'>Using Combo fields in FormBuilder</a></li></ul><li class='n11 jumplinks-parent'><a href='#subfield-specific-notes'>Subfield specific notes</a><ul class='jumplinks'><li class='n12'><a href='#date-time-fields'>Date/time fields</a></li><li class='n13'><a href='#float-fields'>Float fields</a></li><li class='n14'><a href='#single-and-multiple-selection-fields'>Single and multiple selection fields</a></li></ul><li class='n15 jumplinks-parent'><a href='#support-upgrades-and-terms'>Support/upgrades and terms</a><ul class='jumplinks'><li class='n16'><a href='#support-and-upgrades'>Support and upgrades</a></li><li class='n17'><a href='#terms-and-conditions'>Terms and conditions</a></li></ul><li class='n18 jumplinks-parent'><a href='#tips-tricks-pitfalls-and-more'>Tips, tricks, pitfalls and more</a><ul class='jumplinks'><li class='n19'><a href='#combo-field-phpdoc'>Combo field phpdoc</a></li><li class='n20'><a href='#be-careful-with-changing-subfield-type'>Be careful with changing subfield type</a></li><li class='n21'><a href='#using-verbose-column-names'>Using verbose column names</a></li><li class='n22'><a href='#optimizing-database-schema'>Optimizing database schema</a></li><li class='n23'><a href='#using-backup-data'>Using backup data</a></li></ul></li></ul>
+
+<hr /><a name='getting-started' href='#'></a><h2>Getting started</h2>
+
+<p>Versions of Combo released prior to January 2, 2021 are beta versions and may not be fully production ready, so test thoroughly before using outside of a development and/or testing environment. Non beta versions of Combo released after January 1, 2021 are production ready.</p>
+
+<a name='requirements' href='#'></a><h3>Requirements</h3>
+
+<ul><li>ProcessWire 3.0.164 or newer</li>
+	<li>PHP 5.6 or newer</li>
+	<li>MySQL 5.7 or newer (recommended, though not yet required)</li>
+</ul><a name='installation' href='#'></a><h3>Installation</h3>
+
+<ol><li>
+	<p>Unzip the contents of the FieldtypeCombo.zip file into <u>/site/modules/FieldtypeCombo/</u></p>
+	</li>
+	<li>
+	<p>In the ProcessWire admin, click: Modules &gt; Refresh.</p>
+	</li>
+	<li>
+	<p>In the Modules &gt; Site tab, click “Install” for Fieldtype &gt; Combo.</p>
+	</li>
+</ol><hr /><a name='usage' href='#'></a><h2>Usage</h2>
+
+<a name='creating-a-combo-field' href='#'></a><h3>Creating a Combo field</h3>
+
+<p>You can create a new Combo subfield in the ProcessWire admin by navigating to: Setup &gt; Fields &gt; Add New. When it asks for “Type” choose “ProFields: Combo”. After creating the new field, you should be on the “Details” tab of the field editor. This is where most of your work will be done in building your Combo field.</p>
+
+<p>A Combo field has “subfields” which each represent a secondary field within the Combo field. For instance, if your Combo field is named “mailing_address", then you might have these subfields:</p>
+
+<ul><li>first_name</li>
+	<li>last_name</li>
+	<li>street</li>
+	<li>city</li>
+	<li>state</li>
+	<li>zip</li>
+</ul><p>Each subfield has a “Type”, which can be any one of the following:</p>
+
+<ul><li>AsmSelect</li>
+	<li>Checkbox</li>
+	<li>Checkboxes (multiple selection)</li>
+	<li>CKEditor (rich text editor)</li>
+	<li>CKEditorLanguage (multi-language rich text editor)</li>
+	<li>Datetime (date or date and time)</li>
+	<li>Email</li>
+	<li>Float</li>
+	<li>Integer</li>
+	<li>Page (single or multiple selection)</li>
+	<li>Radios (single selection)</li>
+	<li>Select (single selection)</li>
+	<li>SelectMultiple (multiple selection)</li>
+	<li>Text (1 line)</li>
+	<li>TextLanguage (multi-language)</li>
+	<li>Textarea (multiple lines)</li>
+	<li>TextareaLanguage (multi-language)</li>
+	<li>Toggle (yes/no, on/off, etc.)</li>
+	<li>URL</li>
+</ul><p><em>Additional types may also be available, depending on what Inputfield modules you have installed.</em></p>
+
+<p>Each subfield type has different configuration settings. These will appear after you add a subfield and click Save. Return to your subfield to finish configuring its settings. After configuration, you must click <em>Save</em> again before the subfield will be active.</p>
+
+<p>When creating your Combo field, it's helpful to add it to a Page template early-on, and then edit a page using that template. Keep the page editor open in another tab of your browser so that you can refresh and preview your Combo field as you build it.</p>
+
+<p class="uk-text-meta">Editing a Combo field’s settings in Setup &gt; Fields:</p>
+
+<p><img alt="screen_shot_2020-12-04_at_2_27_12_pm_1200x0-is.png" class="bordered" src="https://processwire.com/site/assets/files/2831/screen_shot_2020-12-04_at_2_27_12_pm_1200x0-is.png" width="1200" /></p>
+
+<p class="uk-text-meta">How the mailing_address field above appears in the page editor:</p>
+
+<p><img alt="screen_shot_2020-12-04_at_2_29_25_pm_1200x0-is.png" src="https://processwire.com/site/assets/files/2831/screen_shot_2020-12-04_at_2_29_25_pm_1200x0-is.png" width="1200" /></p>
+
+<hr /><a name='using-your-combo-field-from-template-files' href='#'></a><h3>Using your Combo field from template files</h3>
+
+<p>For the purposes of this documentation, let’s assume your Combo field is named <code>mailing_address</code>. You would access the value of your Combo field from <code>$page-&gt;mailing_address</code>, typically followed by the name of a subfield within it, i.e.</p>
+
+<pre><code class='language-php'>echo $page-&gt;mailing_address-&gt;city;</code></pre>
+
+<p>If you will be accessing more than one subfield, then it's preferable to get the Combo field value and then access the subfields off of it, like this:</p>
+
+<pre><code class='language-php'>$m = $page-&gt;mailing_address;
+echo "$m-&gt;city, $m-&gt;state $m-&gt;zip"; // i.e. Atlanta, GA 30307</code></pre>
+
+<p>The value of <code>$page-&gt;mailing_address</code> without a subfield is an object of type <code>ComboValue</code> or <code>ComboValueFormatted</code>, depending on the output formatting state of <code>$page</code>.</p>
+
+<a name='formatted-vs-unformatted-values' href='#'></a><h4>Formatted vs. unformatted values</h4>
+
+<p>A <code>ComboValueFormatted</code> is suitable for front-end output purposes, whereas a <code>ComboValue</code> is suitable for modification and saving from the ProcessWire API. The <code>ComboValueFormatted</code> will contain subfield values that have <code>Textformatter</code> modules applied to them or are in some other output-ready state.</p>
+
+<p>On front-end development, you'll almost always be dealing with a <code>ComboValueFormatted</code>, but if you need an unformatted version, you can get it from <code>$page</code> like this:</p>
+
+<pre><code class='language-php'>$mailing_address = $page-&gt;getUnformatted('mailing_address');</code></pre>
+
+<p class="pw-xtra-info">Alternatively, you can call <code>$page-&gt;of(false);</code> to turn off output formatting, and then access <code>$page-&gt;mailing_address</code> and it will be an unformatted version.</p>
+
+<p>If you want to output a table of all subfields and their types, you can do so with the <code>render()</code> method. This is intended just as a developer information tool and not as something you would actually use in production:</p>
+
+<pre><code class='language-php'>echo $page-&gt;mailing_address-&gt;render();</code></pre>
+
+<p class="uk-text-meta">Output of a Combo field render() method:</p>
+
+<p><img alt="" src="https://processwire.com/site/assets/files/2831/screen_shot_2020-12-18_at_4_12_13_pm.1200x0-is.png" width="1200" /></p>
+
+<hr /><a name='modifying-combo-fields-from-the-api' href='#'></a><h3>Modifying Combo fields from the API</h3>
+
+<p>Modifying values in Combo fields is very similar to modifying them on Page fields — it's very simple. The main difference you have to keep in mind is that Combo values come in two flavors: <code>ComboValue</code> and <code>ComboValueFormatted</code>. The formatted variety can't be used for modification, only for output. Below is an example of how we might change a couple of subfields from the API:</p>
+
+<pre><code class='language-php'>$page-&gt;of(false); // turn off output formatting (if needed)
+$page-&gt;mailing_address-&gt;street = '123 Atlanta Ave';
+$page-&gt;mailing_address-&gt;city = 'Atlanta';
+$page-&gt;save('mailing_address');</code></pre>
+
+<hr /><a name='searching-combo-fields' href='#'></a><h3>Searching Combo fields</h3>
+
+<p>To find pages based on values in the Combo field, your selector should refer to the subfields by name:</p>
+
+<pre><code class='language-php'>$pages-&gt;find("mailing_address.city=Atlanta");</code></pre>
+
+<p>Unlike other fields in ProcessWire, you can also search all subfields at the same time by using only the Combo field name (without the subfield):</p>
+
+<pre><code class='language-php'>$pages-&gt;find("mailing_address=Atlanta");</code></pre>
+
+<p>When searching <strong>date/datetime fields</strong>, you can specify any PHP recognized date string:</p>
+
+<pre><code class='language-php'>$pages-&gt;find("mailing_address.arrival_date&gt;=yesterday"); // example 1
+$pages-&gt;find("mailing_address.arrival_date&gt;=2020-01-01"); // example 2</code></pre>
+
+<p>When searching <strong>single or multi-selection fields</strong>, if your defined options include separate value and label (<code>value=label</code>, i.e. <code>ga=Georgia</code>) then you should search for the <code>value</code> portion, rather than the label:</p>
+
+<pre><code class='language-php'>$pages-&gt;find("mailing_address.state=ga");</code></pre>
+
+<p>When searching <strong>single or multi-page reference fields</strong>, you can search by page ID or path.</p>
+
+<pre><code class='language-php'>$pages-&gt;find('mailing_address.country=4321');  // by ID
+$pages-&gt;find('mailing_address.country=/countries/usa/'); // by path</code></pre>
+
+<p>It's also fine to use the Page object directly in the selector:</p>
+
+<pre><code class='language-php'>$country = $pages-&gt;get('/countries/usa/'); 
+$pages-&gt;find("mailing_address.country=$country");</code></pre>
+
+<p>Most <strong>text and textarea subfields</strong> use a fulltext index and thus can be searched using any of ProcessWire’s <a href="https://processwire.com/docs/selectors/operators/">partial text and word matching operators</a>:</p>
+
+<pre><code class='language-php'>$pages-&gt;find("mailing_address.first_name*=Matt"); // Matt or Matthew</code></pre>
+
+<p>These text matching operators can also be used when searching the Combo field as a whole. For instance, here we are are using the <code>~|=</code> “Contains any words” operator:</p>
+
+<pre><code class='language-php'>$pages-&gt;find("mailing_address~|=Will William Bill Matt Matthew");</code></pre>
+
+<p class="pw-xtra-info">When searching multi-language fields, please note that Combo searches all languages at the same time. This is different from the ProcessWire core multi-language fields which search in the current user language.</p>
+
+<a name='using-combo-fields-in-formbuilder' href='#'></a><h3>Using Combo fields in FormBuilder</h3>
+
+<p>Unlike other ProFields modules, Combo fields can be used in FormBuilder. In this case, it is the InputfieldCombo module that can be used, as FormBuilder does not use Fieldtype modules. To use a Combo field in FormBuilder, first you'll need to enable it as an allowed Inputfield module in the FormBuilder module configuration. Once you have done that, edit a form in Setup &gt; Forms and add a new field. You should now see the option of "ProFields: Combo" as a field type for your new form field.</p>
+
+<p>FormBuilder opens a modal window when configuring a field, and this window closes when you save. This is usually convenient, but in the case of Combo fields, it's a little annoying because configuring a Combo field often involves saving and returning to your spot for additional settings. I'll be upgrading FormBuilder to provide an alternative to the auto-closing modal window, so stay tuned.</p>
+
+<hr /><a name='subfield-specific-notes' href='#'></a><h2>Subfield specific notes</h2>
+
+<a name='date-time-fields' href='#'></a><h3>Date/time fields</h3>
+
+<p>The value of date/time fields is always in ISO-8601 format (i.e. YYYY-MM-DD HH:MM:SS). This is different from ProcessWire datetime fields where you can choose the output format. So if you want to format a date field differently, use ProcessWire’s <a href="https://processwire.com/api/ref/functions/wire-date/">wireDate</a> function. For example:</p>
+
+<pre><code class='language-php'>// output: "12/16/2020"
+echo wireDate('m/d/Y', $page-&gt;combo_field-&gt;date_subfield); 
+
+// output: "2 days ago"
+echo wireDate('relative', $page-&gt;combo_field-&gt;date_subfield);</code></pre>
+
+<p>While dates are stored and output in ISO-8601 format, note that you do not have to use ISO-8601 format when searching date fields unless you want to.</p>
+
+<a name='float-fields' href='#'></a><h3>Float fields</h3>
+
+<p>You can optionally use the DECIMAL column type for float fields if you want to. To do this, after creating your Float field, click the “Advanced” tab in the field editor and choose the option to allow database schema customization. Save. Then on the “Details” tab, open the “Database schema” section of your Float field. Choose the “Decimal” type. After doing so, enter the precision and scale in the Schema options that appears. Save.</p>
+
+<a name='single-and-multiple-selection-fields' href='#'></a><h3>Single and multiple selection fields</h3>
+
+<p>Single and multiple selection fields in Combo include: AsmSelect, Checkboxes, Radios, Select, SelectMultiple, and any others you may have installed. When defining the selectable options for these fields, you have the choice of entering just option values, or value and label. I recommend using the <code>value=label</code> option (separate values and labels). Not only does this enable you to support multi-language options, but it also ensures that any changes to a label need not affect any existing data. Of course, you should avoid making changes to the "value" portion of an option once they are in active use.</p>
+
+<p><strong>When your Combo value came from a page with output formatting on (ComboValueFormatted):</strong> the value of a single-selection field is a <code>ComboSelectedValue</code> object. And the value of a multi-selection field is a PHP array of ComboSelectedValue objects. The string value of a ComboSelectedValue is simply the option label in the user’s current language. Meaning, you can output it as if it were a string:</p>
+
+<pre><code class='language-php'>echo $page-&gt;mailing_address-&gt;country; // i.e. United States</code></pre>
+
+<p>For a multiple-selection value, it will be an array:</p>
+
+<pre><code class='language-php'>foreach($page-&gt;mailing_address-&gt;favorite_colors as $color) {
+  echo "&lt;li&gt;$color&lt;/li&gt;"; // i.e. Blue
+}</code></pre>
+
+<p>You can also access the value and label independently from a ComboSelectedValue:</p>
+
+<pre><code class='language-php'>echo $page-&gt;mailing_address-&gt;country-&gt;value; // i.e. US
+echo $page-&gt;mailing_address-&gt;country-&gt;label; // i.e. United States</code></pre>
+
+<p>Note: for consistency with ProcessWire’s Options field, you can also refer to the "label" as "title", either will work and produce the same output.</p>
+
+<p><strong>When your Combo value came from a page with output formatting OFF (ComboValue):</strong> the value of a single-selection field is a regular string containing the selected value only. And the value of a multi-selection field is a PHP array of strings, each containing a selected value. Labels are not present on unformatted values.</p>
+
+<pre><code class='language-php'>echo $page-&gt;mailing_address-&gt;country; // i.e. US
+echo implode(', ', $page-&gt;mailing_address-&gt;favorite_colors); // i.e. blue, red, green</code></pre>
+
+<hr /><a name='support-upgrades-and-terms' href='#'></a><h2>Support/upgrades and terms</h2>
+
+<a name='support-and-upgrades' href='#'></a><h3>Support and upgrades</h3>
+
+<p>The Combo field is part of the ProFields commercial module package and is supported in the dedicated ProFields support board at in the <a href="https://processwire.co/talk/">ProcessWire forums</a> (login with active subscription required). If your support/upgrades subscription has expired, send a PM to "ryan" in the forums anytime and we can reset your renewal invoice so that it can be used to restore support and upgrades access.</p>
+
+<a name='terms-and-conditions' href='#'></a><h3>Terms and conditions</h3>
+
+<p>You may not copy or distribute ProFields modules, except on site(s) you have registered it for with Ryan Cramer Design, LLC. It is okay to make copies for use on staging or development servers specific to the site you registered for. This service/software includes 1-year of support through the ProcessWire ProFields Support forum and/or email.</p>
+
+<p>In no event shall Ryan Cramer, Ryan Cramer Design, LLC or ProcessWire be liable for any special, indirect, consequential, exemplary, or incidental damages whatsoever, including, without limitation, damage for loss of business profits, business interruption, loss of business information, loss of goodwill, or other pecuniary loss whether based in contract, tort, negligence, strict liability, or otherwise, arising out of the use or inability to use ProcessWire ProFields, even if Ryan Cramer Design, LLC / ProcessWire has been advised of the possibility of such damages.</p>
+
+<p>ProFields are provided "as-is" without warranty of any kind, either expressed or implied, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose. The entire risk as to the quality and performance of the program is with you. Should the program prove defective, you assume the cost of all necessary servicing, repair or correction. Should you run into any trouble with ProFields, please email for support or visit the ProFields Support forum, we are here to help.</p>
+
+<hr /><a name='tips-tricks-pitfalls-and-more' href='#'></a><h2>Tips, tricks, pitfalls and more</h2>
+
+<a name='combo-field-phpdoc' href='#'></a><h3>Combo field phpdoc</h3>
+
+<p>When editing a Combo field (Setup &gt; Fields &gt; your_combo_field), see the "Advanced" tab for a custom phpdoc class definition of your Combo field. This is handy if you use an IDE like PhpStorm, as it tells your IDE everything it needs to know about your Combo field so that it can help with code assistance and quality. You can copy/paste this phpdoc definition into your own file and include it from your site template files.</p>
+
+<p class="uk-text-meta">Combo field phpdoc setting:</p>
+
+<p><img alt="" src="https://processwire.com/site/assets/files/2831/screen_shot_2020-12-18_at_3_52_03_pm.1200x0-is.png" width="1200" /></p>
+
+<a name='be-careful-with-changing-subfield-type' href='#'></a><h3>Be careful with changing subfield type</h3>
+
+<p>It’s very easy to change a subfield type in Combo fields. But this is something that you should avoid doing once you have pages storing data for the field. This is because when you change the type, it's literally changing the database schema as well. So if you change a Float field to an Integer field, any values after the decimal are now truncated to be integers. Maybe that's what you want, or maybe not. It's just something to be aware of.</p>
+
+<a name='using-verbose-column-names' href='#'></a><h3>Using verbose column names</h3>
+
+<p>Combo uses short ID/number-based column names for its <code>field_*</code> database tables. For example <code>i3</code> might be a column name. You can optionally tell it to use verbose column names, which make it also include the subfield name, i.e. <code>i3_city</code>. For most users it will make no difference, as you don't typically work directly in the database. But for the few that it might matter to, you can tell Combo to use the verbose column names, so that you can tell what they are outside of ProcessWire, or in backup files. This option can be enabled on the Advanced tab in the field editor.</p>
+
+<a name='optimizing-database-schema' href='#'></a><h3>Optimizing database schema</h3>
+
+<p>When configuring your Combo field, the "Advanced" tab has an option to enable custom database schema definition on a subfield-by-subfield basis. All you have to do is enable the option, Save, and then you'll see a "Database schema" setting in search one of your subfields.</p>
+
+<p>This is useful in some cases. For instance, in the "Float fields" section earlier, we discussed how to use a DECIMAL schema for your float field. Below we'll look at another example.</p>
+
+<p>Using our "mailing_address" field example again, let's say that we know our "city" field will never need to be longer than 60 characters. So we could change its database schema from the generic TEXT column type to be a VARCHAR column type. Then we could further optimize it by specifying 60 as the length. Perhaps it's not really necessary here, but it's good to know about, just in case.</p>
+
+<p>When it comes to searching, the VARCHAR column type is indexed for <code>=</code> equals searches, i.e <code>city=Atlanta</code>, whereas the TEXT column types are optimized for partial and word matching searches (FULLTEXT index).</p>
+
+<p>Once you specify a custom database schema for a field, please note that the column type you select stays, even if you later change the subfield "Type". If you want to give the subfield "Type" control over the schema again, select the "Default/auto" option for the database schema column type.</p>
+
+<a name='using-backup-data' href='#'></a><h3>Using backup data</h3>
+
+<p>Combo fields keep individual database columns for each field, but also keep a combined index column (the <code>data</code> column). This combined index is used when searching the Combo field as a whole, rather than searching just one subfield. However, it also serves as a backup of your data. Should you make a mistake by changing to an incompatible subfield type, or customizing your database schema, the data in the combined index is unaffected by short term schema changes. You can enable the option to use the combined index (data column) as the source for loading data. When enabled, Combo will load the data in the combined index rather than the data in the database columns. However, it will continue to keep both up-to-date with any changes to page content. This option can be enabled or disabled on the Advanced tab.</p>
+
+<p class="uk-text-meta">Combo field advanced settings tab:</p>
+
+<p><img alt="" class="bordered" src="https://processwire.com/site/assets/files/2831/screen_shot_2020-12-18_at_3_51_43_pm.1200x0-is.png" width="1200" /></p>
+
+</div>
+
+</body>
+</html>

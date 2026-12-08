@@ -1,0 +1,22 @@
+// ===========================================================================
+//  Umbrüche
+//
+//  @include breakpoints.bis(900) { … }   Fenster höchstens 900px breit
+//  @include breakpoints.ab(1191) { … }   Fenster mindestens 1191px breit
+//
+//  Werte ohne Einheit, gemeint sind px. bis() und ab() mit aufeinander
+//  folgenden Werten — bis(1190) und ab(1191) — überschneiden sich nicht
+//  und lassen keine Lücke.
+// ===========================================================================
+
+@mixin bis($px) {
+	@media (max-width: #{$px}px) {
+		@content;
+	}
+}
+
+@mixin ab($px) {
+	@media (min-width: #{$px}px) {
+		@content;
+	}
+}

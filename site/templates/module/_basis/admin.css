@@ -1,0 +1,69 @@
+/**
+ * Anpassungen im Backend — eingebunden von site/ready.php
+ *
+ * Reines CSS ohne Build: Es wird nur im Admin geladen und hat mit dem
+ * Stylesheet der Website nichts zu tun.
+ */
+
+
+/* Seiten-Inhalte (Feld "matrix"): die Vorschaubilder der Bausteine
+ * stehen direkt unter der Liste, statt erst nach einem Klick auf "Neuer
+ * Seiten-Inhalt" in einem Dialog. RepeaterMatrix legt sie ohnehin ins
+ * Formular, nur verborgen; ein Klick auf ein Kärtchen fügt den Baustein
+ * auch ohne Dialog ein. Spalten-Inhalte (contentmatrix) bleiben beim
+ * Dialog — sie stehen in jeder Spalte jedes Zweispalters. */
+
+#wrap_Inputfield_matrix > .InputfieldContent > .InputfieldRepeaterMatrixAddCustom.pw-hidden {
+	display: flex !important;
+	flex-wrap: wrap;
+	margin: 0.5rem -4px 0;
+}
+
+#wrap_Inputfield_matrix > .InputfieldContent > .InputfieldRepeaterMatrixAddCustom::before {
+	content: "Neuer Seiten-Inhalt";
+	flex-basis: 100%;
+	margin: 0 4px 0.25rem;
+	font-weight: bold;
+}
+
+/* Der Link öffnete den Dialog mit denselben Kärtchen */
+#wrap_Inputfield_matrix > .InputfieldContent > .InputfieldRepeaterMatrixCustomAddLink {
+	display: none;
+}
+}
+
+
+/* Zweispaltige Inhalte (Feld "two_columns"): die beiden Spalten auf
+ * breiten Bildschirmen nebeneinander wie auf der Website. Darunter
+ * blieben für jede Spalte zu wenig Platz — dort untereinander.
+ * Oben bündig statt gleich hoch: Ist nur eine Spalte aufgeklappt, steht
+ * die andere sonst als leerer hoher Kasten daneben. Das Tauschen per
+ * Ziehen erlaubt admin-spalten.js auch waagrecht. */
+
+@media (min-width: 1400px) {
+	.InputfieldRepeater[data-name="two_columns"] > .InputfieldContent > .Inputfields {
+		flex-wrap: nowrap;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+
+	.InputfieldRepeater[data-name="two_columns"] > .InputfieldContent > .Inputfields > .InputfieldRepeaterItem {
+		flex: 1 1 0;
+		width: auto;
+		min-width: 0;
+		margin-top: 0;
+	}
+
+	/* Die Vorlage für neue Einträge nicht als dritte Spalte */
+	.InputfieldRepeater[data-name="two_columns"] > .InputfieldContent > .Inputfields > .InputfieldRepeaterNewItem {
+		display: none;
+	}
+}
+
+
+/* Seiten-ID im Seitenbaum (admin-werkzeuge.php), hochgestellt und dezent */
+.typ-seiten-id {
+	margin-left: .2em;
+	font-size: .7em;
+	opacity: .6;
+}

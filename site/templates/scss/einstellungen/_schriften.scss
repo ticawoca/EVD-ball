@@ -1,0 +1,152 @@
+// ---------------------------------------------------------------------------
+//  Schriftdateien
+//
+//  Nur woff2 — das können alle Browser, die das Kit unterstützt (seit
+//  2016/17). Die alten Formate eot, svg und woff waren für IE und frühe
+//  Safari-Versionen da. Dateien nach site/templates/fonts/.
+//
+//  Je Schnitt eine @font-face-Regel. Welche Dateien head.php vorlädt,
+//  steht in fonts/vorladen.php — dort, weil scss/ auf dem Server fehlen
+//  darf.
+//
+//  Als Mixin, das master.scss und editor.scss einmal einbinden: Diese
+//  Datei wird von vielen Modulen benutzt, und per meta.load-css
+//  eingebundene Module gäben direkt hier stehendes CSS jedes Mal erneut
+//  aus — die Regeln stünden mehrfach im Stylesheet.
+// ---------------------------------------------------------------------------
+
+@mixin schriftdateien {
+
+// Alegreya, Alegreya Sans, Parisienne — SIL Open Font License, über @fontsource
+
+@font-face {
+	font-display: swap;
+	font-family: 'Alegreya';
+	font-style: normal;
+	font-weight: 400;
+	src: url('../fonts/alegreya-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Alegreya';
+	font-style: italic;
+	font-weight: 400;
+	src: url('../fonts/alegreya-latin-400-italic.woff2') format('woff2');
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Alegreya';
+	font-style: normal;
+	font-weight: 700;
+	src: url('../fonts/alegreya-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Alegreya Sans';
+	font-style: normal;
+	font-weight: 400;
+	src: url('../fonts/alegreya-sans-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Alegreya Sans';
+	font-style: normal;
+	font-weight: 500;
+	src: url('../fonts/alegreya-sans-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Alegreya Sans';
+	font-style: normal;
+	font-weight: 700;
+	src: url('../fonts/alegreya-sans-latin-700-normal.woff2') format('woff2');
+}
+
+@font-face {
+	font-display: swap;
+	font-family: 'Parisienne';
+	font-style: normal;
+	font-weight: 400;
+	src: url('../fonts/parisienne-latin-400-normal.woff2') format('woff2');
+}
+
+} // schriftdateien
+
+// ---------------------------------------------------------------------------
+//  Schriften
+//
+//  Je Schrift: "familie" — der Name aus @font-face, dahinter Ersatz-
+//  schriften, falls die Datei (noch) nicht geladen ist. "schnitte" — die
+//  geladenen Gewichte, muss zu den @font-face-Regeln oben passen.
+//  "fett" — Gewicht von <strong>/<b>, wenn eine Rolle kein eigenes hat.
+//
+//  Die erste Schrift ist die Grundschrift: Sie gilt für jede Rolle in
+//  $groessen ohne "schrift". Eine zweite Schrift (z. B. "headline")
+//  hier eintragen und bei den Rollen mit "schrift": "headline" angeben.
+//
+//  Benutzt eine Rolle ein Gewicht, das ihre Schrift nicht hat, warnt
+//  Sass beim Kompilieren: Der Browser nähme sonst stillschweigend den
+//  nächst leichteren Schnitt (500 wird bei 400 und 600 zu 400).
+// ---------------------------------------------------------------------------
+
+$schriften: (
+  "grund": (
+    "familie":  ("Alegreya", Georgia, "Times New Roman", serif),
+    "schnitte": (400, 700),
+    "fett":     700,
+  ),
+  // Formular, Buttons, Kleingedrucktes
+  "sans": (
+    "familie":  ("Alegreya Sans", "Segoe UI", system-ui, sans-serif),
+    "schnitte": (400, 500, 700),
+    "fett":     700,
+  ),
+  // Nur für den Namen des Balls
+  "schreibschrift": (
+    "familie":  ("Parisienne", "Brush Script MT", cursive),
+    "schnitte": (400,),
+    "fett":     400,
+  ),
+);
+
+
+// ---------------------------------------------------------------------------
+//  Schriftgrößen
+//
+//  Je Rolle die kleinste und die größte Größe — dazwischen wächst die
+//  Schrift mit dem Fenster, von 400px bis zur Wrapper-Breite. Dazu
+//  Zeilenhöhe und Gewicht, und "fett" für <strong>/<b> darin (sonst
+//  gilt "fett" der Schrift). Ist das geerbte Fett nicht schwerer als das
+//  Gewicht, warnt Sass; ein eigenes "fett", auch gleich schwer, ist
+//  gewollt und bleibt still. "schrift" wählt eine Schrift aus
+//  $schriften, ohne gilt die Grundschrift.
+//
+//  "ausgleich": true nimmt den Leerraum weg, den die Zeilenhöhe über und
+//  unter die Schrift legt — bei großen Überschriften sonst deutlich
+//  sichtbar. Dann stimmen die Abstände aus $abstaende mit dem überein,
+//  was man sieht (Rechnung in werkzeuge/_fontutils.scss).
+//
+//  Benutzt wird eine Rolle mit  @include fontutils.schrift("h1");
+//  Eine neue Rolle hier eintragen; fehlt eine, bricht Sass mit dem
+//  Namen ab.
+// ---------------------------------------------------------------------------
+
+$groessen: (
+  "text":    ("min": 17px, "max": 19px, "zeile": 1.6,  "gewicht": 400),
+  "h1":      ("min": 34px, "max": 48px, "zeile": 1.1,  "gewicht": 700, "fett": 700, "ausgleich": true),
+  "h2":      ("min": 30px, "max": 44px, "zeile": 1.1,  "gewicht": 700, "fett": 700, "ausgleich": true),
+  "h3":      ("min": 20px, "max": 23px, "zeile": 1.25, "gewicht": 700, "fett": 700, "ausgleich": true),
+  "einleitung": ("min": 19px, "max": 23px, "zeile": 1.45, "gewicht": 400),
+  "klein":   ("min": 14px, "max": 15px, "zeile": 1.45, "gewicht": 400, "schrift": "sans"),
+  "button":  ("min": 16px, "max": 17px, "zeile": 1,    "gewicht": 700, "fett": 700, "schrift": "sans"),
+  // Dekanatsball (seite/ball, inhalt/ballhero)
+  "ballname":       ("min": 60px, "max": 168px, "zeile": 1,   "gewicht": 400, "schrift": "schreibschrift"),
+  "ballname-klein": ("min": 54px, "max": 96px,  "zeile": 1,   "gewicht": 400, "schrift": "schreibschrift"),
+  "untertitel":     ("min": 22px, "max": 32px,  "zeile": 1.2, "gewicht": 400),
+  "formular":       ("min": 16px, "max": 17px,  "zeile": 1.4, "gewicht": 400, "schrift": "sans"),
+);

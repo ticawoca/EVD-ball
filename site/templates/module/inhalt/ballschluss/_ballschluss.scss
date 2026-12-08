@@ -1,0 +1,13 @@
+// Baustein "Ball-Schluss"
+@use "../../../scss/werkzeuge/fontutils";
+
+.ballschluss { text-align: center; }
+.ballschluss-text { @include fontutils.schrift("untertitel"); margin: 0; }
+.ballschluss-name {
+  @include fontutils.schrift("ballname-klein");
+  color: var(--color-gold);
+  margin: .12em 0 .3em;
+}
+// Direkt vor dem Footer: keine Welle nach unten, der Footer schließt an
+main > .ballschluss-section:last-child { margin-bottom: 0; }
+main > .ballschluss-section:last-child::after { display: none; }

@@ -1,0 +1,65 @@
+// ===========================================================================
+//  Baustein "Adresse" — Darstellung der Adressdaten
+//
+//  Ausgegeben werden sie in im-footer.php (Spalten .col-address und
+//  .col-socialmedia). Wo die Spalten stehen, regelt das Raster in
+//  scss/basis/_footer.scss.
+// ===========================================================================
+
+@use "sass:map";
+@use "../../../scss/erzeugt/konfiguration";
+@use "../../../scss/werkzeuge/breakpoints";
+@use "../../../scss/werkzeuge/links";
+
+footer .col-address {
+  // <address> ist im Browser kursiv
+  font-style: normal;
+  @include links.textlink-footer;
+
+  // Zwischen den Gruppen (Anschrift, Kontakt, Öffnungszeiten,
+  // Impressum) eine Leerzeile
+  > * + * {
+    margin-top: 1lh;
+  }
+}
+
+footer .col-socialmedia {
+  // Breit: untereinander. Schmal: nebeneinander, so viele wie Platz
+  // haben — die Zahl der Netzwerke steht in konfiguration.php und ist
+  // nicht fest.
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  @include breakpoints.bis(900) {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  a {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: var(--transition);
+
+    &:hover {
+      opacity: 0.8;
+      transform: scale(1.1);
+    }
+  }
+}
+
+// Öffnungszeiten — nur bei 'oeffnungszeiten' => true in konfiguration.php.
+// Tage links, Zeiten rechts, jede Zeile ein Paar.
+@if map.get(konfiguration.$adresse, "oeffnungszeiten") {
+  .oeffnungszeiten {
+    // grid (nicht inline-grid): beginnt unter der Überschrift, die
+    // Spalten bleiben so schmal wie ihr Inhalt
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: start;
+    gap: 1rem;
+    row-gap: 0.1rem;
+  }
+}

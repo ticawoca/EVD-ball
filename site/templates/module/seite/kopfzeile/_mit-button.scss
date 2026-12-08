@@ -1,0 +1,29 @@
+// ===========================================================================
+//  Kopfzeile mit Kontakt-Button — Variante 'mit-button'
+//
+//  Nur mit dem Button gibt es eine zweite Zeile: er steht oben rechts,
+//  die Navigation darunter. Die Klasse .mit-button vergibt kopfzeile.php
+//  zusammen mit dem Button; ein leeres Raster mit unbesetztem
+//  "angebot"-Bereich, das die Navigation um row-gap nach unten schöbe,
+//  kann es so nicht geben.
+// ===========================================================================
+
+@use "../../../scss/werkzeuge/breakpoints";
+
+header .logo-line.mit-button {
+  align-items: start;
+  grid-template-areas: "logo angebot"
+                       "logo navi";
+
+  .angebot-button {
+    justify-self: end;
+    grid-area: angebot;
+  }
+
+  // Auf schmalen Schirmen rutscht der Button unter Logo und Navigation,
+  // statt neben ihnen zu stehen.
+  @include breakpoints.bis(600) {
+    grid-template-areas: "logo navi"
+                         "angebot angebot";
+  }
+}

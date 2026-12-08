@@ -1,0 +1,97 @@
+// Das Akkordeon kann zweispaltig ausgegeben werden (Kontext "seite").
+// Deshalb bringt es die Abhängigkeit aufs Spaltenlayout selbst mit — wer
+// das Modul entfernt, entfernt auch dessen Anteil daran.
+@use "../../_basis/spalten";
+@use "../../../scss/erzeugt/konfiguration";
+@use "../../../scss/werkzeuge/pfeil";
+
+// Vordefiniertes CSS für Akkordeons | änderbar/löschbar
+.accordion {
+
+  button.acc-label {
+    width: 100%;
+    border: none;
+    display: block;
+    user-select: none;
+    cursor: pointer;
+    position: relative;
+    padding: 12px 40px 12px 12px;
+    margin: 0;
+    font-weight: bold;
+    text-align: left;
+    color: var(--color-text);
+    background-color: var(--color-bg);
+    border-radius: var(--radius-akkordeon);
+    transition: var(--transition);
+
+    // Pfeil ('pfeil' in konfiguration.php, sonst $pfeil) als
+    // Maske, damit er die Schriftfarbe annimmt. Zu nach unten, offen nach
+    // oben.
+    &::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      top: calc(50% - 0.5rem);
+      width: 1rem;
+      height: 1rem;
+      background-color: currentColor;
+      mask: pfeil.maske(konfiguration.$accordion) center / contain no-repeat;
+      transform: rotate(90deg);
+      transition: var(--transition);
+    }
+
+    &:hover {
+      color: var(--color-highlight);
+    }
+
+    &.is-open {
+      color: var(--color-highlight);
+
+      &::after {
+        transform: rotate(-90deg);
+      }
+    }
+  }
+
+  /**
+   * Der aufklappbare Bereich
+   *
+   * display: grid mit grid-template-rows von 0fr auf 1fr — so lässt sich
+   * die Höhe animieren, ohne sie zu kennen. Mechanismus aus dem
+   * EDS-Projekt übernommen.
+   *
+   * Das display: grid ist zugleich der Grund, warum es überhaupt
+   * aufgeht: Im Markup steht hidden am Bereich, damit Screenreader ihn
+   * im zugeklappten Zustand überspringen, und der Browser setzt dafür
+   * [hidden] { display: none }. Genau das wird hier überschrieben.
+   *
+   * Vorher stand hier display: none und daneben eine Regel
+   * "input:checked ~ .accordion-content" — ein Rest aus einer früheren
+   * Fassung mit Checkbox. Die gibt es im Markup längst nicht mehr, seit
+   * Schalter und ARIA übernommen haben. Es ging also kein Akkordeon auf.
+   */
+  .accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 300ms ease, visibility 0s 300ms;
+
+    // Fängt den Überlauf, solange die Zeile 0fr hoch ist. Die
+    // Innenabstände gehören deshalb nach innen — außen bliebe im
+    // zugeklappten Zustand eine Restzeile stehen.
+    > .acc-inner {
+      overflow: hidden;
+      min-height: 0;
+
+      > .acc-body {
+        padding: 12px 40px 35px 12px;
+      }
+    }
+
+    &.is-open {
+      grid-template-rows: 1fr;
+      visibility: visible;
+      transition: grid-template-rows 300ms ease;
+    }
+  }
+}

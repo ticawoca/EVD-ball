@@ -1,0 +1,1558 @@
+<?php namespace ProcessWire;
+
+/**
+ * ProcessWire Pro Cache
+ * 
+ * #pw-headline ProCache API
+ * #pw-var $procache
+ * #pw-use-constants
+ * #pw-order-groups status,origin,lifespan,behavior,bypass,minify,CDN,buster,tweaks,clearing,helpers
+ * #pw-body = 
+ * ProcessWire ProCache is the ultimate cache and optimization tool for ProcessWire powered websites. 
+ * It provides static cache page delivery, CDN, SCSS/LESS compilers, CSS merge/minify, 
+ * JS merge/minify, HTML minify, asset busters, optimization tweaks, .htaccess optimization, 
+ * live tests and more. This documentation page provides details on the most common ProCache
+ * API methods and properties. [More about ProCache](https://processwire.com/store/pro-cache/). 
+ * #pw-body
+ *
+ * Copyright (C) 2026 by Ryan Cramer Design, LLC 
+ *
+ * This is a commercially licensed and supported module
+ * DO NOT DISTRIBUTE
+ *
+ * https://processwire.com/store/pro-cache/
+ * 
+ * @property null|int|bool $cacheOn Whether or not the cache is enabled (if true or 1 then cache is enabled) #pw-internal
+ * @property int|bool $htAllow Allow writing to .htaccess file? @deprecated #pw-internal 
+ * @property int $htVersion Htaccess type/version to use. 1=original/long, 2=short (default=2) #pw-group-tweaks
+ * @property int|bool $htNoEx Prevent example .htaccess files from being created? (default=false) #pw-group-tweaks
+ * @property bool $debug Enable ProCache debug mode? Includes HTML comment at bottom of output with details of cache info. (default=false) #pw-group-tweaks
+ * @property int $cacheTime Default lifetime of cache files in seconds (default=3600) #pw-group-lifespan
+ * @property string $cacheTimeCustom Custom cache time settings per template, as specified in ProCache admin. #pw-group-lifespan
+ * @property array $cacheTemplates IDs of templates where caching is enabled. (default=[]) #pw-group-origin
+ * @property array $cacheClear Default cache clear behaviors, one or more CACHE_CLEAR_* constant values. #pw-group-behavior #pw-group-clearing
+ * @property array $cacheClearOff Default bypasses of cache clear behaviors, one or more CACHE_CLEAR_OFF_* constant values. #pw-group-behavior #pw-group-clearing
+ * @property string $cacheClearCustom Custom settings for cache clearing as specified in the ProCache admin. #pw-group-behavior #pw-group-clearing
+ * @property array $minifyTemplates IDs of templates where HTML minify is enabled. (default=[]) #pw-group-minify
+ * @property string $minifyIgnoreTags Space separated HTML tags that should be ignored during HTML minification (default=textarea pre svg) #pw-group-minify
+ * @property string $minifyBlocks HTML tags to treat as block level elements for collapsing whitespace. (default=p h1 h2 h3 h4 div pre more…) #pw-group-minify
+ * @property string $minifyRemoveBlankAttr Space separated HTML attribute names that when blank may be removed (default=class dir for id lang style title) #pw-group-minify
+ * @property array $minifyOptions Minify options/toggles: htmlGuest, htmlUsers, htmlCache, jsHead, jsBody, cssHead,  useTemplates #pw-group-minify
+ * @property array $minifyHTMLOptions Addititional minify HTML options/toggles as specified in ProCache admin. #pw-group-minify
+ * @property int $minifyMaxImportCSS Max kilobytes to allow for files encoded directly into the CSS (default=5) #pw-group-minify
+ * @property string $noCacheGetVars Newline separated list of GET variable names that skip the cache or `*` for any (default=*) #pw-group-bypass
+ * @property string|bool $noCacheCookies Disable use of cache when these cookie names are present. Newline separated list of cookie names, or boolean false for default which represents current logged-in cookies. (default=false) #pw-group-bypass
+ * @property int $urlSegments Max URL segments to cache (default=0) #pw-group-origin
+ * @property int $https Cache https and http requests separately, specify 1 or true for yes or 0 or false for no. (default=0) #pw-group-origin
+ * @property array $cacheHosts Host names that should be cached separately. (default=[]) #pw-group-origin
+ * @property string $cacheDir #pw-internal
+ * @property string $bodyClass Class name to add to class attribute of <body> tag when cache is enabled (default=ProCache) #pw-group-tweaks
+ * @property string $licenseKey #pw-internal
+ * @property string $cdnHosts One or more lines of: “/path/=your.cdn.com”, where “/path/” is the local starting path (pull origin) you want served by the CDN (typically /site/), and “your.cdn.com” is the CDN hostname (and optionally path) you want to map those assets to. #pw-group-CDN
+ * @property string $cdnExts Space-separated rile extensions that should be delivered by the CDN, or blank for all file extension. (default=css js jpg jpeg gif png svg webp) #pw-group-CDN
+ * @property string $cdnAttrs Space-separated HTML attributes that can contain URLs that should be converted to CDN. (default=src srcset href). #pw-group-CDN
+ * @property array $cdnTemplates Template IDs used by pages that should have assets delivered by CDN or empty for all applicable (default=[]) #pw-group-CDN
+ * @property int $cdnStatus CDN status (0=Off, 1=On for guests only, 2=On for logged-in users only, 3=On for everyone) (default=0) #pw-group-CDN
+ * @property int|string $canonical Use canonical link tag? <br>`0` No, <br>`1` Yes with current scheme, <br>`http` Yes w/HTTP scheme, <br>`https` Yes w/HTTPS scheme #pw-group-tweaks
+ * @property string $busterUrlType Buster URL type:<br>`A`=/url/to/file.ext?version, <br>`B`=/url/to/file.ext?v=version, <br>`C`=/url/to/file.version.ext (default=A) #pw-group-buster
+ * @property string $docRootPath Server document root path for .htaccess file for when %{DOCUMENT_ROOT} does not work #pw-group-origin
+ * @property int $assetExpireTime Expire CSS or JS merge/minify assets after this amount of time (default=0) #pw-group-minify
+ * @property null|int|string $timer #pw-internal
+ * @property int $schemaVersion ProCache schema version #pw-internal
+ * @property int $slashUrls Require URLs to have trailing slash? <br>`1` yes slash, <br>`0` either, <br>`-1` no slash #pw-group-tweaks
+ * @property string $lessType LESS compiler to use: 'leafo', 'wikimedia-3.0.0', 'wikimedia-5.4.0' or blank for auto #pw-group-tweaks
+ * @property string $scssType SCSS compiler to use: 'leafo-1.11.0', 'leafo-1.12.1', 'leafo-2.0.1' or blank for auto #pw-group-tweaks
+ * @property string $minifyVersion Minifier version to use, one of "legacy" or "latest" (default=legacy)
+ * @property-read int $renderPageID The ID of the page currently being rendered in ProcessWire #pw-internal
+ * @property bool $noMaintenance Set to true at runtime to prevent maintenance from running when it usually does. (default=false) #pw-group-tweaks
+ * 
+ * Helpers
+ * @property-read ProCacheBuster $buster Access methods from ProCacheBuster instance #pw-group-helpers #pw-group-buster
+ * @property-read ProCacheStatic $static Access methods from ProCacheStatic instance #pw-group-helpers
+ * @property-read ProCacheHooker $hooker Access methods from ProCacheHooker instance #pw-group-helpers
+ * @property-read ProCacheFiles $files Access methods from ProCacheFiles instance #pw-group-helpers
+ * @property-read ProCacheMinify $minify Access methods from ProCacheMinify instance #pw-group-helpers #pw-group-minify
+ * @property-read ProCacheMinifyHTML $minifyHTML Access methods from ProCacheMinifyHTML instance #pw-group-helpers #pw-group-minify
+ * @property-read ProCacheCDN $cdn Access methods from ProCacheCDN instance #pw-group-helpers #pw-group-CDN
+ * @property-read ProCacheTweaks $tweaks Access methods from ProCacheTweaks instance #pw-group-helpers #pw-group-tweaks
+ * @property-read ProCacheHtaccess $htaccess Access methods from ProCacheHtaccess instance #pw-group-helpers
+ * @property-read ProCacheTests $tests Get instance of ProCacheTests class #pw-group-helpers
+ * @property-read ProCacheCli $cli Get instanceof ProCacheCli #pw-group-helpers
+ * 
+ * @method bool allowCacheForPage(Page $page)
+ * @method void clearAll() Clear entire cache
+ *
+ * @todo Add support for no-minify on inline-level tags like <code>
+ *
+ */
+
+class ProCache extends WireData implements Module, ConfigurableModule {
+
+	/**
+	 * getModuleInfo is a module required by all modules to tell ProcessWire about them
+	 *
+	 * @return array
+	 *
+	 */
+	public static function getModuleInfo() {
+
+		return array(
+			'title' => 'ProCache', 
+			'version' => 409, 
+			'summary' => 'The ultimate caching and optimization tool for ProcessWire.',
+			'author' => 'Ryan Cramer Design, LLC',
+			'href' => 'https://processwire.com/ProCache/',
+			'singular' => true, 
+			'autoload' => true, 
+			'icon' => 'fighter-jet',
+			'installs' => 'ProcessProCache',
+			'requires' => 'ProcessWire>=' . self::MIN_PW_VERSION,
+			'cli' => 'procache',
+		);
+	}
+
+	/**
+	 * Minimum ProcessWire version to run ProCache
+	 * 
+	 * #pw-interal
+	 *
+	 */
+	const MIN_PW_VERSION = '3.0.200';
+
+	/**
+	 * Database table used by this module
+	 * 
+	 * #pw-internal
+	 *
+	 * Note that this table is used only for keeping track of expiration times,
+	 * as a result, we don't spend CPU time keeping it consistent with the file
+	 * system except when it is applicable. Meaning, you may see inaccurate data
+ 	 * in this table from time to time before it expires and is deleted--all ok.
+	 *
+	 */
+	const DB_TABLE = 'pages_procache';
+	
+	/**
+	 * Cache clear: clear self (note: this is always assumed)
+	 *
+	 */
+	const CACHE_CLEAR_SELF = 0; 
+
+	/**
+	 * Cache clear: clear children
+	 *
+	 */
+	const CACHE_CLEAR_CHILDREN = 1; 
+
+	/**
+	 * Cache clear: clear all parents, except homepage
+	 *
+	 */
+	const CACHE_CLEAR_PARENTS = 2; 
+
+	/**
+	 * Cache clear: clear homepage
+	 *
+	 */
+	const CACHE_CLEAR_HOME = 3; 
+
+	/**
+	 * Cache clear: clear entire site
+	 *
+	 */
+	const CACHE_CLEAR_SITE = 4;
+	
+	/**
+	 * Cache clear: clear specific page IDs
+	 *
+	 */
+	const CACHE_CLEAR_PAGES = 5;
+	
+	/**
+	 * Cache clear: clear pages matching selector
+	 *
+	 */
+	const CACHE_CLEAR_SELECTOR = 6;
+
+	/**
+	 * Cache clear: Family (page, parent, siblings, children, grandchildren, and so on…)
+	 * 
+	 */
+	const CACHE_CLEAR_FAMILY = 7;
+	
+	/**
+	 * Cache clear: Page references that refer to page
+	 *
+	 */
+	const CACHE_CLEAR_REFERENCES = 8;
+	
+	/**
+	 * Cache clear: Pages that page has references to
+	 * 
+	 * Note: Values above 9 should use the same double digits, i.e. 11, 22, 33
+	 *
+	 */
+	const CACHE_CLEAR_REFERENCING = 11;
+
+	/**
+	 * Cache clear: No self (overrides CACHE_CLEAR_SELF)
+	 *
+	 */
+	const CACHE_CLEAR_NOSELF = 9; 
+
+	/**
+	 * Cache clear off: Do not clear cache when saved page uses template not itself configured for ProCache
+	 * 
+	 */
+	const CACHE_CLEAR_OFF_TEMPLATE = 1;
+
+	/**
+	 * Cache clear off: Do not clear cache when system page is saved
+	 * 
+	 */
+	const CACHE_CLEAR_OFF_SYSTEM = 2;
+	
+	/**
+	 * Cache clear off: Do not clear cache when page is saved from API rather than interactive/admin
+	 *
+	 */
+	const CACHE_CLEAR_OFF_SITE = 3;
+
+	/**
+	 * Max number of URL-based page numbers that are supported per page (where template allows)
+	 *
+ 	 */
+	const MAX_PAGE_NUM = 1000; 
+
+	/**
+	 * Number of seconds between maintenance runs
+	 *
+	 */
+	const MAINTENANCE_SECONDS = 30;
+
+	/**
+	 * Current version for .htaccess file tweaks
+	 * 
+	 * #pw-internal
+	 * 
+	 */
+	const HTACCESS_TWEAKS_VERSION = "3.0"; 
+
+	/**
+	 * CDN statuses: OFF
+	 * 
+	 */
+	const CDN_STATUS_OFF = 0;
+	
+	/**
+	 * CDN statuses: Enabled for guest users only (disalbed for logged in users)
+	 *
+	 */
+	const CDN_STATUS_GUEST = 1;	// on for guests only
+	
+	/**
+	 * CDN statuses: Enabled for logged-in users only
+	 *
+	 */
+	const CDN_STATUS_USERS = 2;	// on for logged in users only
+
+	/**
+	 * CDN statuses: Enabled for everyone
+	 *
+	 */
+	const CDN_STATUS_ALL = 3;	// on for all visitors
+	
+	/**
+	 * Timer of page render time, used when in test/debug mode
+	 *
+	 */
+	protected $timer; 
+
+	/**
+	 * ID of page that we are hooking for render
+	 *
+	 */
+	protected $renderPageID = 0; 
+
+	/**
+	 * Segment for directory name off /site/assets/
+	 *
+	 */
+	protected $cacheDir = 'ProCache';
+
+	/**
+	 * Debug info to include as HTML comment at end of output
+	 *
+	 */
+	protected $debugInfo = array();
+
+	/**
+	 * @var ProCacheBuster
+	 * 
+	 */
+	protected $buster;
+
+	/**
+	 * Console errors and logs
+	 * 
+	 * @var array 
+	 * 
+	 */
+	protected $console = [ 
+		'errors' => [], 
+		'logs' => [] 
+	];
+	
+	/**
+	 * Helper (ProCacheClass) instances populated as they are requested
+	 * 
+	 * @var array
+	 * 
+	 */
+	protected $helpers = array(
+		'buster' => false, 
+		'cdn' => false,
+		'files' => false,
+		'hooker' => false, 
+		'htaccess' => false,
+		'minify' => false, 
+		'minifyHTML' => false, 
+		'static' => false,
+		'tests' => false,
+		'tweaks' => false,
+		'less' => false,
+		'scss' => false,
+		'cli' => false, 
+	);
+
+	/**
+	 * Construct and establish defaults for our config settings
+	 *
+	 */
+	public function __construct() {
+		parent::__construct();
+		
+		require_once(__DIR__ . '/ProCacheClass.php');
+		require_once(__DIR__ . '/ProCacheCompiler.php');
+
+		$this->data(array(
+			'debug' => false,
+			'htAllow' => false, // allow writing to .htaccess file?
+			'htVersion' => 2, // htaccess type/version to use 
+			'htNoEx' => false,
+			'cacheOn' => null, // null==not yet set
+			'cachePrimed' => null, 
+			'schemaVersion' => 0, 
+			'cacheTime' => 3600,
+			'cacheTimeCustom' => '',
+			'cacheTemplates' => array(),
+			'cacheClear' => array(self::CACHE_CLEAR_SITE),
+			'cacheClearOff' => array(self::CACHE_CLEAR_OFF_TEMPLATE, self::CACHE_CLEAR_OFF_SYSTEM),
+			'cacheClearCustom' => '',
+			'cacheLikely' => 'licenseKey',
+			'cacheHosts' => array(),
+			'cachePrefix' => 'pwpc', 
+			'noCacheCookies' => false,
+			'noCacheGetVars' => '*',
+			'urlSegments' => 0,
+			'https' => 0,
+			'bodyClass' => '',
+			'canonical' => '0',
+			'licenseKey' => '',
+			'docRootPath' => '',
+			'busterUrlType' => 'qstr',
+			'assetExpireTime' => 0,
+			'cdnHosts' => '',
+			'cdnExts' => '',
+			'cdnAttrs' => 'src srcset href',
+			'cdnTemplates' => array(),
+			'cdnStatus' => self::CDN_STATUS_OFF, // see CDN_STATUS constants
+			'slashUrls' => 0, 
+			'lessType' =>  (version_compare(PHP_VERSION, '8.2.0') >= 0 ? 'wikimedia-5.4.0' : 'wikimedia-3.0.0'),
+			'scssType' => (version_compare(PHP_VERSION, '8.2.0') >= 0 ? 'leafo-2.0.1' : 'leafo-1.12.1'),
+			//'lessVersion' => (version_compare(PHP_VERSION, '8.2.0') >= 0 ? '5.4.0' : '3.0.0'),
+			//'scssVersion' => (version_compare(PHP_VERSION, '8.2.0') >= 0 ? '2.0.1' : '1.12.1'),
+			'minifyVersion' => '',
+			'noMaintenance' => false, 
+			
+			// IDs of templates allowed to perform minify on
+			'minifyTemplates' => array(),
+			
+			// tags to not minify
+			'minifyIgnoreTags' => 'textarea pre svg',
+			
+			// max kilobytes to allow for files encoded directly into the css
+			'minifyMaxImportCSS' => 5,
+			
+			// blank attributes to remove (when combined with minifyHTMLOptions=unquote
+			'minifyRemoveBlankAttr' => 'class dir for id lang style title',
+			
+			// block level (and other) elements where whitespace will be removed around them
+			'minifyBlocks' =>
+				'!doctype address article aside audio blockquote body br button canvas caption col colgroup ' .
+				'dd div dl dt embed fieldset figcaption figure footer form h1 h2 h3 h4 h5 h6 head header hgroup ' .
+				'hr html li link main map meta nav noscript object ol optgroup option output p pre progress ' .
+				'script section table tbody td tfoot th thead title tr ul video',
+			
+			// general minfication options
+			'minifyOptions' => array(
+				// htmlGuest	
+				// htmlUsers
+				// htmlCache
+				// jsHead
+				// jsBody
+				// cssHead
+				// useTemplates
+			),
+			
+			// options for HTML minification
+			'minifyHTMLOptions' => array(
+				'js', 				// minify inline js
+				'css', 				// minify inline css
+				'uncomment',		// remove HTML comments
+				'noXHTML', 			// remove XHTML style <tag /> closing tags to just <tag>
+				'unblank', 			// remove blank attributes (where allowed, see minifyRemoveBlankAttr)
+				'untag', 			// remove unnecessary HTML closing tags?
+				'unattr',			// remove useless/unnecessary attributes? 
+				'unbool',			// collapse boolean attributes
+				'unquote',			// unquote attributes where allowed
+				// 'hrefs', 		// convert absolute href attributes to relative, when relative is shorter
+			),
+		), true); 
+		
+		$this->wire('procache', $this);
+	}
+
+	/**
+	 * Wired to ProcessWire instance (3.0.158+)
+	 * 
+	 * #pw-internal
+	 * 
+	 */
+	public function wired() {
+		$this->wire('procache', $this, true);
+		parent::wired();
+	}
+	
+	/**
+	 * Initialize the cache and attach hooks
+	 * 
+	 * #pw-internal
+	 *
+	 */
+	public function init() {
+	
+		$cachePrefix = strtoupper($this->data('cachePrefix'));
+		$cachePrimed = strpos($this->get($this->data('cacheLikely')), $cachePrefix) === 0;
+		$this->data('cachePrimed', $cachePrimed); 
+		
+		// set again, just in case different instance from construct
+		$this->wire('procache', $this, true);
+		
+		if($this->noCacheCookies === false) {
+			// cookie names that should bypass the cache
+			$config = $this->wire()->config;
+			$this->set('noCacheCookies', 
+				($config->sessionName . "_challenge\n") .
+				($config->sessionNameSecure ? $config->sessionNameSecure : $config->sessionName . 's') . '_challenge'
+			);
+		}
+		
+		if($cachePrimed) {
+			if($this->cacheOn) $this->getHooker()->addInitHooks();
+			$this->buster = $this->getBuster();
+			$this->wire('buster', $this->buster, true);
+			include_once(dirname(__FILE__) . '/pwpc-func-ns.php');
+			include_once(dirname(__FILE__) . '/pwpc-func.php');
+		}
+	}
+
+	/**
+	 * Determine if current page is a caching candidate and attach hooks if so
+	 * 
+	 * #pw-internal
+	 *
+	 */
+	public function ready() {
+
+		if(!$this->data('cachePrimed') || !$this->cacheOn) return;
+		
+		$this->getHooker()->addReadyHooks();
+		
+		// record the ID of the page we are intending to render
+		// so that it can be double checked in our render hook
+		$this->renderPageID = $this->wire()->page->id;
+
+		// start an informational timer if we are allowed to add to HTML
+		if($this->debugMode()) $this->timer = Debug::timer('ProCache');
+	}
+
+	/**
+	 * Set the page that is being rendered, if different from current $page API variable
+	 * 
+	 * Use this in cases where you want to allow for the page that started the render
+	 * to change what page is being rendered. By letting ProCache know about it 
+	 * the page can still be cached. 
+	 * 
+	 * #pw-group-status
+	 * 
+	 * @param int|Page $page Page object or id
+	 * 
+	 */
+	public function setRenderPage($page) {
+		$this->renderPageID = (int) "$page";
+	}
+
+	/**
+	 * Set a config value
+	 *
+	 * In this case, we capture a license key set() and use that to set our
+	 * pseudo random cache directory name. 
+	 * 
+	 * #pw-internal
+	 * 
+	 * @param string $key
+	 * @param mixed $value
+	 * @return ProCache|WireData
+	 *
+	 */
+	public function set($key, $value) {
+
+		if($key === 'licenseKey' && strlen($value) > 15) {
+			if(strlen($this->licenseKey) && $value != $this->licenseKey) $this->clearAll();
+			$pos = strrpos($value, '.')+1;
+			$dir = $this->wire()->sanitizer->name(substr($value, $pos, $pos+16)); 
+			$this->cacheDir = 'ProCache-' . $dir;
+
+		} else if($key === 'cacheOn' && $value !== null) {
+			$value = (bool) $value; 
+			$this->toggleCache($value);
+			
+		} else if($key === 'cacheTimeCustom') {
+			if(!is_string($value)) $value = '';
+			if(strpos($value, '#') !== false) {
+				$lines = array();
+				foreach(explode("\n", $value) as $line) {
+					$line = trim($line);
+					if(strpos($line, '#') === 0 || !strpos($line, '=')) continue;
+					list($name, $time) = explode('=', $line);	
+					$lines[] = trim($name) . '=' . ((int) trim($time));
+				}
+				$value = implode("\n", $lines);
+			}
+		} else if($key === 'lessType' || $key === 'scssType') {
+			if(!ctype_alnum(str_replace(['-', '.'], '', $value))) $value = '';
+		}
+
+		return parent::set($key, $value);
+	}
+	
+	/**
+	 * Return a config value
+	 * 
+	 * #pw-internal
+	 * 
+	 * @param string $key
+	 * @return mixed
+	 * 
+	 */
+	public function get($key) {
+		if($key === 'cacheDir') return $this->cacheDir; 
+		if($key === 'timer') return $this->timer;
+		if($key === 'renderPageID') return $this->renderPageID;
+		if($key === 'buster') return $this->buster;
+		if($key === 'fileMerger') return $this->getFileMerger();
+		if(isset($this->helpers[$key])) return $this->getHelper($key);
+		return parent::get($key);
+	}
+
+	/******************************************************************************************
+	 * HELPER INSTANCES
+	 *
+	 */
+
+	/**
+	 * Get ProCacheBuster instance
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheBuster
+	 *
+	 * @return ProCacheBuster
+	 *
+	 */
+	public function getBuster() {
+		if($this->buster) return $this->buster;
+		require_once(__DIR__ . '/ProCacheBuster.php');
+		$this->buster = new ProCacheBuster();
+		$this->buster->set('urlType', $this->busterUrlType);
+		return $this->buster;
+	}
+
+	/**
+	 * Get an instance of the ProCache file merger
+	 * 
+	 * Note: always returns a new instance
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheFileMerger
+	 *
+	 * @return ProCacheFileMerger
+	 *
+	 */
+	public function getFileMerger() {
+		require_once(__DIR__ . '/ProCacheFileMerger.php');
+		$merger = new ProCacheFileMerger();
+		$merger->procache($this);
+		$this->wire($merger);
+		$merger->setExpiration($this->assetExpireTime); // $this->cacheTime > 86400 ? $this->cacheTime : 86400);
+		$merger->setMaxImportSizeCSS($this->minifyMaxImportCSS);
+		$merger->init();
+		return $merger;
+	}
+
+	/**
+	 * Get instance of ProCacheCDN
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheCDN
+	 *
+	 * @return ProCacheCDN
+	 *
+	 */
+	public function getCDN() {
+		return $this->getHelper('cdn', 'ProCacheCDN'); 
+	}
+	
+	/**
+	 * Get instance of ProCacheCli
+	 *
+	 * #pw-group-helpers
+	 *
+	 * @return ProCacheCli
+	 *
+	 */
+	public function getCli() {
+		return $this->getHelper('cli', 'ProCacheCli');
+	}
+	
+	/**
+	 * Get instanceof LESS compiler
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheCompilerWikimediaLESS
+	 * 
+	 * @return ProCacheCompilerLeafoLESS|ProCacheCompilerWikimediaLESS
+	 * 
+	 */
+	public function getCompilerLESS() {
+		$lessType = $this->lessType;
+		if($lessType === 'module') {
+			if($this->wire()->modules->isInstalled('Less')) {
+				/** @var ProCacheCompilerModuleLESS $helper */
+				$helper = $this->getHelper('less', "ProCacheCompilerModuleLESS");
+				return $helper;
+			}
+			$lessType = 'wikimedia'; // fallback to wikimedia if module not present
+		}
+		if(strpos($lessType, 'wikimedia') === 0) {
+			/** @var ProCacheCompilerWikimediaLESS $helper */
+			$helper = $this->getHelper('less', "ProCacheCompilerWikimediaLESS");
+			return $helper; 
+		}
+		/** @var ProCacheCompilerLeafoLESS $helper */
+		$helper = $this->getHelper('less', "ProCacheCompilerLeafoLESS");
+		return $helper;
+	}
+
+	/**
+	 * Get instance of SCSS/SASS compiler
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheCompilerSCSS
+	 * 
+	 * @return ProCacheCompilerSCSS
+	 * 
+	 */
+	public function getCompilerSCSS() {
+		/** @var ProCacheCompilerSCSS $helper */
+		$helper = $this->getHelper('scss', 'ProCacheCompilerSCSS'); 
+		return $helper;
+	}
+
+	/**
+	 * Get instance of ProCacheHooker, the class that hooks into ProcessWire
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheHooker
+	 * 
+	 * @return ProCacheHooker
+	 * 
+	 */
+	public function getHooker() {
+		return $this->getHelper('hooker'); 
+	}
+
+	/**
+	 * Get instance of ProCacheFiles 
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheFiles
+	 * 
+	 * @return ProCacheFiles
+	 *
+	 */
+	public function getFiles() {
+		return $this->getHelper('files'); 
+	}
+
+	/**
+	 * Get instance of ProCacheStatic, the class that manages the static cache
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheStatic
+	 * 
+	 * @return ProCacheStatic
+	 *
+	 */
+	public function getStatic() {
+		return $this->getHelper('static');
+	}
+
+	/**
+	 * Get instance of ProCacheMinify, the class that manages HTML/CSS/JS minification
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheMinify
+	 * 
+	 * @return ProCacheMinify
+	 *
+	 */
+	public function getMinify() {
+		return $this->getHelper('minify');
+	}
+
+	/**
+	 * Get instance of ProCacheMinifyHTML, the class that handles HTML minification
+	 * 
+	 * #pw-redirect ProCacheMinifyHTML
+	 * #pw-group-helpers
+	 * 
+	 * @return ProCacheMinifyHTML
+	 * 
+	 */
+	public function getMinifyHTML() {
+		return $this->getHelper('minifyHTML');
+	}
+	
+	/**
+	 * Get instance of ProCacheTests
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheTests
+	 * 
+	 * @return ProCacheTests
+	 *
+	 */
+	public function getTests() {
+		return $this->getHelper('tests');
+	}
+
+	/**
+	 * Get instance of ProCacheTweaks
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheTweaks
+	 * 
+	 * @return ProCacheTweaks
+	 * 
+	 */
+	public function getTweaks() {
+		return $this->getHelper('tweaks'); 
+	}
+	
+	/**
+	 * Get instance of ProCacheHtaccess
+	 * 
+	 * #pw-group-helpers
+	 * #pw-redirect ProCacheHtaccess
+	 * 
+	 * @return ProCacheHtaccess
+	 *
+	 */
+	public function getHtaccess() {
+		return $this->getHelper('htaccess');
+	}
+
+	/**
+	 * Get ProCacheClass helper instance
+	 * 
+	 * @param string $name
+	 * @param string $class
+	 * @return ProCacheCDN|ProCacheFiles|ProCacheHooker|ProCacheMinify|ProCacheMinifyHTML|ProCacheTweaks|ProCacheStatic|ProCacheHtaccess|ProCacheTests|ProCacheCompiler|ProCacheCli
+	 * 
+	 */
+	protected function getHelper($name, $class = '') {
+		if(!empty($this->helpers[$name])) return $this->helpers[$name];
+		if(empty($class)) $class = 'ProCache' . ucfirst($name); 
+		$file = __DIR__ . "/$class.php";
+		require_once($file);
+		$class = __NAMESPACE__ . "\\$class";
+		$helper = new $class($this);
+		if($helper instanceof Wire) $this->wire($helper); 
+		$this->helpers[$name] = $helper; 
+		return $helper;
+	}
+
+	/******************************************************************************************
+	 * STATIC CACHE
+	 * 
+	 */
+
+	/**
+	 * Get or set cache on/off status
+	 * 
+	 * For public API use this to set cache status (rather than the $cacheOn property) because 
+	 * this will commit the state to the module config as well. 
+	 * 
+	 * #pw-group-status
+	 * 
+	 * @param bool|null $set Specify true to enable, false to disable, or omit to get cache status
+	 * @return bool
+	 * 
+	 */
+	public function cacheOn($set = null) {
+		
+		if($set === null) return (bool) $this->cacheOn;
+		
+		$set = (bool) $set;
+		$cacheOn = (bool) $this->cacheOn;
+		
+		if($set === $cacheOn) return $cacheOn;
+		
+		$this->set('cacheOn', $set); 
+		$modules = $this->wire()->modules;
+		$data = $modules->getConfig($this);
+		
+		if($data['cacheOn'] != $set) {
+			$data['cacheOn'] = $set;
+			$modules->saveConfig($this, $data); 
+		}
+		
+		return $set;
+	}
+	
+	/**
+	 * Toggle the cache on or off
+	 * 
+	 * #pw-internal
+	 *
+	 * @param bool $enable True to enable, false to disable
+	 *
+	 */
+	protected function toggleCache($enable) {
+
+		$onPath = $this->getCachePath();
+		$offPath = rtrim($onPath, '/') . '-off/';
+
+		if($enable && !is_dir($onPath) && is_dir($offPath)) {
+			$this->getFiles()->rename($offPath, $onPath); // turn ON
+		} else if(!$enable && is_dir($onPath) && !is_dir($offPath)) {
+			$this->getFiles()->rename($onPath, $offPath); // turn OFF
+		}
+	}
+
+	/**
+	 * Return the path where we store cache files (optionally for a specific page)
+	 * 
+	 * #pw-group-status
+	 * 
+	 * @param Page|null $page Optionally get path for given page, or omit/null for all pages (default=null)
+	 * @param array $options Options to refine return value:
+	 *  - `pageNum` (int): Page/pagination number (default=1)
+	 *  - `urlSegments` (array|string): Array or string of URL segments (default=[])
+	 *  - `create` (bool|null): Create if it does not exist? true, false or null for auto-detect (default=null)
+	 *  - `language` (Language|null): Language to use (default=null)
+	 * @return string
+	 *
+ 	 */
+	public function getCachePath(?Page $page = null, array $options = array()) {
+		return $this->getStatic()->getCachePath($page, $options); 
+	}
+
+	/**
+	 * Get cache file for given Page (and options) or false if does not currently have a cache file
+	 * 
+	 * #pw-group-status
+	 *
+	 * @param Page $page Page to check or get cache file info for
+	 * @param array $options Options to refine request:
+	 *  - `getFile` (bool): Specify true to return the filename whether it exists or not (default=false).
+	 *  - `host` (string): Hostname or omit for current hostname.
+	 *  - `https` (bool|null): True for HTTPS-only file, false for HTTP-only file, or omit for current scheme.
+	 *  - `pageNum` (int): Pagination number or omit for first pagination or pagination not applicable.
+	 *  - `language` (Language|string|int|null): Language or omit for current language or if not applicable.
+	 *  - `urlSegments` (array): URL segments to include or omit if not applicable.
+	 *  - `urlSegmentStr` (string): Optionally specify URL segments here as "seg1/seg2/etc" as alternative to above.
+	 * @return bool|string Returns false if not cached, or returns string with cache filename if cached.
+	 *
+	 */
+	public function hasCacheFile(Page $page, array $options = array()) {
+		return $this->getStatic()->hasCacheFile($page, $options);
+	}
+
+	/**
+	 * Get an array about the page’s ProCache info or false if caching is not enabled for page
+	 *
+	 * Returned info array is `[ "/path/of/cached/page/" => "date created" ]`
+	 * 
+	 * An empty array just indicates the page is enabled for caching, but no cache file exists.
+	 * 
+	 * Returns false if caching is not enabled for the page.
+	 * 
+	 * #pw-group-status
+	 *
+	 * @param Page $page
+	 * @return array|bool
+	 *
+	 */
+	public function pageInfo(Page $page) {
+		return $this->getStatic()->pageInfo($page);
+	}
+	
+	/**
+	 * Return the total number of pages in the cache
+	 * 
+	 * #pw-group-status
+	 *
+	 * @return int
+	 *
+	 */
+	public function numCachedPages() {
+		return $this->getStatic()->numCachedPages();
+	}
+
+	/**
+	 * Is given page configured for caching in ProCache?
+	 * 
+	 * Use this method to determine if a page is one that has potential to have a cache file saved for it. 
+	 * 
+	 * #pw-group-status
+	 * 
+	 * @param Page $page
+	 * @return bool 
+	 * 
+	 */
+	public function isPageCacheable(Page $page) {
+		return in_array($page->template->id, $this->cacheTemplates);
+	}
+
+	/**
+	 * Hookable method to allow custom rules to determine if page output should be saved to cache file for this request
+	 * 
+	 * Note this method does not indicate if the page is cacheable, only if a cached file should be 
+	 * saved for this request. Meaning, this will always be false when a user is logged in. 
+	 * 
+	 * #pw-group-status
+	 *
+	 * @param Page $page
+	 * @return bool
+	 *
+	 */
+	public function ___allowCacheForPage(Page $page) {
+		$allow = $this->getStatic()->allowCacheForPage($page);
+		return $allow;
+	}
+
+	/**
+	 * Clear the cache for multiple pages
+	 * 
+	 * #pw-group-clearing
+	 *
+	 * @param PageArray $items Page instances to clear
+	 * @param bool $getFiles Return array of files? Specify false to get a count instead. (default=true)
+	 * @return array|int Files and/or directories that were removed or a count (int) if requested. 
+	 *
+	 */
+	public function clearPages(PageArray $items, $getFiles = true) {
+		return $this->getStatic()->clearPages($items, $getFiles);
+	}
+
+	/**
+	 * Clear the cache for a specific page (including pageNum and urlSegment versions)
+	 * 
+	 * #pw-group-clearing
+	 *
+	 * @param Page $page Page to clear
+	 * @param array $options Options to affect behavior:
+	 *  - `language` (string|int|Language|bool): Clear only this language (default='')
+	 *  - `urlSegmentStr` (string): Clear only entries matching this URL segment string, wildcards OR regex OK (default='')
+	 *  - `urlSegments` (array|bool): Clear only entries having any of these URL segments, boolean false to clear no URL segments, omit or empty array to clear all (default=[])
+	 *  - `pageNum` (int|bool): Clear only pagination number (i.e. 2 or higher), or `true` to clear all pageNum>1, or `false` to clear no pageNum>1, or omit (int 0) to clear all (default=0)
+	 *  - `clearRoot` (bool|null): Clear root index of page path? The default is false when specific URL segments or paginations requested, or true otherwise. (default=true)
+	 *  - `rmdir` (bool): Remove directories rather than index files? (default=false)
+	 *  - `getFiles` (bool): Get array of files that were cleared, rather than a count? (default=false)
+	 * @return int|array Quantity or array of files and/or directories that were removed
+	 *
+	 */
+	public function clearPage(Page $page, $options = array()) {
+		return $this->getStatic()->clearPage($page, $options);
+	}
+
+	/**
+	 * Clear entire cache
+	 * 
+	 * #pw-group-clearing
+	 *
+	 * @return int Quantity of items cleared
+	 *
+	 */
+	public function ___clearAll() {
+		return $this->getStatic()->clearAll();
+	}
+
+	/**
+	 * Cleanup any 'ProCache-tmp' dirs that remain in /site/assets/
+	 * 
+	 * This is here to be called from a CRON job, on really large installations where the server
+	 * doesn't allow enough time/resources to complete full cache clears in a single http request.
+	 * 
+	 * #pw-group-clearing
+	 *
+	 * @return int Number of directories removed
+	 * 
+	 */
+	public function tmpDirCleanup() {
+		return $this->getFiles()->tmpDirCleanup();
+	}
+
+	
+	/******************************************************************************************
+	 * CDN
+	 *
+	 */
+
+	/**
+	 * Is CDN active/allowed for current page/request/user?
+	 * 
+	 * #pw-group-CDN
+	 * 
+	 * @param Page|null|bool $page Omit for current Page, specify Page, or specify boolean to force allow/disallow
+	 * @return bool
+	 * 
+	 */
+	public function allowCDN($page = null) {
+		return $this->getCDN()->allowCDN($page);
+	}
+
+	/**
+	 * Populate CDN replacements into given content string regardless of whether it’s enabled
+	 * 
+	 * #pw-group-CDN
+	 * 
+	 * @param string $content HTML or CSS content to populate, must be in a variable
+	 * @param string $type Either 'html', 'css', or 'other' (default='html')
+	 * @return bool Returns true if replacements were made, false if not
+	 * 
+	 */
+	public function populateCDN(&$content, $type = 'html') {
+		return $this->getCDN()->populateCDN($content, $type);
+	}
+
+	/**
+	 * Populate CDN replacements into given content string but only if CDN is enabled and allowed for given $page
+	 * 
+	 * #pw-group-CDN
+	 *
+	 * @param Page $page Page that the given content is for or null if not applicable
+	 * @param string $content HTML or CSS content to populate, must be in a variable
+	 * @param string $type Either 'html', 'css' or 'other' (default='html')
+	 * @return bool Returns true if replacements were made, false if not
+	 * 
+	 */
+	public function renderCDN(Page $page, &$content, $type = 'html') {
+		if(!$this->allowCDN($page)) return false;
+		return $this->populateCDN($content, $type);
+	}
+	
+	/**
+	 * Given a local URL convert to a CDN URL (if given URL is in CDN’s path space)
+	 * 
+	 * CDN must be enabled for current request in order for this to work. If you want to get
+	 * the URL regardless of whether CDN is active, use `$procache->getCDN()->url($url);` instead.
+	 * 
+	 * #pw-group-CDN
+	 *
+	 * @param string $url
+	 * @param bool $requireExt Require valid CDN file extension as defined in configuration? (default=true)
+	 * @return string
+	 *
+	 */
+	public function cdnUrl($url, $requireExt = true) {
+		return $this->allowCDN() ? $this->getCDN()->url($url, $requireExt) : $url;
+	}
+
+	
+	/******************************************************************************************
+	 * MERGE AND MINIFY 
+	 *
+	 */
+
+	/**
+	 * Merge the given array or CSV string of file URLs and returned the merged file URL
+	 * 
+	 * #pw-group-minify
+	 *
+	 * @param array|string|WireArray $files URLs of files
+	 * @param bool $minify Also minify files? (default=true)
+	 * @return string Merged file URL
+	 *
+	 */
+	public function merge($files, $minify = true) {
+		return $this->getFileMerger()->merge($files, $minify)->url();
+	}
+
+	/**
+	 * Merge and minify the given array or CSV string of CSS, SCSS or LESS file URLs
+	 * 
+	 * SCSS and LESS files will be automatically compiled.
+	 * 
+	 * #pw-group-minify
+	 *
+	 * @param array|string|WireArray $files CSS/SCSS/LESS file URLs
+	 * @param bool $minify Also minfiy the files (default=true)
+	 * @return string Merged/minfied file URL
+	 *
+	 */
+	public function css($files, $minify = true) {
+		return $this->getFileMerger()->setExtension('css')->merge($files, $minify)->url();
+	}
+
+	/**
+	 * Merge and minify the given array or CSV string of Javascript file URLs
+	 * 
+	 * #pw-group-minify
+	 *
+	 * @param array|string|WireArray $files JS file URLs
+	 * @param bool $minify Also minify the files? (default=true)
+	 * @return string Merged/minified file URL
+	 *
+	 */
+	public function js($files, $minify = true) {
+		return $this->getFileMerger()->setExtension('js')->merge($files, $minify)->url();
+	}
+
+	/**
+	 * Generate an HTML stylesheet `<link>` tag with the given CSS/LESS/SCSS file URLs
+	 * 
+	 * #pw-group-minify
+	 *
+	 * @param array|string|WireArray $files Can be array or CSV string of CSS/LESS/SCSS file URLs
+	 * @param bool $minify Also minify? (default=true)
+	 * @param string $media Optional media attribute for link tag
+	 * @return string Merged/minified file URL
+	 *
+	 */
+	public function link($files, $minify = true, $media = '') {
+		$out = "<link rel='stylesheet' ";
+		if($media) $out .= "media='$media' ";
+		$out .= "href='" . $this->css($files, $minify) . "' />";	
+		return $out; 
+	}
+
+	/**
+	 * Generate an HTML Javascript `<script>` tag with the given files merged
+	 * 
+	 * #pw-group-minify
+	 *
+	 * @param array|string|WireArray $files Array or CSV string of JS file URLs
+	 * @param bool $minify Also minify? (default=true)
+	 * @param string $type Optionally specify type "defer" or "async"
+	 * @return string Rerged file URL
+	 *
+	 */
+	public function script($files, $minify = true, $type = '') {
+		$type = $type === 'defer' || $type === 'async' ? " $type" : "";
+		return "<script$type src='" . $this->js($files, $minify) . "'></script>";
+	}
+
+	/**
+	 * Get new instance of SCSS compiler
+	 * 
+	 * #pw-internal
+	 * 
+	 * @return \ScssPhp\ScssPhp\Compiler
+	 * @see http://leafo.net/scssphp/docs/
+	 * 
+	 */
+	public function getSCSS() {
+		return $this->getCompilerSCSS()->getCompiler();
+	}
+	
+	/**
+	 * Get new instance of LESS compiler
+	 * 
+	 * #pw-internal
+	 *
+	 * @return \lessc|\Less_Parser
+	 * @see http://leafo.net/lessphp/docs/
+	 * @see https://github.com/wikimedia/less.php
+	 *
+	 */
+	public function getLESS() {
+		return $this->getCompilerLESS()->getCompiler();
+	}
+	
+	/**
+	 * Minify given HTML directly
+	 * 
+	 * #pw-group-minify
+	 *
+	 * @param string $html HTML must be provided in a variable as it is modified directly
+	 * @param array $options Options to modify behavior
+	 * @param bool $debug Enable debug mode? (default=false)
+	 * @return bool True on success, false on fail
+	 *
+	 */
+	public function minifyHtml(&$html, array $options = array(), $debug = false) {
+		return $this->getMinify()->minifyHtml($html, $options, $debug);
+	}
+
+	/**
+	 * Merge and minify CSS and JS file references in output
+	 *
+	 * #pw-internal
+	 *
+	 * @param page $page
+	 * @param string $html Must be provided as a variable as it is modified directly.
+	 * @return bool
+	 *
+	 */
+	public function renderMerge(Page $page, &$html) {
+		return $this->getMinify()->renderMerge($page, $html);
+	}
+
+	/**
+	 * Run cache maintenance 
+	 *
+	 * This cleans out cache files and entries that have expired. This automatically runs every 30 seconds, when possible to do so.
+	 * 
+	 * #pw-group-status
+	 * 
+	 * @param array $options Options to modify behavior:
+	 *  - `testMode (bool): Enable test mode where nothing real is deleted? (best combined with getFiles)
+	 *  - `getFiles` (bool): Get deleted files? (default=false)
+	 *  - `cacheTimes` (array): Substitute cache times, array of [ 'template_name' => 12345 ] where 12345 is cache time.
+	 * @return int|array Number of cache files removed or array of files removed if getFiles is true.
+	 *
+	 */
+	public function cacheMaintenance(array $options = array()) {
+		return $this->getStatic()->cacheMaintenance($options);
+	}
+
+	/**
+	 * Get the cache time for the given Template, or for all templates
+	 * 
+	 * #pw-group-lifespan
+	 *
+	 * @param null|string|int|Template|bool $template Template id, name, object, or…
+	 *  - omit to return cache times for all templates
+	 *  - specify `-1` for only templates with custom cache times
+	 *  - specify boolean `true` to return as newline-separated "template=time" string for all templates.
+	 *  - specify boolean `false` to return as newline-separated "template=time" string for only templates with custom cache times.
+	 * @return array|int|string
+	 * 	- If not given an argument, then returns an array of all cache times, indexed by template name.
+	 * 	- If given a $template, returns cache time or 0 if template is not cached.
+	 *  - If given a boolean, returns a newline-separated "template=time" string.
+	 *
+	 */
+	public function getCacheTime($template = null) {
+		return $this->getStatic()->getCacheTime($template);
+	}
+
+	/**
+	 * Get the cache clearing behaviors for all templates or a given template
+	 *
+	 * If given no arguments, returns array in this format:
+	 * ~~~~~
+	 * $returnValue = [
+	 *   'template-name' => [
+	 * 	    // one or more of these:
+	 * 	    CACHE_CLEAR_[BEHAVIOR] => CACHE_CLEAR_[BEHAVIOR],
+	 *      CACHE_CLEAR_PAGES => [ 123, 456, 789 ],
+	 * 	    CACHE_CLEAR_SELECTOR => "selector string",
+	 *   ],
+	 *   'template-name' => [
+	 *      // behaviors
+	 *   ],
+	 * ];
+	 * ~~~~~
+	 *
+	 * If given a template, then just the single dimensional array is returned containing only the behaviors.
+	 * 
+	 * #pw-group-behavior
+	 *
+	 * @param null|Template|string|int|array $options Specify any of the following options:
+	 *  - `page` (Page): Page to get cache behaviors for. You can use either this or template option (no need for both).
+	 *  - `template` (Template): Page template to retrieve behaviors for. Omit to retrieve for all cached templates.
+	 *  - `cacheClearCustom` (string): Value to use for cacheClearCustom setting rather than default.
+	 *  - `onlyCustom` (bool): Return behaviors for templates that are customized differently fron the defaults? (default=false)
+	 *  - `verbose` (bool): Get verbose data array? (default=false)
+	 *  - `indexType` (string): Type of index to use on returned array, 'value', 'abbr', 'name' (default='value')
+	 * @return array
+	 *
+	 */
+	public function getCacheClearBehaviors($options = array()) {
+		return $this->getStatic()->getCacheClearBehaviors($options);
+	}
+
+
+	/******************************************************************************************
+	 * DEPRECATED PUBLIC API METHODS
+	 * 
+	 * These methods have been moved to dedicated classes, but are present here just in 
+	 * case anyone is calling them manually. 
+	 *
+	 */
+
+	/**
+	 * Minify HTML of output
+	 * 
+	 * #pw-internal
+	 *
+	 * @param Page $page
+	 * @param string $out
+	 * @param bool $allowCache Whether or not content will be cached by ProCache
+	 * @return bool
+	 * @deprecated Use $procache->getMinify()->renderMinify() instead
+	 *
+	 */
+	public function renderMinify(Page $page, &$out, $allowCache) {
+		return $this->getMinify()->renderMinify($page, $out, $allowCache);
+	}
+
+	/**
+	 * Save a new static cache file
+	 * 
+	 * #pw-internal
+	 *
+	 * @param Page $page
+	 * @param string $out
+	 * @return bool
+	 * @deprecated
+	 *
+	 */
+	public function renderCache(Page $page, $out) {
+		return $this->getStatic()->renderCache($page, $out);
+	}
+
+	/**
+	 * Get the content-type extension for the given Page or Template
+	 * 
+	 * #pw-internal
+	 *
+	 * @param Template|Page $item
+	 * @return string
+	 * @deprecated Use $procache->getStatic()->getContentTypeExt($item) instead
+	 *
+	 */
+	public function getContentTypeExt($item) {
+		return $this->getStatic()->getContentTypeExt($item);
+	}
+
+	/**
+	 * Return the index filename relative to the given host and https state
+	 *
+	 * If hostname and/or https aren't supplied, they will be determined automatically
+	 * 
+	 * #pw-internal
+	 *
+	 * @param string $hostname
+	 * @param bool $https
+	 * @param string $ext
+	 * @return string
+	 * @deprecated Use $procache->getStatic()->cacheIndexBasename() instead
+	 *
+	 */
+	public function cacheIndexBasename($hostname = '', $https = null, $ext = 'html') {
+		return $this->getStatic()->cacheIndexBasename($hostname, $https, $ext); 
+	}
+
+	
+	/******************************************************************************************
+	 * MODULE ADMIN
+	 *
+	 */
+
+	/**
+	 * Record error to javascript console (console.error)
+	 * 
+	 * JS console errors will only appear if in PW debug mode, ProCache is in debug mode,
+	 * or if current user is a superuser.
+	 * 
+	 * #pw-group-debug
+	 * 
+	 * @param string|bool $a Label or error message
+	 * @param string $b Error if $a is a label, otherwise omit
+	 * @return array
+	 * $since 4.0.7
+	 * 
+	 */
+	public function consoleError($a, $b = null) {
+		if($a === true) return $this->console['errors'];
+		$this->console['errors'][] = ($b === null ? $a : [ $a, $b ]);
+		$this->bd($a, $b);
+		return [];
+	}
+	
+	/**
+	 * Log message to javacript console (console.log)
+	 * 
+	 * JS console logs will only appear if in PW debug mode, ProCache is in debug mode,
+	 * or if current user is a superuser.
+	 * 
+	 * #pw-group-debug
+	 *
+	 * @param string|bool $a Label or message
+	 * @param string $b Message if $a is a label, otherwise omit
+	 * @return array
+	 * $since 4.0.7
+	 *
+	 */
+	public function consoleLog($a, $b = null) {
+		if($a === true) return $this->console['logs'];
+		$this->console['logs'][] = ($b === null ? $a : [ $a, $b ]);
+		$this->bd($a, $b);
+		return [];
+	}
+	
+	/**
+	 * Send to Tracy Debugger (if available) 
+	 * 
+	 * @param mixed $a Label or value
+	 * @param mixed $b Value if $a is a label, otherwise omit
+	 * 
+	 */
+	protected function bd($a, $b = null) {
+		static $use = null;
+		if($use === null) $use = function_exists('bd');
+		if($use) ($b ? bd($b, $a) : bd($a));
+	}
+
+	/**
+	 * Is ProCache in debug mode?
+	 * 
+	 * #pw-group-debug
+	 *
+	 * @return bool
+	 *
+	 */
+	public function debugMode() {
+		return $this->debug || $this->wire()->config->debug;
+	}
+
+	/**
+	 * Add or get debug info
+	 * 
+	 * #pw-group-debug
+	 *
+	 * @param string $value Specify value to add
+	 * @param bool $prepend Prepend rather than append?
+	 * @return array When adding, please note that a blank array is returned
+	 *
+	 */
+	public function debugInfo($value = '', $prepend = false) {
+		if(empty($value)) return $this->debugInfo;
+		if($prepend) {
+			array_unshift($this->debugInfo, $value);
+		} else {
+			$this->debugInfo[] = $value;
+		}
+		return array();
+	}
+
+	/**
+	 * Module configuration 
+	 * 
+	 * #pw-internal
+	 *
+	 * @param array $data
+	 * @return InputfieldWrapper
+	 * 
+	 */
+	public function getModuleConfigInputfields(array $data) {
+		if($data) {}
+
+		// check that they have the required PW version
+		if(version_compare($this->wire()->config->version, self::MIN_PW_VERSION, '<')) {
+			$this->error("ProCache requires ProcessWire " . self::MIN_PW_VERSION . " or newer. Please update.");
+		}
+
+		$form = new InputfieldWrapper();
+		if(!$this->wire()->config->demo) {
+			/** @var ProcessProCache $process */
+			$process = $this->wire()->modules->get('ProcessProCache');
+			if($process) $process->getLicenseConfig($form); 
+		}
+		
+		return $form; 	
+	}
+
+	/**
+	 * Get primary ProCache DB table name while also checking that schema is up-to-date
+	 * 
+	 * #pw-internal
+	 * 
+	 * @return string
+	 * 
+	 */
+	public function getTable() {
+		return $this->getStatic()->getTable();
+	}
+
+	/**
+	 * Install
+	 * 
+	 * #pw-internal
+	 *
+	 */
+	public function ___install() {
+		$this->getStatic()->install();
+		$this->modules->get('ProcessProCache'); 
+	}
+
+	/**
+	 * Uninstall
+	 * 
+	 * #pw-internal
+	 *
+	 */
+	public function ___uninstall() {
+		try {
+			$this->getStatic()->uninstall();
+			$this->modules->uninstall('ProcessProCache'); 
+		} catch(\Exception $e) {
+			$this->error($e->getMessage());
+		}
+	}
+	
+	/**
+	 * Get available commands (for CliModule interface)
+	 *
+	 * @return array
+	 *
+	 */
+	public function getCliCommands() {
+		return $this->getCli()->getCliCommands();
+	}
+	
+	/**
+	 * Execute (for CliModule interface)
+	 *
+	 * @param array $args
+	 *
+	 */
+	public function executeCli($args) {
+		return $this->getCli()->executeCli($args);
+	}
+
+}

@@ -1,0 +1,95 @@
+@use "../werkzeuge/breakpoints";
+@use "../werkzeuge/overlays";
+
+footer {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  padding-top: var(--abstand-footer);
+  padding-bottom: var(--abstand-footer);
+
+  // Form über der Kante des Footers. Eingetragen wird sie unter "footer"
+  // in scss/einstellungen/_design.scss; ohne Eintrag entsteht hier nichts.
+  //
+  // Sie liegt über dem Footer-Inhalt. Bei "kante": "oben" reicht der
+  // Innenabstand ("footer" in $abstaende) oben meist nicht — dann hier so
+  // viel Luft geben, wie die Form hoch ist.
+  @include overlays.overlay("footer");
+
+  .footer-columns {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto auto auto;
+    grid-template-areas: 'logo address socialmedia';
+    align-items: start;
+    justify-content: space-between;
+    gap: 80px;
+    row-gap: 44px;
+    
+    .col {
+      max-width: 100%;
+      
+      &.col-logo {
+        grid-area: logo;
+
+        // Nur als Link: leicht vergrößert beim Überfahren, wie das Logo in
+        // der Kopfzeile. Ein unverlinktes Logo bleibt ruhig.
+        &:is(a) {
+          transition: var(--transition);
+          -webkit-tap-highlight-color: transparent;
+
+          &:hover {
+            transform: scale(1.05);
+          }
+        }
+      }
+      // Die Spalten aus module/seite/adresse/im-footer.php; ihr Aussehen
+      // steht in _adresse.scss
+      &.col-address {
+        grid-area: address;
+      }
+      &.col-socialmedia {
+        grid-area: socialmedia;
+
+        // Liegen die Icons nebeneinander (_adresse.scss), rechtsbündig
+        @include breakpoints.bis(900) {
+          justify-content: end;
+        }
+      }
+    }
+
+    // Umbrüche des Rasters mit Logo, Adresse und Social Media. Bausteine
+    // im Platz "im-footer" mit einer weiteren Spalte (heute die
+    // Footer-Navi) ordnen das Raster in ihrem SCSS um; ihre Regeln hängen
+    // an :has(> .col-<name>) und gehen damit diesen hier vor. Die Abstände
+    // hier gelten dann weiter.
+
+    // Unter 900px zu wenig Platz für drei Spalten: Logo und Social Media
+    // oben, die Adresse darunter über die volle Breite. Die Icons liegen
+    // nebeneinander und rechtsbündig.
+    @include breakpoints.bis(900) {
+      grid-template-columns: auto 1fr;
+      grid-template-areas: 'logo socialmedia'
+                           'address address';
+      gap: 40px;
+      row-gap: 32px;
+
+      // Das Logo darf schrumpfen, statt die Spalte zu sprengen
+      // (max-width und height setzt _browser-ausgleich.scss für alle Bilder)
+      .col-logo img {
+        display: block;
+      }
+    }
+
+    // Ganz schmal: alles untereinander, die Icons in einer Reihe
+    @include breakpoints.bis(600) {
+      grid-template-columns: 1fr;
+      grid-template-areas: 'logo'
+                           'socialmedia'
+                           'address';
+
+      .col.col-socialmedia {
+        justify-content: start;
+      }
+    }
+  }
+}

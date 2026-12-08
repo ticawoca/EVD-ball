@@ -1,0 +1,371 @@
+// ===========================================================================
+//  D E S I G N - E I N S T E L L U N G E N
+//
+//  Die einzige Datei, die für ein neues Projekt angefasst werden muss.
+//  Hier stehen ausschließlich Werte, keine Logik. Was daraus wird, steht in
+//  basis/_variablen.scss — die bleibt von Projekt zu Projekt unverändert.
+// ===========================================================================
+
+
+// ---------------------------------------------------------------------------
+//  1 | PALETTE — die Rohfarben des Projekts
+//
+//  Jeder Eintrag wird zu einer CSS-Variablen:  "grey"  ->  var(--color-grey)
+//  Weitere Farben einfach ergänzen, z. B. "petrol": #06616b.
+//
+//  black / white / grey werden von einzelnen Komponenten direkt benutzt
+//  (Formularfelder, Tabellen, Bildunterschriften) und sollten bestehen
+//  bleiben. "akzent" ist der Platz für die Hauptfarbe des Kunden.
+// ---------------------------------------------------------------------------
+
+$palette: (
+  "black":  #24123A,   // Tinte – dunkles Violett statt Schwarz
+  "white":  #fff,
+  "grey":   #8f7aa6,   // Rahmen von Formularfeldern
+  "grau-hell": #EDE7F4,
+  // Dekanatsball: Logo-Farben und das Gold des Plakats
+  "akzent":  #5C2483,  // Violett (Logo, Plakatgrund)
+  "nacht":   #2B1747,
+  "lila":    #885EA4,
+  "flieder": #C9B9DC,
+  "hauch":   #EDE7F4,
+  "gold":    #F5C84C,
+  "gold-hell": #FFD866,
+  "fehler":  #9B1C4A,
+);
+
+
+// ---------------------------------------------------------------------------
+//  2 | FLÄCHEN — welche Farbe welche Aufgabe hat, je Hintergrund
+//
+//  Links der CSS-Selektor der Fläche, rechts die Farbrollen darauf.
+//  ":root" ist die Standardfläche. Alle anderen erben von ihr und tragen
+//  nur ein, was abweicht — was fehlt, kommt von ":root".
+//
+//  Als Wert steht ein Name aus der Palette ("white"), der Name einer
+//  anderen Rolle ("highlight") oder ein direkter Farbwert (#f5f5f5).
+//
+//  Die Rollen:
+//    text, bg ................. Grundfarben der Fläche
+//    hover, bg-hover .......... Textlinks beim Überfahren
+//    active, bg-active ........ aktiver Navigationspunkt
+//    headline1/2/3 ............ Überschriften
+//    highlight ................ Hervorhebungen im Fließtext
+//    strich ................... Trennlinien
+//    button, button-bg ........ Buttons
+//    button-hover, button-bg-hover
+//    fokus .................... Rahmen um das Element mit dem Tastatur-
+//                               Fokus — muss sich vom Hintergrund abheben
+//    listenzeichen ............ optional: Farbe der Aufzählungszeichen auf
+//                               dieser Fläche; fehlt sie, gilt "farbe"
+//                               aus $liste (Abschnitt 6)
+//
+//  Eine weitere Fläche anlegen: Block kopieren, Selektor ändern (".bg-2"),
+//  im Backend die Klasse vergeben. Fläche entfernen: Block löschen.
+//
+//  Beginnt der Selektor mit ".bg-", streicht sich die Fläche selbst an:
+//  Sie bekommt ihre Hintergrund- und Schriftfarbe, und zusammen mit der
+//  Klasse "abstand" auch den passenden Innenabstand. Dafür ist sonst
+//  nichts zu tun — hier eintragen genügt.
+//
+//  Für ":root", "footer" und die Navigation gilt das nicht. Die bringen
+//  ihren Hintergrund selbst mit oder wollen gar keinen; sie bekommen nur
+//  die Farbrollen.
+// ---------------------------------------------------------------------------
+
+$flaechen: (
+
+  // Standardfläche — Hauch-Flieder, wie im Entwurf
+  ":root": (
+    "text":             "black",
+    "bg":               "hauch",
+    "hover":            "white",
+    "bg-hover":         "akzent",
+    "headline1":        "akzent",
+    "headline2":        "black",
+    "headline3":        "black",
+    "highlight":        "akzent",
+    "strich":           "flieder",
+    "button-bg":        "akzent",
+    "button":           "white",
+    "button-bg-hover":  "nacht",
+    "button-hover":     "white",
+    "fokus":            "akzent",
+  ),
+
+  // Kopfzeile und Footer — Nacht. Den Hintergrund der Kopfzeile
+  // setzt der Baustein ball (_ball.scss).
+  "header, footer": (
+    "text":             "hauch",
+    "bg":               "nacht",
+    "hover":            "nacht",
+    "bg-hover":         "gold",
+    "headline1":        "gold",
+    "headline2":        "white",
+    "headline3":        "white",
+    "highlight":        "gold",
+    "strich":           "gold",
+    "button-bg":        "gold",
+    "button":           "nacht",
+    "button-bg-hover":  "gold-hell",
+    "button-hover":     "nacht",
+    "fokus":            "gold",
+  ),
+
+  // Dunkle Abschnitte — Klasse "bg-1" (Nacht) und "bg-2" (Violett)
+  ".bg-1": (
+    "text":             "hauch",
+    "bg":               "nacht",
+    "headline1":        "gold",
+    "headline2":        "white",
+    "headline3":        "gold",
+    "highlight":        "gold",
+    "strich":           "gold",
+    "button-bg":        "gold",
+    "button":           "nacht",
+    "button-bg-hover":  "gold-hell",
+    "button-hover":     "nacht",
+    "fokus":            "gold",
+  ),
+  ".bg-2": (
+    "text":             "hauch",
+    "bg":               "akzent",
+    "headline1":        "gold",
+    "headline2":        "white",
+    "headline3":        "gold",
+    "highlight":        "gold",
+    "strich":           "gold",
+    "button-bg":        "gold",
+    "button":           "nacht",
+    "button-bg-hover":  "gold-hell",
+    "button-hover":     "nacht",
+    "fokus":            "gold",
+  ),
+  // Helle Abschnitte auf Weiß — Klasse "bg-3"
+  ".bg-3": (
+    "bg":               "white",
+  ),
+);
+
+
+// ---------------------------------------------------------------------------
+//  3 | FORMEN — Rundungen
+//
+//  Wird zu var(--radius-button) usw. 0 bedeutet eckig.
+//  Für runde Bildecken im ganzen Projekt genügt es, "bild" zu setzen.
+// ---------------------------------------------------------------------------
+
+$formen: (
+  "radius-button":      999px,
+  "radius-bild":        14px,
+  // Große Rundung unten rechts bei Bildern mit der Checkbox "Runde Ecke"
+  // (module/inhalt/image/konfiguration.php, 'ecke'). cqw: Prozent der Bildbreite,
+  // die Ecke wächst und schrumpft also mit dem Bild — 25cqw sind bei 640px
+  // Breite 160px.
+  "radius-bild-ecke":   25cqw,
+  "radius-formular":    10px,
+  // Navigationspunkte und Burger-Knopf. 0 = eckig.
+  "radius-navigation":  15px,
+  // Kopfzeile eines Akkordeons
+  "radius-akkordeon":   0,
+);
+
+
+// ---------------------------------------------------------------------------
+//  4 | ABSTÄNDE UND MASSE
+// ---------------------------------------------------------------------------
+
+// Wrapper-Breite der Website (Breite des Inhalts, ohne den Seitenrand
+// --wrapper-rand aus basis/_seite.scss: 3vw, bis 600px 5vw)
+//
+// ACHTUNG beim Ändern: Die sizes-Angaben der Bilder stehen in PHP und
+// rechnen mit 1400px — als Endwert ('all') und als Umbruch bei 1490px
+// (= 1400 / 0,94, ab da ist der Wrapper voll breit). Sie wissen von einer
+// Änderung hier nichts. Folge: Der Browser lädt eine zu große oder zu
+// kleine Stufe, angezeigt wird trotzdem richtig. Anpassen in:
+//   module/inhalt/gallery/render.php
+//   module/inhalt/image/render.php
+//   module/inhalt/bilderstreifen/render.php   (Variante 'inhalt')
+//   module/inhalt/team/render.php              (nur die schmalen Stufen)
+$wrapper: 1200px;
+
+// Abstände nach Rollen
+//
+// Jede Rolle wird zu einer CSS-Variablen: "raster" -> var(--abstand-raster).
+// Zwei behalten aus Gewohnheit ihren alten Namen: "abschnitt" heißt
+// var(--abstand), "spalten" var(--column-abstand). Eine Fläche in
+// $flaechen kann die Variablen überschreiben, etwa für einen dichteren
+// Abschnitt.
+$abstaende: (
+  // zwischen den Abschnitten der Seite (Klasse "abstand")
+  "abschnitt":      min(100px, 16vw),
+  // zwischen Spalten nebeneinander
+  "spalten":        min(160px, 10vw),
+  // Abschnitte mit der Klasse "attach" — Flächen und Bilderstreifen
+  // rücken so dicht an ihre Nachbarn und an Header bzw. Footer heran
+  "attach":         10px,
+  // Abschnitte mit dem Haken "Gehört zum Abschnitt darüber"
+  "anschluss":      calc(var(--abstand) / 2),
+  // zwischen Inhaltselementen innerhalb einer Spalte
+  "element":        1.8rem,
+  // zwischen Kacheln: Leistungen, News, Teaser
+  "raster":         2rem,
+  // zwischen Listenpunkten im Fließtext
+  "liste":          0.6rem,
+  // um Bilder im Fließtext (links, rechts, zentriert)
+  "bild-text":      20px,
+  // zwischen den Bildern der Galerie
+  "galerie":        10px,
+  // zwischen den Bildern eines Bilderstreifens (breite Schirme)
+  "bilderstreifen": 10px,
+  // Innenabstand des Footers oben und unten
+  "footer":         40px,
+
+  // Im Textfluss — immer am folgenden Element (basis/_textfluss.scss):
+  // vor und nach Überschriften, nach Listen und Tabellen
+  "text-gross":     1.8rem,
+  // von einer Überschrift zum folgenden Absatz
+  "text-mittel":    1.2rem,
+  // zwischen Absätzen, Listen und Tabellen
+  "text-klein":     1rem,
+  // zwischen der Überschrift eines Bausteins und seinem Raster
+  // (Klasse "margin" an Galerie, Teaser, Zwei Spalten, Karte usw.).
+  // Wächst mit Fensterbreite und -höhe.
+  "ueberschrift-raster": calc(1.5vh + 1.5vw + 15px),
+);
+
+// Breite des Logos im Header. Wächst mit dem Fenster (fluid) zwischen min
+// und max — auf schmalen Schirmen bliebe es sonst so breit, dass neben
+// dem Burger kaum Platz ist.
+$logo-breite: (
+  "min":   190px,
+  "fluid": 24vw,
+  "max":   240px,
+);
+
+// Fixe Kopfzeile ('fix' in module/seite/kopfzeile/konfiguration.php):
+// Logobreite wie $logo-breite, Abstand über und unter dem Logo
+$kopfzeile-fix: (
+  "logo-breite": ("min": 140px, "fluid": 22vw, "max": 220px),
+  "abstand":     0.8rem,
+);
+
+// Höhe des Headerbilds. min(): wächst mit der Fensterbreite und hört bei
+// der festen Höhe auf.
+$headerbild-hoehe: min(600px, 30vw);
+
+// Abstand unter der Kopfzeile samt Headerbild bis zum Inhalt
+$kopfzeile-abstand: 0rem;
+
+// Ab hier wird die waagerechte Navigation durch den Burger ersetzt.
+// Gilt nur bei der Variante "desktop-und-burger" (siehe
+// module/seite/navigation/konfiguration.php).
+$navigation-umbruch: 1190;
+
+// Bis hier rücken die Punkte der waagerechten Navigation enger zusammen,
+// damit sie bis zum Umbruch nebeneinander passen.
+$navigation-eng: 1205;
+
+// Striche im Burger-Knopf: Länge, Stärke und Abstand zwischen zwei
+// Strichen. Wie weit sie sich zum Kreuz verschieben, rechnet
+// module/seite/navigation/_burger.scss daraus.
+$burger-striche: (
+  "breite":  26px,
+  "hoehe":   2px,
+  "abstand": 10px,
+);
+
+// Ab hier rutscht die logo-line wieder in den Textfluss, statt auf dem
+// Headerbild zu liegen, und bekommt einen Hintergrund. Gilt nur bei der
+// Variante "ueber-bild" (siehe module/seite/kopfzeile/konfiguration.php).
+$logoline-umbruch: 800;
+
+
+// ---------------------------------------------------------------------------
+//  5 | OVERLAY-BILDER — eine Form über der Kante eines Bereichs
+//
+//  Eine Grafik, die sich über die obere oder untere Kante eines Bereichs
+//  legt: eine Welle, ein Bogen, eine gerissene Kante. Die Datei kommt
+//  unter dem hier eingetragenen Namen nach site/templates/img/.
+//
+//  null = kein Overlay. Dann entsteht auch keine einzige CSS-Regel dafür.
+//
+//  Je Eintrag:
+//    datei ....... Dateiname in img/. SVG lässt sich verlustfrei in die
+//                  Breite ziehen; PNG mit Transparenz geht auch.
+//    kante ....... "unten" oder "oben" — an welcher Kante die Form klebt
+//    hoehe ....... mitwachsende Höhe, sinnvollerweise in vw
+//    max-hoehe ... Deckel, damit die Form auf breiten Schirmen nicht
+//                  immer weiter wächst
+//
+//  Die Form liegt ÜBER dem Inhalt des Bereichs. Über einem Bild ist das
+//  gewollt; über Text braucht der Bereich an der betroffenen Kante genug
+//  Luft, sonst überdeckt die Form ihn.
+//
+//  Beispiel:
+//    "keyvisual": ("datei": "overlay-keyvisual.svg", "kante": "unten",
+//                  "hoehe": 14.42vw, "max-hoehe": 200px),
+// ---------------------------------------------------------------------------
+
+$overlays: (
+
+  // Unterkante des Headerbilds
+  "keyvisual": null,
+
+  // Oberkante des Footers
+  "footer": null,
+
+  // Ober- oder Unterkante der CTA-Bahn vor dem Footer
+  "cta": null,
+
+);
+
+
+// ---------------------------------------------------------------------------
+//  6 | LISTEN — Aufzählungszeichen und Einzug
+//
+//  "art" bestimmt, wie das Zeichen vor einem Listenpunkt (<ul>) aussieht:
+//
+//    "zeichen"  ein Textzeichen, z. B. "•", "–", "→"
+//    "punkt"    ein gefüllter Kreis in der Größe "groesse"
+//    "bild"     eine Datei aus img/ (SVG), Größe "groesse"
+//
+//  "farbe" ist eine Farbrolle aus $flaechen ("highlight", "text" ...).
+//  Bei "bild" färbt sie das SVG ein (es dient als Maske); mit null zeigt
+//  das Bild seine eigenen Farben. Je Fläche lässt sich die Farbe mit der
+//  Rolle "listenzeichen" in $flaechen überschreiben.
+//
+//  Erzeugt wird nur das CSS der gewählten Art (basis/_typografie.scss).
+// ---------------------------------------------------------------------------
+
+$liste: (
+  "art":           "zeichen",
+  "zeichen":       "•",
+  "bild":          "pfeil-rechts.svg",
+  "farbe":         "highlight",
+  // Breite und Höhe bei "punkt" und "bild"
+  "groesse":       0.4em,
+  // Platz links für das Zeichen, und wo es darin steht
+  "einzug":        1.4rem,
+  "zeichen-links": 0.2rem,
+  // Einzug nummerierter Listen (<ol>)
+  "einzug-nummern": 1.6rem,
+);
+
+
+// ---------------------------------------------------------------------------
+//  7 | SONSTIGES
+// ---------------------------------------------------------------------------
+
+// Geschwindigkeit der Transitions | Für alle Animationen
+$transition: all 0.15s ease-in-out;
+
+// Pfeil der Bausteine, eine SVG-Datei aus img/: Akkordeon, Burger-Menü,
+// News, Termine, Auswahlfeld im Formular, Scroll-to-top. Er dient als
+// Maske und nimmt so die Farbe des Elements an; die Farben der Datei
+// spielen keine Rolle. Die Datei muss nach rechts zeigen, die Bausteine
+// drehen sie selbst.
+//
+// Ein Baustein kann mit 'pfeil' in seiner konfiguration.php eine eigene
+// Datei nehmen (werkzeuge/_pfeil.scss).
+$pfeil: "pfeil-basic.svg";

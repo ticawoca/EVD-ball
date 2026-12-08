@@ -1,0 +1,10 @@
+// ===========================================================================
+//  Gibt die @font-face-Regeln aus einstellungen/_schriften.scss aus —
+//  genau einmal, eingebunden von master.scss und editor.scss.
+//
+//  Diese Datei ist Technik. Die Schriften selbst stehen in _schriften.scss.
+// ===========================================================================
+
+@use "../einstellungen/schriften";
+
+@include schriften.schriftdateien;

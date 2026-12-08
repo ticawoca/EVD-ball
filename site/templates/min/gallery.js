@@ -1,0 +1,1 @@
+document.addEventListener("DOMContentLoaded",(function(){document.querySelectorAll(".gallery-container").forEach((function(t,e){const o="gallery-"+e;t.querySelectorAll("a.glightbox").forEach((function(t){t.setAttribute("data-gallery",o)}))})),GLightbox({selector:".glightbox",loop:!0,touchNavigation:!0})}));

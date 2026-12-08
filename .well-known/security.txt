@@ -1,0 +1,6 @@
+# Vorlage aus dem Kit - vor dem Livegang Expires setzen: weniger als ein
+# Jahr in der Zukunft, Termin fuer die Erneuerung notieren
+# (TYP-preset-dev/doku/PROJEKTE-AUF-STAND-BRINGEN.md, 8.2).
+Contact: mailto:security@typneun.de
+Expires: JJJJ-MM-TTT22:00:00.000Z
+Preferred-Languages: de

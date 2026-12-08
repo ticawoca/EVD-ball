@@ -1,0 +1,82 @@
+// ===========================================================================
+//  Kopfzeile — Logo, Navigation, je nach Variante Kontakt-Button
+//
+//  Die Variante steht in konfiguration.php und kommt über
+//  scss/erzeugt/_konfiguration.scss hier an. Was nur eine Variante
+//  braucht, liegt in eigener Datei und wird nur dann eingebunden.
+// ===========================================================================
+
+@use "sass:map";
+@use "sass:meta";
+@use "../../../scss/werkzeuge/breakpoints";
+@use "../../../scss/einstellungen/design";
+@use "../../../scss/erzeugt/konfiguration";
+
+$-variante: map.get(konfiguration.$kopfzeile, "variante");
+
+
+header {
+  // Abstand zum Inhalt — Wert in einstellungen/_design.scss
+  margin-bottom: design.$kopfzeile-abstand;
+
+  .logo-line {
+    z-index: 6;
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    align-items: center;
+    row-gap: 1rem;
+
+    // Der Regelfall — Logo links, Navigation rechts, eine Zeile.
+    // Das gilt für 'ohne-button' wie für 'ueber-bild'.
+    grid-template-areas: "logo navi";
+
+    .logo {
+      grid-area: logo;
+      padding: 2rem 2rem;
+      margin-left: -2rem;
+      justify-self: start;
+      img {
+        // Werte in einstellungen/_design.scss ($logo-breite)
+        width: clamp(#{map.get(design.$logo-breite, "min")}, #{map.get(design.$logo-breite, "fluid")}, #{map.get(design.$logo-breite, "max")});
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    .navigation {
+      grid-area: navi;
+      justify-self: end;
+    }
+    @include breakpoints.bis(600) {
+      .navigation {
+        margin-bottom: 2rem;
+        align-self: center;
+      }
+    }
+    @include breakpoints.bis(400) {
+      .logo {
+        padding: 1.2rem 1.2rem;
+        margin-left: -1.2rem;
+      }
+      .navigation {
+        margin-bottom: 1.2rem;
+      }
+    }
+  }
+}
+
+a.logo {
+  transition: var(--transition);
+  // Kein graues Aufblitzen beim Antippen auf Touch-Geräten
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+
+@if $-variante == "mit-button" { @include meta.load-css("mit-button"); }
+@if $-variante == "ueber-bild" { @include meta.load-css("ueber-bild"); }
+@if map.get(konfiguration.$kopfzeile, "fix") == true { @include meta.load-css("fix"); }

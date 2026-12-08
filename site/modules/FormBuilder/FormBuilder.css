@@ -1,0 +1,208 @@
+@charset "UTF-8";
+/**
+ * InputfieldForm CSS file for FormBuilder with non-Legacy frameworks
+ *
+ */
+.InputfieldForm.FormBuilder textarea,
+.InputfieldForm.FormBuilder .InputfieldMaxWidth {
+  width: 100%;
+}
+.InputfieldForm.FormBuilder input[type=text],
+.InputfieldForm.FormBuilder input[type=password],
+.InputfieldForm.FormBuilder input[type=date],
+.InputfieldForm.FormBuilder input[type=datetime],
+.InputfieldForm.FormBuilder input[type=datetime-local],
+.InputfieldForm.FormBuilder input[type=month],
+.InputfieldForm.FormBuilder input[type=week],
+.InputfieldForm.FormBuilder input[type=email],
+.InputfieldForm.FormBuilder input[type=number],
+.InputfieldForm.FormBuilder input[type=search],
+.InputfieldForm.FormBuilder input[type=tel],
+.InputfieldForm.FormBuilder input[type=time],
+.InputfieldForm.FormBuilder input[type=url],
+.InputfieldForm.FormBuilder input[type=color],
+.InputfieldForm.FormBuilder select,
+.InputfieldForm.FormBuilder textarea {
+  margin: 0;
+}
+.InputfieldForm.FormBuilder, .InputfieldForm.FormBuilder *, .InputfieldForm.FormBuilder *:before, .InputfieldForm.FormBuilder *:after {
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.InputfieldForm.FormBuilder .Inputfields {
+  height: auto;
+  list-style: none;
+  padding: 0;
+}
+.InputfieldForm.FormBuilder .Inputfield {
+  list-style: none;
+  display: block;
+}
+.InputfieldForm.FormBuilder .Inputfield {
+  clear: both;
+  margin: 0 0 1.5em 0;
+}
+.InputfieldForm.FormBuilder .Inputfield:not(fieldset) {
+  padding: 0;
+}
+.InputfieldForm.FormBuilder fieldset,
+.InputfieldForm.FormBuilder .InputfieldFieldset {
+  margin: 0 0 1.5em 0;
+  padding-bottom: 0;
+}
+.InputfieldForm.FormBuilder .InputfieldFieldset:not(.InputfieldColumnWidth) {
+  clear: both;
+}
+.InputfieldForm.FormBuilder .InputfieldStateCollapsed .InputfieldHeader {
+  opacity: 0.5;
+}
+.InputfieldForm.FormBuilder .InputfieldStateCollapsed .InputfieldHeader:after {
+  content: " …";
+}
+.InputfieldForm.FormBuilder .InputfieldStateCollapsed .InputfieldContent {
+  display: none;
+}
+.InputfieldForm.FormBuilder .InputfieldHidden {
+  display: none;
+}
+.InputfieldForm.FormBuilder .description,
+.InputfieldForm.FormBuilder .notes {
+  margin: 0.25em 0;
+}
+.InputfieldForm.FormBuilder .Inputfield:not(.InputfieldStateCollapsed) > .InputfieldHeaderHidden > span {
+  display: none;
+}
+.InputfieldForm.FormBuilder .InputfieldSubmitPrev {
+  float: left;
+}
+.InputfieldForm.FormBuilder .InputfieldSubmitPrev + .InputfieldSubmit {
+  clear: none;
+  float: left;
+  margin-left: 1em;
+}
+
+.InputfieldFormWidths.FormBuilder {
+  /** the following have to do with column widths **********************************************/
+}
+.InputfieldFormWidths.FormBuilder input[type=text],
+.InputfieldFormWidths.FormBuilder input[type=email],
+.InputfieldFormWidths.FormBuilder input[type=url],
+.InputfieldFormWidths.FormBuilder select,
+.InputfieldFormWidths.FormBuilder textarea {
+  width: 100%;
+}
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidth {
+  /* an Inputfield that has a percentage width assigned to it */
+  float: left;
+  clear: none;
+  margin-left: 0;
+  margin-right: 0;
+}
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidth > .InputfieldHeader,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidth > .InputfieldContent {
+  padding-left: 1.5em;
+}
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidth > .InputfieldHeaderHidden::before {
+  display: inline-block;
+  content: " ";
+}
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidthFirst,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidth + .InputfieldSubmit,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidthFirstTmp,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidthFirst.InputfieldStateHidden + .Inputfield {
+  /* first Inputfield with a percent width... */
+  /* ...or the last percentage-width Inputifeld before the submit button */
+  clear: both;
+}
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidthFirst > .InputfieldHeader,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidthFirst > .InputfieldContent,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidth + .InputfieldSubmit > .InputfieldHeader,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidth + .InputfieldSubmit > .InputfieldContent,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidthFirstTmp > .InputfieldHeader,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidthFirstTmp > .InputfieldContent,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidthFirst.InputfieldStateHidden + .Inputfield > .InputfieldHeader,
+.InputfieldFormWidths.FormBuilder .InputfieldColumnWidthFirst.InputfieldStateHidden + .Inputfield > .InputfieldContent {
+  padding-left: 0;
+}
+.InputfieldFormWidths.FormBuilder .description {
+  margin: 0.25em 0;
+}
+.InputfieldFormWidths.FormBuilder .notes {
+  margin: 0.25em 0;
+}
+
+/*** state toggles *******************************************************/
+.FormBuilder .InputfieldStateToggle {
+  cursor: pointer;
+}
+.FormBuilder .InputfieldStateToggle i.toggle-icon {
+  /* the open/close icon that goes with most Inputfields */
+  float: right;
+  padding-right: 0.25em;
+}
+.FormBuilder .InputfieldStateToggle i.toggle-icon {
+  padding-right: 0.5em;
+  line-height: 1.7em;
+}
+.FormBuilder .InputfieldStateToggle i + i {
+  margin-right: 0.5em;
+  margin-left: 0;
+}
+
+/*** misc ******************************************************************/
+.FormBuilder .InputfieldStateRequired > .InputfieldHeader:first-child:after {
+  /* Required state: Add asterisk to indicate field is required */
+  content: "*";
+  margin-left: 0.25em;
+  color: red;
+}
+.FormBuilder .Inputfields > .Inputfield > .InputfieldContent:before,
+.FormBuilder .Inputfields > .Inputfield > .InputfieldContent:after, .FormBuilder.InputfieldForm:after {
+  content: " ";
+  display: table;
+}
+.FormBuilder .Inputfields > .Inputfield > .InputfieldContent:after, .FormBuilder.InputfieldForm:after {
+  clear: both;
+}
+.FormBuilder .InputfieldSelect ul,
+.FormBuilder .InputfieldRadios ul,
+.FormBuilder .InputfieldCheckboxes ul {
+  margin: 0;
+}
+.FormBuilder .InputfieldSelect ul li,
+.FormBuilder .InputfieldRadios ul li,
+.FormBuilder .InputfieldCheckboxes ul li {
+  margin: 0;
+}
+.FormBuilder #wrap_Inputfield-,
+.FormBuilder .wrap_Inputfield- {
+  display: none;
+}
+.FormBuilder.InputfieldForm .InputfieldFormBuilderPageBreak {
+  /*margin-bottom: 0;*/
+}
+
+/****************************************************************************
+ * Render Value Mode 
+ *
+ * Used when only values are being rendered in the form (no inputs)
+ *
+ */
+.FormBuilder .InputfieldRenderValueMode .InputfieldSelect li,
+.FormBuilder .InputfieldRenderValueMode .InputfieldRadios li,
+.FormBuilder .InputfieldRenderValueMode .InputfieldCheckboxes li {
+  margin: 0;
+}
+.FormBuilder .InputfieldRenderValueMode .InputfieldSubmit,
+.FormBuilder .InputfieldRenderValueMode .InputfieldButton {
+  display: none;
+}
+.FormBuilder .pw-no-select {
+  -webkit-user-select: none;
+  -khtml-user-select: none;
+  -moz-user-select: none;
+  -o-user-select: none;
+  user-select: none;
+  /* prevent selection of this element */
+}

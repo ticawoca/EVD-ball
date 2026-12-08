@@ -1,0 +1,46 @@
+// ===========================================================================
+//  Kopfzeile auf dem Headerbild — Variante 'ueber-bild'
+//
+//  Eingebunden von _kopfzeile.scss, nur wenn konfiguration.php auf
+//  'ueber-bild' steht.
+//
+//  Die Klasse .logo-ueber-bild vergibt kopfzeile.php am <header> — und
+//  zwar nur, wenn die Seite tatsächlich ein Headerbild hat. Auf einer
+//  Seite ohne Keyvisual bleibt sie weg, dann greift nichts aus dieser
+//  Datei und die Zeile steht im Fluss.
+// ===========================================================================
+
+@use "../../../scss/werkzeuge/breakpoints";
+@use "../../../scss/einstellungen/design";
+
+header.logo-ueber-bild {
+
+  // Das Bild beginnt ganz oben; der Platz, den die logo-line sonst
+  // eingenommen hätte, entfällt.
+  position: relative;
+
+  .logo-line-outer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+
+    // Über dem Keyvisual, das z-index: 5 trägt. Das aufgeklappte
+    // Untermenü der Navigation muss ebenfalls darüber liegen — es ist
+    // ein Kind dieser Ebene und erbt sie damit.
+    z-index: 10;
+  }
+
+  // Unterhalb des Umbruchpunkts zurück in den Fluss.
+  //
+  // Auf schmalen Schirmen bleibt vom Bildmotiv wenig übrig, und Logo wie
+  // Burger stünden mitten darin. Der Hintergrund ist die Standardfläche
+  // aus _design.scss — für einen farbigen Streifen hier eine eigene
+  // Farbe eintragen.
+  @include breakpoints.bis(design.$logoline-umbruch) {
+    .logo-line-outer {
+      position: static;
+      background-color: var(--color-bg);
+    }
+  }
+}

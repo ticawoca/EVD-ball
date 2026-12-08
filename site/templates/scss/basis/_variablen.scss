@@ -1,0 +1,79 @@
+// ===========================================================================
+//  Setzt die Werte aus _design.scss in CSS-Variablen um.
+//
+//  Diese Datei ist Technik und bleibt von Projekt zu Projekt unverändert.
+//  Zu ändern ist _design.scss.
+// ===========================================================================
+
+@use "sass:map";
+@use "sass:string";
+@use "../einstellungen/design";
+@use "../werkzeuge/farben";
+
+
+// Eine Fläche schreibt ihre Rollen als CSS-Variablen
+@mixin -rollen($rollen) {
+  @each $rolle, $wert in $rollen {
+    #{farben.variable($rolle)}: #{farben.rolle($wert)};
+  }
+}
+
+
+// ---------------------------------------------------------------------------
+//  Standardfläche und die globalen Werte
+// ---------------------------------------------------------------------------
+
+:root {
+  // Abstände — zwei Rollen behalten ihren alten Variablennamen
+  @each $rolle, $wert in design.$abstaende {
+    @if $rolle == "abschnitt" {
+      --abstand: #{$wert};
+    } @else if $rolle == "spalten" {
+      --column-abstand: #{$wert};
+    } @else {
+      --abstand-#{$rolle}: #{$wert};
+    }
+  }
+
+  // Palette
+  @each $name, $wert in design.$palette {
+    --color-#{$name}: #{$wert};
+  }
+
+  // Farbrollen der Standardfläche
+  @include -rollen(map.get(design.$flaechen, ":root"));
+
+  // Formen
+  @each $name, $wert in design.$formen {
+    --#{$name}: #{$wert};
+  }
+
+  --transition: #{design.$transition};
+}
+
+
+// ---------------------------------------------------------------------------
+//  Alle weiteren Flächen — sie erben von :root und überschreiben nur,
+//  was in _design.scss bei ihnen eingetragen ist.
+//
+//  Flächen, deren Selektor mit ".bg-" beginnt, streichen sich zusätzlich
+//  selbst an: Sie bekommen ihre eigene Hintergrund- und Schriftfarbe.
+//
+//  Der Grund für die Ausnahme: "footer" und "nav.desktop, nav.mobile"
+//  sind Flächen, die ihren Hintergrund selbst mitbringen oder gar keinen
+//  wollen. Eine ".bg-"-Fläche dagegen existiert nur, um einen Abschnitt
+//  einzufärben — sonst wäre sie sinnlos.
+// ---------------------------------------------------------------------------
+
+@each $selektor, $rollen in design.$flaechen {
+  @if $selektor != ":root" {
+    #{$selektor} {
+      @include -rollen($rollen);
+
+      @if string.index($selektor, ".bg-") == 1 {
+        background-color: var(--color-bg);
+        color: var(--color-text);
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+@use "../einstellungen/design";
+@use "../werkzeuge/breakpoints";
+
+// ===========================================================================
+//  Die Seite: html, body, main, der .wrapper und Hilfsklassen
+//
+//  Browser-Rücksetzungen stehen in _browser-ausgleich.scss, Schriften in
+//  _typografie.scss, die Abstände zwischen Text-Elementen in
+//  _textfluss.scss, die der Abschnitte in _abstaende.scss.
+// ===========================================================================
+
+html {
+	overflow-y: scroll;
+	accent-color: var(--color-highlight);
+
+	// Weich scrollen (Sprunglinks, "nach oben") — nur, wenn im
+	// Betriebssystem nicht "Bewegung reduzieren" eingestellt ist
+	@media (prefers-reduced-motion: no-preference) {
+		scroll-behavior: smooth;
+	}
+}
+
+body {
+	color: var(--color-text);
+}
+
+header, main, footer {
+	position: relative;
+}
+
+footer {
+	overflow: hidden;
+}
+
+// clip statt hidden — schneidet genauso ab, lässt aber position: sticky
+// darin zu (mit hidden klebt nichts). flow-root hält die Ränder der Kinder
+// drinnen, wie es hidden nebenbei getan hat.
+main {
+	overflow: clip;
+	display: flow-root;
+}
+
+
+// Wrapper — Inhalt auf Seitenbreite, mit Rand zum Fenster
+.wrapper {
+	max-width: 100%;
+	margin: 0 auto;
+	position: relative;
+	// Seitenrand als Variable: das Burger-Menü richtet sich danach
+	--wrapper-rand: 3vw;
+	width: calc(design.$wrapper + 2 * var(--wrapper-rand));
+	padding-left: var(--wrapper-rand);
+	padding-right: var(--wrapper-rand);
+	@include breakpoints.bis(600) {
+		--wrapper-rand: 5vw;
+	}
+}
+
+
+// ---------------------------------------------------------------------------
+//  Hilfsklassen
+// ---------------------------------------------------------------------------
+
+.hidden {
+	display: none;
+}
+
+// Unsichtbar, aber für Screenreader lesbar
+.screen-reader-only, .sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+// Clearfix — für Container mit umflossenen Elementen
+.clear::after, .clear::before {
+	content: " ";
+	display: table;
+}
+
+.clear::after {
+	clear: both;
+}
+
+// Wrapper um absolut positionierte Elemente
+.relative {
+	position: relative;
+}
+
+// Icons ohne Zeilenhöhe
+.icon {
+	line-height: 0;
+}
