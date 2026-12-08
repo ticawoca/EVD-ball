@@ -103,3 +103,8 @@ $-welle-hoehe: clamp(36px, 5vw, 72px);
 // hier nur 4 px Luft zwischen den Einträgen — darunter ist die Seite weiß
 .accordion + .accordion { margin-top: 4px; }
 .accordion .accordion-content { border-radius: 0 0 var(--radius-akkordeon) var(--radius-akkordeon); }
+// Gestapelt (unter 900 px) gehören die beiden Spalten zu einer Liste:
+// derselbe Abstand wie zwischen den Einträgen statt der 2rem aus _spalten
+@include breakpoints.bis(900) {
+  .two-columns.accordion-gruppe .column + .column { margin-top: 4px; }
+}

@@ -4,7 +4,7 @@
 
 .eckdaten {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   margin: 0;
 
   > div {
@@ -17,8 +17,15 @@
   dd { margin: 0; font-weight: 600; font-size: 23px; line-height: 1.25; color: var(--color-white); }
   dd span { display: block; font-weight: 400; font-size: 17px; line-height: 1.4; color: var(--color-hauch); margin-top: 4px; }
 
-  @include breakpoints.bis(900) {
-    row-gap: 24px;
+  // Unter 950 px zwei Spalten, die Linie nur zwischen den beiden
+  @include breakpoints.bis(950) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 28px;
+    > div:nth-child(odd) { border-left: 0; padding-left: 0; }
+  }
+  // Sehr schmal: untereinander
+  @include breakpoints.bis(440) {
+    grid-template-columns: minmax(0, 1fr);
     > div { border-left: 0; padding-left: 0; }
   }
 }

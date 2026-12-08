@@ -17,18 +17,18 @@ if ($ueberschrift !== '') $seite_hat_h1 = true;
 $zustand = function_exists('ballZustand') ? ballZustand() : 'offen';
 $ziel    = function_exists('ballAnmeldeseite') ? ballAnmeldeseite() : new NullPage();
 ?>
-<div class="schritte" id="so-gehts" data-zeichnen>
+<div class="schritte" id="so-gehts" data-nacheinander="1100">
     <?php if ($ueberschrift !== '') echo "<$stufe class=\"schritte-titel\">$ueberschrift</$stufe>"; ?>
     <ol>
         <?php
         // Ziffern als SVG, die sich beim Hereinscrollen nacheinander
-        // „zeichnen“ (body-ende.php). --i staffelt die Verzögerung.
+        // „zeichnen“ (body-ende.php), jede erst, wenn sie zu sehen ist.
         $ziffern = require __DIR__ . '/ziffern.php';
         $nr = 0;
         foreach ($path->schritte as $s) {
             $nr++; ?>
-            <li style="--i: <?php echo $nr - 1; ?>">
-                <svg class="schritt-ziffer" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+            <li>
+                <svg class="schritt-ziffer" data-zeichnen viewBox="0 0 60 60" aria-hidden="true" focusable="false">
                     <?php if (isset($ziffern['linie'][$nr])) { ?>
                         <defs><mask id="schritt-maske-<?php echo $nr; ?>" maskUnits="userSpaceOnUse" x="-5" y="-5" width="70" height="70"><path class="schritt-linie" pathLength="1" d="<?php echo $ziffern['linie'][$nr]; ?>"/></mask></defs>
                     <?php } ?>

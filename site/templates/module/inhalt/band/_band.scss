@@ -16,6 +16,7 @@
   display: grid;
   place-items: center;
   padding: 16%;
+  width: 100%;
 
   @include breakpoints.bis(900) { max-width: 240px; }
   img { width: 100%; height: auto; }

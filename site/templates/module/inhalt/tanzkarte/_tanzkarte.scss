@@ -41,7 +41,10 @@
     border-radius: 8px;
     pointer-events: none;
   }
-  @include breakpoints.bis(900) { transform: none; max-width: 520px; }
+  @include breakpoints.bis(900) { max-width: 520px; }
+  // Erst wenn die Karte die ganze Breite braucht, gerade stellen — schräg
+  // stieße sie sonst an den Rand
+  @include breakpoints.bis(560) { transform: none; }
   @include breakpoints.bis(560) { padding: 28px 22px 20px; }
 
   ol { list-style: none; margin: 0; padding: 0; counter-reset: tanz; }

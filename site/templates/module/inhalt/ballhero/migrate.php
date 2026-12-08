@@ -30,7 +30,9 @@ $einzeilig = fn(string $label, string $notes = '') => [
 
 $rm->createField('ballhero_absender', textFeldtyp('FieldtypeText'), $einzeilig('Absender'));
 $rm->createField('ballhero_vortitel', textFeldtyp('FieldtypeText'), $einzeilig('Vortitel', 'Klein vor dem Titel, z. B. „Zum“.'));
-$rm->createField('ballhero_titel', textFeldtyp('FieldtypeText'), $einzeilig('Titel', 'In der Schreibschrift. Zugleich die Hauptüberschrift (h1) der Seite.'));
+$rm->createField('ballhero_titel', textFeldtyp('FieldtypeText'), array_merge($einzeilig('Titel', 'In der Schreibschrift. Zugleich die Hauptüberschrift (h1) der Seite. Hanna-Codes erlaubt, z. B. [[shy]] als Trennstelle: Dekanats[[shy]]ball.'), [
+    'textformatters' => ['TextformatterEntities', 'TextformatterHannaCode'],
+]));
 $rm->createField('ballhero_untertitel', textFeldtyp('FieldtypeText'), $einzeilig('Untertitel'));
 $rm->createField('ballhero_danach', textFeldtyp('FieldtypeText'), $einzeilig('Untertitel nach dem Ball', 'Erscheint statt des Untertitels und ohne Datum und Buttons, wenn unter Einstellungen > Ball „Nach dem Ball“ gewählt ist.'));
 $rm->createField('ballhero_datum', textFeldtyp('FieldtypeText'), $einzeilig('Datum', 'Erste Zeile unter dem Titel, hervorgehoben.'));
