@@ -30,6 +30,12 @@ $maps = $sanitizer->entities((string) $path->anfahrt_maps);
             <?php echo $maps ? '<a href="' . $maps . '" aria-label="Lage in Google Maps öffnen">' . $bild . '</a>' : $bild; ?>
             <?php if ($karte->description) { ?><figcaption><?php echo $sanitizer->entities($karte->description); ?></figcaption><?php } ?>
         </figure>
+    <?php } elseif ($maps && is_file($config->paths->templates . 'img/anfahrt-karte.png')) {
+        // Ohne eigenes Kartenbild im Backend: der schematische Lageplan
+        // (img/anfahrt-karte.png, Quelle img/anfahrt-karte.svg) ?>
+        <figure class="anfahrt-karte">
+            <a href="<?php echo $maps; ?>" aria-label="Lage des Gasthauses Stulberger in Google Maps öffnen"><img src="<?php echo $template . versionsverwaltung('img/anfahrt-karte.png'); ?>" alt="Schematischer Lageplan: Fraunberg mit dem Gasthaus Stulberger liegt nördlich von Erding, zwischen Freising, Moosburg, Taufkirchen (Vils) und Dorfen." width="1600" height="1200" loading="lazy"></a>
+        </figure>
     <?php } elseif ($maps) { ?>
         <a class="anfahrt-karte anfahrt-ohne-bild" href="<?php echo $maps; ?>"><span>Lage in Google Maps öffnen</span></a>
     <?php } ?>

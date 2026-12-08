@@ -43,7 +43,7 @@ $rm->createField('anfahrt_karte', 'FieldtypeImage', [
     'extensions'      => 'jpg jpeg png webp',
     'maxFiles'        => 1,
     'descriptionRows' => 1,
-    'notes'           => 'Ein Kartenausschnitt als Bild, etwa 4:3. Quelle beachten (z. B. OpenStreetMap: „© OpenStreetMap-Mitwirkende“ in die Beschreibung).',
+    'notes'           => 'Leer lassen: Es erscheint der schematische Lageplan (site/templates/img/anfahrt-karte.png). Nur für eine andere Karte ein Bild hochladen, etwa 4:3; Quelle beachten (z. B. „© OpenStreetMap-Mitwirkende“ in die Beschreibung).',
 ]);
 
 matrixTyp($rm, 'matrix', 'matrix_anfahrt', 6, [

@@ -113,6 +113,19 @@
       "oAP" : "\/header.php",
       "oF" : 0
     },
+    "\/img\/anfahrt-karte.png" : {
+      "ft" : 32768,
+      "iS" : 320700,
+      "oA" : 0,
+      "oAP" : "\/img\/anfahrt-karte.png",
+      "oF" : 0,
+      "oIPL" : 0,
+      "opt" : 0,
+      "oT" : 1,
+      "ou" : "lpckwebp-none",
+      "q" : 100,
+      "rq" : 75
+    },
     "\/img\/cagey-strings.svg" : {
       "ft" : 2097152,
       "miP" : 0,
