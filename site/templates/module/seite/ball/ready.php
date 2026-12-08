@@ -154,8 +154,8 @@ $wire->addHookAfter('FormBuilderProcessor::updateEntryReady', function (HookEven
 
 $wire->addHookAfter('InputfieldCheckbox::render', function (HookEvent $event) {
     if ($event->object->name !== 'datenschutz') return;
-    $wort = 'Datenschutzerklärung';
-    if (strpos($event->return, $wort) === false || strpos($event->return, 'vkdatenschutz') !== false) return;
-    $link = '<a href="https://www.dekanat-freising.de/vkdatenschutz" target="_blank" rel="noopener">' . $wort . '</a>';
-    $event->return = preg_replace('/' . preg_quote($wort, '/') . '/u', $link, $event->return, 1);
+    if (strpos($event->return, 'vkdatenschutz') !== false) return;
+    // Die Beschriftung kommt kodiert an: „ä“ als &auml; (htmlentities)
+    $link = '<a href="https://www.dekanat-freising.de/vkdatenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>';
+    $event->return = preg_replace('/Datenschutzerkl(?:ä|&auml;|&#228;)rung/u', $link, $event->return, 1);
 });

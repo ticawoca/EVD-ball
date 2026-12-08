@@ -94,8 +94,6 @@ $-welle-hoehe: clamp(36px, 5vw, 72px);
   // Honeypot: für Menschen unsichtbar, für Bots ein Feld wie jedes andere
   .Inputfield_website { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
-  // Namen der Begleitpersonen: eingerückt, damit sie zur Kartenzahl gehören
-  [id^=wrap_Inputfield_person_] { padding-left: 16px; border-left: 3px solid var(--color-flieder); }
   [id^=wrap_Inputfield_person_][hidden] { display: none !important; }
 }
 
