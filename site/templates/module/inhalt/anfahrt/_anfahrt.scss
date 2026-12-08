@@ -32,22 +32,32 @@
 }
 
 // Hinweis über dem Kartenbild — als HTML, damit er in jeder Größe lesbar
-// bleibt (im Bild wäre er bei 500 px Breite nur noch 8 px hoch)
-.anfahrt-karte a { position: relative; display: block; border-radius: var(--radius-bild); }
+// bleibt (im Bild wäre er bei 500 px Breite nur noch 8 px hoch). Kein
+// eigener Button, sondern eine Lasche in der Ecke: Der Link schneidet sie
+// mit dem Radius des Bilds ab, nur die Innenecke ist gerundet.
+.anfahrt-karte a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-bild);
+}
 .anfahrt-maps {
   position: absolute;
-  left: 16px;
-  bottom: 16px;
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 10px 20px;
-  border-radius: 999px;
-  background: var(--color-akzent);
-  color: var(--color-white);
+  left: 0;
+  bottom: 0;
+  padding: 12px 20px 12px 18px;
+  border-top-right-radius: var(--radius-bild);
+  background: rgb(255 255 255 / .92);
+  color: var(--color-nacht);
   @include fontutils.schrift("button");
-  box-shadow: 0 6px 18px -6px rgb(43 23 71 / .5);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
   transition: var(--transition);
 }
 .anfahrt-karte a:hover .anfahrt-maps,
-.anfahrt-karte a:focus-visible .anfahrt-maps { background: var(--color-nacht); }
+.anfahrt-karte a:focus-visible .anfahrt-maps {
+  background: var(--color-white);
+  color: var(--color-akzent);
+  text-decoration-thickness: 2px;
+}

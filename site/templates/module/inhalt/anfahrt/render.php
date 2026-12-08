@@ -19,7 +19,7 @@ $maps = $sanitizer->entities((string) $path->anfahrt_maps);
         <?php if ($ueberschrift !== '') echo "<$stufe>$ueberschrift</$stufe>"; ?>
         <?php if ($path->anfahrt_adresse) { ?><address class="anfahrt-adresse"><?php echo $path->anfahrt_adresse; ?></address><?php } ?>
         <p class="anfahrt-links">
-            <?php if ($path->anfahrt_link) { ?><a class="button" href="<?php echo $sanitizer->entities($path->anfahrt_link); ?>" target="_blank" rel="noopener">Anfahrt beim Gasthaus</a><?php } ?>
+            <?php if ($path->anfahrt_link) { ?><a class="button" href="<?php echo $sanitizer->entities($path->anfahrt_link); ?>" target="_blank" rel="noopener">Anfahrt zum Gasthaus</a><?php } ?>
             <?php if ($maps) { ?><a class="button ball-rand" href="<?php echo $maps; ?>" target="_blank" rel="noopener">Route planen</a><?php } ?>
         </p>
     </div>
