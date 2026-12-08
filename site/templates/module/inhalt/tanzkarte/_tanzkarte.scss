@@ -16,7 +16,7 @@
 .tanzkarte-zitat {
   margin: 30px 0 0;
   padding: 0;
-  font-style: italic;
+  font-style: normal;
   font-size: 22px;
   line-height: 1.45;
   color: var(--color-akzent);
@@ -63,7 +63,7 @@
       background: var(--color-lila);
       color: var(--color-white);
       @include fontutils.schrift("klein");
-      font-weight: 700;
+      font-weight: 600;
     }
   }
   small { display: block; @include fontutils.schrift("klein"); font-size: 16px; color: #4a3a5e; }

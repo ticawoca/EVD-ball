@@ -57,6 +57,6 @@ main .schritte ol li { list-style-type: none; margin-left: 0; }
 
   div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 12px; }
   dt { @include fontutils.schrift("klein"); color: var(--color-flieder); padding-top: 3px; }
-  dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+  dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
   @include breakpoints.bis(560) { div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 }

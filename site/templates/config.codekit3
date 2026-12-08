@@ -49,52 +49,20 @@
       "oAP" : "\/contentmatrix.php",
       "oF" : 0
     },
-    "\/fonts\/alegreya-latin-400-italic.woff2" : {
+    "\/fonts\/figtree-latin-400-normal.woff2" : {
       "cB" : 0,
       "ft" : 8192,
       "hM" : 0,
       "oA" : 2,
-      "oAP" : "\/fonts\/alegreya-latin-400-italic.woff2",
+      "oAP" : "\/fonts\/figtree-latin-400-normal.woff2",
       "oF" : 0
     },
-    "\/fonts\/alegreya-latin-400-normal.woff2" : {
+    "\/fonts\/figtree-latin-600-normal.woff2" : {
       "cB" : 0,
       "ft" : 8192,
       "hM" : 0,
       "oA" : 2,
-      "oAP" : "\/fonts\/alegreya-latin-400-normal.woff2",
-      "oF" : 0
-    },
-    "\/fonts\/alegreya-latin-700-normal.woff2" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 2,
-      "oAP" : "\/fonts\/alegreya-latin-700-normal.woff2",
-      "oF" : 0
-    },
-    "\/fonts\/alegreya-sans-latin-400-normal.woff2" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 2,
-      "oAP" : "\/fonts\/alegreya-sans-latin-400-normal.woff2",
-      "oF" : 0
-    },
-    "\/fonts\/alegreya-sans-latin-500-normal.woff2" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 2,
-      "oAP" : "\/fonts\/alegreya-sans-latin-500-normal.woff2",
-      "oF" : 0
-    },
-    "\/fonts\/alegreya-sans-latin-700-normal.woff2" : {
-      "cB" : 0,
-      "ft" : 8192,
-      "hM" : 0,
-      "oA" : 2,
-      "oAP" : "\/fonts\/alegreya-sans-latin-700-normal.woff2",
+      "oAP" : "\/fonts\/figtree-latin-600-normal.woff2",
       "oF" : 0
     },
     "\/fonts\/parisienne-latin-400-normal.woff2" : {
@@ -192,7 +160,7 @@
       "oAP" : "\/img\/og-dekanatsball.png",
       "oF" : 0,
       "oIPL" : 0,
-      "opt" : 0,
+      "opt" : 1,
       "oT" : 1,
       "ou" : "lpckwebp-none",
       "q" : 100,

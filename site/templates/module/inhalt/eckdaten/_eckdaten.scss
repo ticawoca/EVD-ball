@@ -14,7 +14,7 @@
   > div:first-child { border-left: 0; padding-left: 0; }
 
   dt { @include fontutils.schrift("klein"); color: var(--color-flieder); margin-bottom: 8px; }
-  dd { margin: 0; font-weight: 700; font-size: 23px; line-height: 1.25; color: var(--color-white); }
+  dd { margin: 0; font-weight: 600; font-size: 23px; line-height: 1.25; color: var(--color-white); }
   dd span { display: block; font-weight: 400; font-size: 17px; line-height: 1.4; color: var(--color-hauch); margin-top: 4px; }
 
   @include breakpoints.bis(900) {

@@ -18,6 +18,6 @@ namespace ProcessWire;
  */
 
 return [
-    'alegreya-latin-400-normal.woff2',
+    'figtree-latin-400-normal.woff2',
     'parisienne-latin-400-normal.woff2',
 ];

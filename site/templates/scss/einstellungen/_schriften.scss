@@ -17,54 +17,23 @@
 
 @mixin schriftdateien {
 
-// Alegreya, Alegreya Sans, Parisienne — SIL Open Font License, über @fontsource
+// Figtree und Parisienne — SIL Open Font License, über @fontsource,
+// lokal eingebunden (keine Verbindung zu Google)
 
 @font-face {
 	font-display: swap;
-	font-family: 'Alegreya';
+	font-family: 'Figtree';
 	font-style: normal;
 	font-weight: 400;
-	src: url('../fonts/alegreya-latin-400-normal.woff2') format('woff2');
+	src: url('../fonts/figtree-latin-400-normal.woff2') format('woff2');
 }
 
 @font-face {
 	font-display: swap;
-	font-family: 'Alegreya';
-	font-style: italic;
-	font-weight: 400;
-	src: url('../fonts/alegreya-latin-400-italic.woff2') format('woff2');
-}
-
-@font-face {
-	font-display: swap;
-	font-family: 'Alegreya';
+	font-family: 'Figtree';
 	font-style: normal;
-	font-weight: 700;
-	src: url('../fonts/alegreya-latin-700-normal.woff2') format('woff2');
-}
-
-@font-face {
-	font-display: swap;
-	font-family: 'Alegreya Sans';
-	font-style: normal;
-	font-weight: 400;
-	src: url('../fonts/alegreya-sans-latin-400-normal.woff2') format('woff2');
-}
-
-@font-face {
-	font-display: swap;
-	font-family: 'Alegreya Sans';
-	font-style: normal;
-	font-weight: 500;
-	src: url('../fonts/alegreya-sans-latin-500-normal.woff2') format('woff2');
-}
-
-@font-face {
-	font-display: swap;
-	font-family: 'Alegreya Sans';
-	font-style: normal;
-	font-weight: 700;
-	src: url('../fonts/alegreya-sans-latin-700-normal.woff2') format('woff2');
+	font-weight: 600;
+	src: url('../fonts/figtree-latin-600-normal.woff2') format('woff2');
 }
 
 @font-face {
@@ -95,16 +64,11 @@
 // ---------------------------------------------------------------------------
 
 $schriften: (
+  // Alles außer dem Namen des Balls: schlicht, ohne Serifen
   "grund": (
-    "familie":  ("Alegreya", Georgia, "Times New Roman", serif),
-    "schnitte": (400, 700),
-    "fett":     700,
-  ),
-  // Formular, Buttons, Kleingedrucktes
-  "sans": (
-    "familie":  ("Alegreya Sans", "Segoe UI", system-ui, sans-serif),
-    "schnitte": (400, 500, 700),
-    "fett":     700,
+    "familie":  ("Figtree", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif),
+    "schnitte": (400, 600),
+    "fett":     600,
   ),
   // Nur für den Namen des Balls
   "schreibschrift": (
@@ -138,15 +102,15 @@ $schriften: (
 
 $groessen: (
   "text":    ("min": 17px, "max": 19px, "zeile": 1.6,  "gewicht": 400),
-  "h1":      ("min": 34px, "max": 48px, "zeile": 1.1,  "gewicht": 700, "fett": 700, "ausgleich": true),
-  "h2":      ("min": 30px, "max": 44px, "zeile": 1.1,  "gewicht": 700, "fett": 700, "ausgleich": true),
-  "h3":      ("min": 20px, "max": 23px, "zeile": 1.25, "gewicht": 700, "fett": 700, "ausgleich": true),
+  "h1":      ("min": 34px, "max": 48px, "zeile": 1.1,  "gewicht": 600, "fett": 600, "ausgleich": true),
+  "h2":      ("min": 30px, "max": 44px, "zeile": 1.1,  "gewicht": 600, "fett": 600, "ausgleich": true),
+  "h3":      ("min": 20px, "max": 23px, "zeile": 1.25, "gewicht": 600, "fett": 600, "ausgleich": true),
   "einleitung": ("min": 19px, "max": 23px, "zeile": 1.45, "gewicht": 400),
-  "klein":   ("min": 14px, "max": 15px, "zeile": 1.45, "gewicht": 400, "schrift": "sans"),
-  "button":  ("min": 16px, "max": 17px, "zeile": 1,    "gewicht": 700, "fett": 700, "schrift": "sans"),
+  "klein":   ("min": 14px, "max": 15px, "zeile": 1.45, "gewicht": 400),
+  "button":  ("min": 16px, "max": 17px, "zeile": 1,    "gewicht": 600, "fett": 600),
   // Dekanatsball (seite/ball, inhalt/ballhero)
   "ballname":       ("min": 60px, "max": 168px, "zeile": 1,   "gewicht": 400, "schrift": "schreibschrift"),
   "ballname-klein": ("min": 54px, "max": 96px,  "zeile": 1,   "gewicht": 400, "schrift": "schreibschrift"),
   "untertitel":     ("min": 22px, "max": 32px,  "zeile": 1.2, "gewicht": 400),
-  "formular":       ("min": 16px, "max": 17px,  "zeile": 1.4, "gewicht": 400, "schrift": "sans"),
+  "formular":       ("min": 16px, "max": 17px,  "zeile": 1.4, "gewicht": 400),
 );

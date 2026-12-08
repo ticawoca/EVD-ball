@@ -101,8 +101,8 @@ function ballMail(array $eintrag, string $art): bool
     }
 
     $html = '<!DOCTYPE html><html lang="de"><body style="margin:0;padding:24px;background:#EDE7F4">'
-        . '<div style="max-width:620px;margin:0 auto;background:#fff;border-radius:12px;padding:28px;font:16px/1.55 Georgia,serif;color:#24123A">'
-        . '<p style="font-size:28px;color:#5C2483;margin:0 0 16px;font-style:italic">Dekanatsball</p>'
+        . '<div style="max-width:620px;margin:0 auto;background:#fff;border-radius:12px;padding:28px;font:16px/1.55 -apple-system,\'Segoe UI\',Helvetica,Arial,sans-serif;color:#24123A">'
+        . '<p style="font-size:28px;color:#5C2483;margin:0 0 16px;font-family:\'Brush Script MT\',cursive">Dekanatsball</p>'
         . $inhalt . '</div></body></html>';
 
     $mail = wireMail();
