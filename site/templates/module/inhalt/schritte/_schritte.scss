@@ -47,7 +47,9 @@ main .schritte ol li { list-style-type: none; margin-left: 0; }
   @include breakpoints.bis(560) { div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 }
 
-// Ziffern im Kreis — SVG aus render.php, „gezeichnet“ von body-ende.php
+// Ziffern im Kreis — SVG aus render.php, „gezeichnet“ von body-ende.php:
+// erst die Ziffer in einem Zug (Maske mit der Schreiblinie), dann
+// schwungvoll der Kreis darum. --i staffelt die Schritte.
 .schritt-ziffer {
   position: absolute;
   top: 0;
@@ -56,22 +58,24 @@ main .schritte ol li { list-style-type: none; margin-left: 0; }
   height: 60px;
   overflow: visible;
 }
-.schritt-kreis { fill: none; stroke: var(--color-gold); stroke-width: 2; }
-.schritt-zahl  { fill: var(--color-gold); stroke: var(--color-gold); stroke-width: .7; }
+.schritt-zahl  { fill: var(--color-gold); }
+.schritt-linie { fill: none; stroke: #fff; stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; }
+.schritt-kreis { fill: none; stroke: var(--color-gold); stroke-width: 2; stroke-linecap: round; }
 
 @media (prefers-reduced-motion: no-preference) {
-  .schritt-kreis, .schritt-zahl { stroke-dasharray: 1; stroke-dashoffset: 1; }
-  .schritt-kreis {
-    transform: rotate(-90deg);
-    transform-origin: center;
-    animation: schritt-zeichnen .9s ease-in-out forwards;
-    animation-delay: calc(var(--i, 0) * .6s);
+  .schritt-linie, .schritt-kreis { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+  .schritt-linie {
+    animation: schritt-zeichnen .9s cubic-bezier(.45, 0, .35, 1) forwards;
+    animation-delay: calc(var(--i, 0) * .7s);
   }
-  .schritt-zahl {
-    fill-opacity: 0;
-    animation: schritt-zeichnen 1.3s ease-in-out forwards, schritt-fuellen .5s ease-out forwards;
-    animation-delay: calc(var(--i, 0) * .6s + .5s), calc(var(--i, 0) * .6s + 1.5s);
+  .schritt-kreis {
+    animation: schritt-zeichnen .85s cubic-bezier(.55, 0, .2, 1) forwards;
+    animation-delay: calc(var(--i, 0) * .7s + .75s);
   }
 }
-@keyframes schritt-zeichnen { to { stroke-dashoffset: 0; } }
-@keyframes schritt-fuellen  { to { fill-opacity: 1; } }
+// opacity: Die runde Linienkappe zeigte vor dem Start schon einen Punkt
+@keyframes schritt-zeichnen {
+  0%   { stroke-dashoffset: 1; opacity: 0; }
+  2%   { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; }
+}

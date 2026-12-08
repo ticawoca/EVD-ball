@@ -29,8 +29,13 @@ $ziel    = function_exists('ballAnmeldeseite') ? ballAnmeldeseite() : new NullPa
             $nr++; ?>
             <li style="--i: <?php echo $nr - 1; ?>">
                 <svg class="schritt-ziffer" viewBox="0 0 60 60" aria-hidden="true" focusable="false">
-                    <circle class="schritt-kreis" cx="30" cy="30" r="28.5" pathLength="1"/>
-                    <?php if (isset($ziffern[$nr])) { ?><path class="schritt-zahl" pathLength="1" d="<?php echo $ziffern[$nr]; ?>"/><?php } ?>
+                    <?php if (isset($ziffern['linie'][$nr])) { ?>
+                        <defs><mask id="schritt-maske-<?php echo $nr; ?>" maskUnits="userSpaceOnUse" x="-5" y="-5" width="70" height="70"><path class="schritt-linie" pathLength="1" d="<?php echo $ziffern['linie'][$nr]; ?>"/></mask></defs>
+                    <?php } ?>
+                    <?php if (isset($ziffern['form'][$nr])) { ?>
+                        <path class="schritt-zahl" d="<?php echo $ziffern['form'][$nr]; ?>"<?php if (isset($ziffern['linie'][$nr])) echo ' mask="url(#schritt-maske-' . $nr . ')"'; ?>/>
+                    <?php } ?>
+                    <path class="schritt-kreis" pathLength="1" d="<?php echo $ziffern['kreis']; ?>"/>
                 </svg>
                 <h3><?php echo $s->schritt_titel; ?></h3><p><?php echo nl2br($s->schritt_text); ?></p>
             </li>
