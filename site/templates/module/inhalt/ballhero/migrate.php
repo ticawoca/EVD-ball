@@ -39,13 +39,13 @@ $rm->createField('ballhero_label', textFeldtyp('FieldtypeText'), $einzeilig('Zwe
 $rm->createField('ballhero_anker', textFeldtyp('FieldtypeText'), $einzeilig('Zweiter Button: Ziel', 'Sprungmarke eines Abschnitts mit #, z. B. #der-abend.'));
 
 $rm->createField('ballhero_bild', 'FieldtypeImage', [
-    'label'           => 'Bild im Mond',
+    'label'           => 'Anderes Bild im Mond',
     'icon'            => 'picture-o',
     'tags'            => 'Inhalt',
     'extensions'      => 'svg png',
     'maxFiles'        => 1,
     'descriptionRows' => 1,
-    'notes'           => 'Das Tanzpaar als SVG oder als PNG mit transparentem Hintergrund (mindestens 1200 px). Ohne Bild bleibt der Mond leer.',
+    'notes'           => 'Leer lassen: Im Mond steht das Tanzpaar vom Plakat (site/templates/img/tanzpaar.svg). Nur für ein anderes Motiv ein Bild hochladen, als SVG oder als PNG mit transparentem Hintergrund (mindestens 1200 px).',
 ]);
 
 matrixTyp($rm, 'matrix', 'matrix_ballhero', 1, [

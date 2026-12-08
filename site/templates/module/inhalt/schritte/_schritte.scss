@@ -31,9 +31,12 @@
       border: 2px solid var(--color-gold);
       color: var(--color-gold);
       display: grid; place-items: center;
-      padding-right: 4px;
-      @include fontutils.schrift("ballname-klein");
-      font-size: 40px;
+      // Ziffer in der Überschriftenschrift, optisch mittig im Kreis
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 26px;
+      line-height: 1;
+      font-variant-numeric: lining-nums tabular-nums;
     }
   }
   h3 { color: var(--color-gold); margin-bottom: 8px; }
