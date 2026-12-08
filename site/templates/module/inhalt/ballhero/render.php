@@ -24,7 +24,9 @@ if ($bild instanceof WireArray) $bild = $bild->first();
 
 $ziel = function_exists('ballAnmeldeseite') ? ballAnmeldeseite() : new NullPage();
 
-$sterne = [[352, 74, 1.5], [380, 128, .8], [52, 236, 1.1], [84, 282, .7], [304, 344, .9]];
+// Sterne nur außerhalb der Mondscheibe (Mittelpunkt 200/200, Radius 150),
+// wie auf dem Plakat: oben rechts und unten links
+$sterne = [[362, 66, 1.5], [394, 124, .8], [28, 292, 1.2], [58, 344, .75], [6, 246, .6]];
 ?>
 <div class="ballhero">
     <div class="wrapper">
@@ -39,7 +41,6 @@ $sterne = [[352, 74, 1.5], [380, 128, .8], [52, 236, 1.1], [84, 282, .7], [304, 
                     </radialGradient>
                 </defs>
                 <circle cx="200" cy="200" r="150" fill="url(#ballhero-mond)"/>
-                <path class="ballhero-linie" pathLength="1" d="M-70 300C30 372 180 392 286 330S412 168 360 92c-14-20-34-34-58-40"/>
                 <?php foreach ($sterne as [$x, $y, $s]) { ?>
                     <g transform="translate(<?php echo "$x $y"; ?>) scale(<?php echo $s; ?>)"><use class="ballhero-stern" href="#ballhero-stern"/></g>
                 <?php } ?>
