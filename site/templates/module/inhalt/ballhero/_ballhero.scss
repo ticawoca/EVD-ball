@@ -51,17 +51,22 @@
 .ballhero-titel {
   position: relative;
   z-index: 2;
+  display: inline-block;
   margin: clamp(20px, 3vw, 40px) 0 0 !important;
   color: inherit;
 }
 .ballhero-vortitel {
+  // Bündig mit dem Anfang von „Dekanatsball“: Der Titel ist ein
+  // inline-block, also genau so breit wie der Name
   display: block;
-  font-size: clamp(20px, 2.6vw, 28px);
+  text-align: left;
+  padding-left: .4em;
+  margin-bottom: -.35em;
+  font-size: clamp(22px, 2.8vw, 32px);
   font-weight: 400;
   line-height: 1;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  transform: translateX(-36%);
+  position: relative;
+  z-index: 1;
 }
 .ballhero-name {
   display: block;
@@ -72,7 +77,7 @@
 }
 .ballhero-untertitel {
   @include fontutils.schrift("untertitel");
-  margin: 0;
+  margin: clamp(14px, 2vw, 26px) 0 0;
 }
 .ballhero-termin {
   margin: 28px auto 0;
@@ -108,6 +113,3 @@
 @keyframes ball-funkeln { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.7); } }
 @keyframes ball-auf { from { opacity: 0; transform: translateY(14px); } }
 
-@media (max-width: 640px) {
-  .ballhero-vortitel { transform: translateX(-30%); }
-}
