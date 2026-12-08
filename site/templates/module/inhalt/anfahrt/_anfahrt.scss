@@ -41,7 +41,7 @@
   overflow: hidden;
   border-radius: var(--radius-bild);
   // Leichtvioletter Rahmen um Bild und Lasche
-  border: 2px solid var(--color-flieder);
+  border: 1px solid var(--color-flieder);
 
   img { border-radius: 0; }
 }
@@ -50,20 +50,17 @@
   left: 0;
   bottom: 0;
   padding: 12px 20px 12px 18px;
-  border-top-right-radius: calc(var(--radius-bild) - 2px);
-  border-top: 2px solid var(--color-flieder);
-  border-right: 2px solid var(--color-flieder);
+  border-top-right-radius: calc(var(--radius-bild) - 1px);
+  border-top: 1px solid var(--color-flieder);
+  border-right: 1px solid var(--color-flieder);
   background: rgb(255 255 255 / .92);
   color: var(--color-nacht);
   @include fontutils.schrift("button");
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: .22em;
+  text-decoration: none;
   transition: var(--transition);
 }
 .anfahrt-karte a:hover .anfahrt-maps,
 .anfahrt-karte a:focus-visible .anfahrt-maps {
   background: var(--color-white);
   color: var(--color-akzent);
-  text-decoration-thickness: 2px;
 }
