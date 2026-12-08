@@ -35,7 +35,7 @@ $ziel    = function_exists('ballAnmeldeseite') ? ballAnmeldeseite() : new NullPa
                     <?php if (isset($ziffern['form'][$nr])) { ?>
                         <path class="schritt-zahl" d="<?php echo $ziffern['form'][$nr]; ?>"<?php if (isset($ziffern['linie'][$nr])) echo ' mask="url(#schritt-maske-' . $nr . ')"'; ?>/>
                     <?php } ?>
-                    <path class="schritt-kreis" pathLength="1" d="<?php echo $ziffern['kreis']; ?>"/>
+                    <circle class="schritt-kreis" cx="30" cy="30" r="28.5" pathLength="1"/>
                 </svg>
                 <h3><?php echo $s->schritt_titel; ?></h3><p><?php echo nl2br($s->schritt_text); ?></p>
             </li>

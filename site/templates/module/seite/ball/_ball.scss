@@ -48,6 +48,10 @@ $-welle-hoehe: clamp(36px, 5vw, 72px);
 
 .ball-wellen {
   position: relative;
+  // Die Welle liegt im zusätzlichen Abstand vor und nach der Fläche: Sie
+  // beginnt erst nach dem normalen Abschnittsabstand des Nachbarn
+  margin-top: calc(var(--abstand) + #{$-welle-hoehe});
+  margin-bottom: calc(var(--abstand) + #{$-welle-hoehe});
 
   &::before, &::after {
     content: "";

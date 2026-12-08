@@ -62,16 +62,27 @@ main .schritte ol li { list-style-type: none; margin-left: 0; }
 .schritt-linie { fill: none; stroke: #fff; stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; }
 .schritt-kreis { fill: none; stroke: var(--color-gold); stroke-width: 2; stroke-linecap: round; }
 
+// Ablauf streng nacheinander: Ziffer 1, Kreis 1, Ziffer 2, Kreis 2 …
+// Je Schritt 1,1 s (Ziffer .55 s, Kreis .55 s)
 @media (prefers-reduced-motion: no-preference) {
   .schritt-linie, .schritt-kreis { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
   .schritt-linie {
-    animation: schritt-zeichnen .9s cubic-bezier(.45, 0, .35, 1) forwards;
-    animation-delay: calc(var(--i, 0) * .7s);
+    animation: schritt-zeichnen .55s cubic-bezier(.45, 0, .35, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 1.1s);
   }
+  // Schwung durch Drehen beim Zeichnen: Der Kreis startet 70° vor seinem
+  // Ziel und rollt dabei ein — am Ende bleibt eine einfache Kreislinie
   .schritt-kreis {
-    animation: schritt-zeichnen .85s cubic-bezier(.55, 0, .2, 1) forwards;
-    animation-delay: calc(var(--i, 0) * .7s + .75s);
+    transform-box: view-box;
+    transform-origin: 30px 30px;
+    animation: schritt-kreis .55s cubic-bezier(.3, 0, .1, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 1.1s + .55s);
   }
+}
+@keyframes schritt-kreis {
+  0%   { stroke-dashoffset: 1; opacity: 0; transform: rotate(-160deg); }
+  2%   { opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 1; transform: rotate(-90deg); }
 }
 // opacity: Die runde Linienkappe zeigte vor dem Start schon einen Punkt
 @keyframes schritt-zeichnen {
