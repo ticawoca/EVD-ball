@@ -49,7 +49,7 @@ return [
 
         ['typ' => 'matrix_tanzkarte', 'felder' => [
             'textarea_headline' => 'Ein Abend zum Tanzen, Feiern und Begegnen',
-            'tanzkarte_text'    => '<p>Das Dekanat Freising lädt herzlich zum Dekanatsball ein: ein festlicher Galaabend mit Tanz, guten Gesprächen und Live-Musik im besonderen Ambiente des Gasthauses Stulberger.</p>'
+            'tanzkarte_text'    => '<p>Das Ev.-Luth. Dekanat Freising lädt herzlich zum Dekanatsball ein. Freuen Sie sich auf einen festlichen Galaabend mit Tanz, guten Gesprächen und musikalischer Unterhaltung in besonderem Ambiente.</p>'
                 . '<p>Eingeladen sind alle – aus den Gemeinden des Dekanats, ihre Familien, Freundinnen und Freunde. Ob Sie seit Jahren tanzen oder lieber zuschauen: Wir freuen uns auf Sie.</p>'
                 . '<p>Wir bitten um festliche Abendgarderobe.</p>',
             'tanzkarte_zitat'   => 'Du stellst meine Füße auf weiten Raum.',
@@ -67,18 +67,18 @@ return [
         ['typ' => 'matrix_band', 'felder' => [
             'band_logo'         => ['cagey-strings.svg' => 'Logo der Band Cagey Strings'],
             'textarea_headline' => 'Es spielen die Cagey Strings',
-            'band_text'         => '<p>Die Münchner Band bringt seit über vier Jahrzehnten Säle zum Tanzen. Ihr Repertoire reicht von Rock’n’Roll über Rock-Klassiker bis zu den Partyhits, bei denen niemand sitzen bleibt.</p>'
+            'band_text'         => '<p>Für die musikalische Unterhaltung sorgt die bekannte Band Cagey Strings mit ihrem abwechslungsreichen Repertoire beliebter Tanz- und Partyklassiker – von Rock’n’Roll über Rock-Klassiker bis zu den Hits, bei denen niemand sitzen bleibt.</p>'
                 . '<ul><li>Marinus Christof – Gitarre und Gesang</li><li>Oliver Frank – Keyboard und Gesang</li><li>Michael Peyerl – Bass, Saxofon und Gesang</li><li>Thomas Dessau – Schlagzeug und Gesang</li></ul>',
             'band_link'         => 'https://cageystrings.de/',
-            'band_label'        => 'Zur Website der Band',
+            'band_label'        => 'Mehr über die Band',
         ]],
 
         ['typ' => 'matrix_schritte', 'felder' => [
-            'textarea_headline' => 'So kommen Sie auf die Gästeliste',
+            'textarea_headline' => 'Eintritt und Anmeldung',
             'schritte' => [
-                ['schritt_titel' => 'Anmelden',           'schritt_text' => 'Füllen Sie das Formular aus – für sich und bis zu sieben Begleitpersonen. Sie erhalten sofort eine E-Mail mit allen Angaben.'],
-                ['schritt_titel' => 'Überweisen',         'schritt_text' => 'Überweisen Sie den Eintritt innerhalb einer Woche. Die Bankverbindung finden Sie in der E-Mail.'],
-                ['schritt_titel' => 'Auf der Gästeliste', 'schritt_text' => 'Nach Zahlungseingang bekommen Sie eine Bestätigung. Eintrittskarten gibt es nicht – Sie melden sich am Abend einfach am Empfang.'],
+                ['schritt_titel' => 'Anmelden',           'schritt_text' => 'Der Eintritt beträgt 40 € pro Person, zzgl. Speisen und Getränke à la carte. Da die Plätze begrenzt sind, empfehlen wir eine frühzeitige Anmeldung – für sich und bis zu sieben Begleitpersonen.'],
+                ['schritt_titel' => 'Überweisen',         'schritt_text' => 'Bitte überweisen Sie den Teilnahmebeitrag innerhalb einer Woche nach Ihrer Anmeldung. Die Bankverbindung steht unten und in der E-Mail, die Sie nach der Anmeldung erhalten.'],
+                ['schritt_titel' => 'Auf der Gästeliste', 'schritt_text' => 'Nach Eingang Ihrer Zahlung erhalten Sie in der darauffolgenden Woche eine Bestätigung per E-Mail. Eintrittskarten gibt es nicht: Ihr Name steht auf der Gästeliste, melden Sie sich am Abend einfach am Empfang.'],
             ],
         ]],
 

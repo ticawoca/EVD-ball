@@ -24,6 +24,17 @@ $ziel    = function_exists('ballAnmeldeseite') ? ballAnmeldeseite() : new NullPa
             <li><h3><?php echo $s->schritt_titel; ?></h3><p><?php echo nl2br($s->schritt_text); ?></p></li>
         <?php } ?>
     </ol>
+    <?php
+    // Bankverbindung aus Einstellungen > Ball — nur solange man regulär
+    // anmelden kann (auf der Warteliste soll niemand überweisen)
+    $iban = function_exists('ballIbanLesbar') ? ballIbanLesbar() : '';
+    if ($iban !== '' && in_array($zustand, ['offen', 'knapp'], true)) { ?>
+        <dl class="schritte-konto">
+            <div><dt>Empfänger</dt><dd><?php echo $sanitizer->entities((string) ballEinstellung('ball_empfaenger')); ?></dd></div>
+            <div><dt>IBAN</dt><dd><?php echo $sanitizer->entities($iban); ?></dd></div>
+            <div><dt>Verwendungszweck</dt><dd><?php echo $sanitizer->entities((string) ballKonfig('zweck')); ?>, Name der teilnehmenden Person(en)</dd></div>
+        </dl>
+    <?php } ?>
     <?php if (in_array($zustand, ['knapp', 'warteliste'], true)) { ?>
         <p class="schritte-hinweis">Sind alle Plätze vergeben, kommen Sie auf die Warteliste. Wird ein Platz frei, melden wir uns bei Ihnen.</p>
     <?php } ?>

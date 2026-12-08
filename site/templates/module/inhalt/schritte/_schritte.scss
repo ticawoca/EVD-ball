@@ -44,3 +44,19 @@
 // Die nummerierte Liste im Fließtext (basis/_typografie.scss) bringt Ziffern
 // und Einzug mit — hier zählt der Kreis
 main .schritte ol li { list-style-type: none; margin-left: 0; }
+
+// Bankverbindung unter den Schritten
+.schritte-konto {
+  max-width: 640px;
+  margin: clamp(28px, 4vw, 44px) auto 0;
+  padding: 18px 22px;
+  border: 1px solid rgb(245 200 76 / .5);
+  border-radius: 12px;
+  display: grid;
+  gap: 8px;
+
+  div { display: grid; grid-template-columns: 11em minmax(0, 1fr); gap: 12px; }
+  dt { @include fontutils.schrift("klein"); color: var(--color-flieder); padding-top: 3px; }
+  dd { margin: 0; font-weight: 700; overflow-wrap: anywhere; }
+  @include breakpoints.bis(560) { div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+}
