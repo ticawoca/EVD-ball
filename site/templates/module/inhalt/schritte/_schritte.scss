@@ -14,32 +14,13 @@
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: clamp(20px, 3vw, 40px);
-    counter-reset: schritt;
+
     @include breakpoints.bis(700) { grid-template-columns: minmax(0, 1fr); }
   }
   li {
     position: relative;
     padding: 78px 0 0;
     margin: 0;
-    &::before {
-      counter-increment: schritt;
-      content: counter(schritt);
-      position: absolute;
-      top: 0; left: 0;
-      width: 60px; height: 60px;
-      border-radius: 50%;
-      border: 2px solid var(--color-gold);
-      color: var(--color-gold);
-      display: grid; place-items: center;
-      // Ziffer in der Schreibschrift. Deren Ziffern sitzen in der Zeile
-      // etwa 3 px zu weit rechts und oben (nachgemessen an 1, 2, 3) —
-      // das Polster rückt sie in die Mitte des Kreises
-      @include fontutils.schrift("ballname-klein");
-      font-size: 40px;
-      line-height: 1;
-      padding: 6px 6px 0 0;
-      box-sizing: border-box;
-    }
   }
   h3 { color: var(--color-gold); margin-bottom: 8px; }
   .schritte-hinweis { text-align: center; margin-top: 28px; }
@@ -65,3 +46,32 @@ main .schritte ol li { list-style-type: none; margin-left: 0; }
   dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
   @include breakpoints.bis(560) { div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 }
+
+// Ziffern im Kreis — SVG aus render.php, „gezeichnet“ von body-ende.php
+.schritt-ziffer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 60px;
+  height: 60px;
+  overflow: visible;
+}
+.schritt-kreis { fill: none; stroke: var(--color-gold); stroke-width: 2; }
+.schritt-zahl  { fill: var(--color-gold); stroke: var(--color-gold); stroke-width: .7; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .schritt-kreis, .schritt-zahl { stroke-dasharray: 1; stroke-dashoffset: 1; }
+  .schritt-kreis {
+    transform: rotate(-90deg);
+    transform-origin: center;
+    animation: schritt-zeichnen .9s ease-in-out forwards;
+    animation-delay: calc(var(--i, 0) * .6s);
+  }
+  .schritt-zahl {
+    fill-opacity: 0;
+    animation: schritt-zeichnen 1.3s ease-in-out forwards, schritt-fuellen .5s ease-out forwards;
+    animation-delay: calc(var(--i, 0) * .6s + .5s), calc(var(--i, 0) * .6s + 1.5s);
+  }
+}
+@keyframes schritt-zeichnen { to { stroke-dashoffset: 0; } }
+@keyframes schritt-fuellen  { to { fill-opacity: 1; } }

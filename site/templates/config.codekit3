@@ -3307,6 +3307,14 @@
       "oS" : 1,
       "pg" : 0
     },
+    "\/module\/inhalt\/schritte\/body-ende.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/schritte\/body-ende.php",
+      "oF" : 0
+    },
     "\/module\/inhalt\/schritte\/migrate.php" : {
       "cB" : 0,
       "ft" : 8192,
@@ -3321,6 +3329,14 @@
       "hM" : 0,
       "oA" : 2,
       "oAP" : "\/module\/inhalt\/schritte\/render.php",
+      "oF" : 0
+    },
+    "\/module\/inhalt\/schritte\/ziffern.php" : {
+      "cB" : 0,
+      "ft" : 8192,
+      "hM" : 0,
+      "oA" : 2,
+      "oAP" : "\/module\/inhalt\/schritte\/ziffern.php",
       "oF" : 0
     },
     "\/module\/inhalt\/tanzkarte\/_tanzkarte.scss" : {
