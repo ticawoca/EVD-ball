@@ -39,13 +39,17 @@ $sterne = [[352, 74, 1.5], [380, 128, .8], [52, 236, 1.1], [84, 282, .7], [304, 
                     </radialGradient>
                 </defs>
                 <circle cx="200" cy="200" r="150" fill="url(#ballhero-mond)"/>
-                <path class="ballhero-linie" pathLength="1" d="M-70 300C30 372 180 392 286 330S412 168 360 92c-26-38-84-40-96 2-10 34 34 50 54 22"/>
+                <path class="ballhero-linie" pathLength="1" d="M-70 300C30 372 180 392 286 330S412 168 360 92c-14-20-34-34-58-40"/>
                 <?php foreach ($sterne as [$x, $y, $s]) { ?>
                     <g transform="translate(<?php echo "$x $y"; ?>) scale(<?php echo $s; ?>)"><use class="ballhero-stern" href="#ballhero-stern"/></g>
                 <?php } ?>
             </svg>
-            <?php if ($bild) { ?>
+            <?php
+            // Ohne eigenes Bild im Backend: das Tanzpaar vom Plakat (img/tanzpaar.svg)
+            if ($bild) { ?>
                 <img class="ballhero-paar" src="<?php echo $bild->ext === 'svg' ? $bild->url : $bild->width(900)->url; ?>" alt="<?php echo $sanitizer->entities($bild->description); ?>">
+            <?php } elseif (is_file($config->paths->templates . 'img/tanzpaar.svg')) { ?>
+                <img class="ballhero-paar" src="<?php echo $template . versionsverwaltung('img/tanzpaar.svg'); ?>" alt="">
             <?php } ?>
         </div>
 

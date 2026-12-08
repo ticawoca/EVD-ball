@@ -36,13 +36,14 @@
 
 // Das Tanzpaar sitzt im Mond: 300 von 400 Einheiten = 75 %
 .ballhero-paar {
+  // Wie auf dem Plakat: Arm und Füße reichen über den Mond hinaus
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 62%;
-  height: 62%;
+  width: 86%;
+  height: 86%;
   object-fit: contain;
-  transform: translate(-50%, -52%);
+  transform: translate(-50%, -54%);
 }
 
 .ballhero-linie {
