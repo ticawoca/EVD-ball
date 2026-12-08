@@ -5,14 +5,11 @@
 
 body { overflow-x: clip; }
 
-// Kopfzeile: Nacht, klebt oben, Anmelde-Button rechts
+// Kopfzeile: Nacht, Anmelde-Button rechts. Scrollt mit der Seite weg —
+// Anmelde-Buttons stehen auf der Seite genug.
 header {
-  position: sticky;
-  top: 0;
-  z-index: 20;
   margin-bottom: 0;
-  background: rgb(43 23 71 / .94);
-  backdrop-filter: blur(8px);
+  background: var(--color-nacht);
 
   .logo-line { padding-block: 0; }
   .logo-line .logo { padding-block: 12px; }
@@ -21,6 +18,10 @@ header {
 .ball-kopfbutton { justify-self: end; }
 @include breakpoints.bis(480) {
   .ball-kopfbutton { padding: 10px 16px !important; }
+}
+// Ganz schmal: nur das Logo
+@include breakpoints.bis(400) {
+  .ball-kopfbutton { display: none !important; }
 }
 
 // Buttons: rund, gold auf dunklem Grund (Farben aus den Flächen)
@@ -99,6 +100,6 @@ $-welle-hoehe: clamp(36px, 5vw, 72px);
 }
 
 // Akkordeon (FAQ): runde Ecken kommen aus $formen ("radius-akkordeon"),
-// hier nur 2 px Luft zwischen den Einträgen — darunter ist die Seite weiß
-.accordion + .accordion { margin-top: 2px; }
+// hier nur 4 px Luft zwischen den Einträgen — darunter ist die Seite weiß
+.accordion + .accordion { margin-top: 4px; }
 .accordion .accordion-content { border-radius: 0 0 var(--radius-akkordeon) var(--radius-akkordeon); }

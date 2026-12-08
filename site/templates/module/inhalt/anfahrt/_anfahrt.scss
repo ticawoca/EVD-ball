@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(28px, 5vw, 64px);
   align-items: start;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 24px;
   @include breakpoints.bis(900) { grid-template-columns: minmax(0, 1fr); }
 }
 .anfahrt-adresse { font-style: normal; font-size: 22px; line-height: 1.45; margin: 16px 0 22px; }

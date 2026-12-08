@@ -7,7 +7,7 @@
   grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
   gap: clamp(32px, 6vw, 80px);
   align-items: center;
-  scroll-margin-top: 100px;
+  scroll-margin-top: 24px;
 
   @include breakpoints.bis(900) { grid-template-columns: minmax(0, 1fr); }
 }
