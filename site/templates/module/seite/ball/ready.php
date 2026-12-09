@@ -99,7 +99,9 @@ $wire->addHookAfter('FormBuilderProcessor::addEntryReady', function (HookEvent $
     for ($i = $karten + 1; $i <= (int) ballKonfig('max-karten'); $i++) unset($daten['person_' . $i]);
 
     $z = ballZahlen();
-    $daten['warteliste'] = ($z['plaetze'] && $z['vergeben'] + $karten > $z['plaetze']) ? 1 : 0;
+    // Nicht angehakt = leer, nicht 0: Die Checkbox im Backend zeigt eine
+    // gespeicherte 0 als „angehakt“ an (0 != '' unter PHP 8)
+    $daten['warteliste'] = ($z['plaetze'] && $z['vergeben'] + $karten > $z['plaetze']) ? 1 : '';
     $event->return = $daten;
 });
 

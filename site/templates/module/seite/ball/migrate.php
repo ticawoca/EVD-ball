@@ -328,6 +328,24 @@ if ($forms && $forms->isForm('anmeldung') && (int) $startseite->meta('ball-formu
 }
 
 /* ---------------------------------------------------------------------
+ * Gespeicherte 0 bei „Warteliste“ leeren: Das Backend zeigte sie als
+ * angehakt. Einmal (meta "ball-eintraege" 1).
+ * ------------------------------------------------------------------ */
+
+if ($forms && $forms->isForm('anmeldung') && (int) $startseite->meta('ball-eintraege') < 1) {
+    $eintraege = $forms->get('anmeldung')->entries();
+    $anzahl = 0;
+    foreach ($eintraege->find('id>0, limit=100000') as $e) {
+        if (!array_key_exists('warteliste', $e) || (string) $e['warteliste'] !== '0') continue;
+        $e['warteliste'] = '';
+        $eintraege->save($e);
+        $anzahl++;
+    }
+    $startseite->meta('ball-eintraege', 1);
+    $rm->log("Ball: Warteliste in $anzahl Eintrag/Einträgen geleert");
+}
+
+/* ---------------------------------------------------------------------
  * Absender der Benachrichtigung ans Dekanat fest eintragen
  *
  * Ohne Absender nimmt WireMailSmtp „processwire@<Host>“ — lokal (Host
