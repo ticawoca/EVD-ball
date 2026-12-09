@@ -115,10 +115,11 @@ $-kleinzeile: clamp(20px, 2.4vw, 26px);
   g:nth-of-type(3n) > .ballhero-stern { animation-delay: 2.2s; }
   // Das Tanzpaar dreht sich leise im Raum hin und her (um die senkrechte
   // Achse), wie beim Walzer — Perspektive kommt von .ballhero-bild
-  .ballhero-paar { animation: ball-drehen 6s ease-in-out infinite alternate; }
+  // Versuch: der Mond dreht sich statt des Paars
+  .ballhero-mond { animation: ball-drehen 6s ease-in-out infinite alternate; }
   .ballhero-name { animation: ball-auf 1.2s ease-out both; }
 }
 @keyframes ball-funkeln { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.7); } }
-@keyframes ball-drehen { from { rotate: y -5deg; } to { rotate: y 5deg; } }
+@keyframes ball-drehen { from { rotate: y -25deg; } to { rotate: y 25deg; } }
 @keyframes ball-auf { from { opacity: 0; transform: translateY(14px); } }
 

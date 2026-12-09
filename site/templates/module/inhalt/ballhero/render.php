@@ -33,14 +33,18 @@ $sterne = [[408, 34, 1.3], [420, 104, .75], [28, 292, 1.2], [58, 344, .75], [6, 
         <?php if ($path->ballhero_absender) { ?><p class="ballhero-absender"><?php echo $path->ballhero_absender; ?></p><?php } ?>
 
         <div class="ballhero-bild">
-            <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+            <svg class="ballhero-mond" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
                 <defs>
-                    <path id="ballhero-stern" d="M0-12C1.2-3 3-1.2 12 0 3 1.2 1.2 3 0 12-1.2 3-3 1.2-12 0-3-1.2-1.2-3 0-12Z"/>
                     <radialGradient id="ballhero-mond" cx="40%" cy="35%" r="70%">
                         <stop offset="0" stop-color="#EDE7F4"/><stop offset="1" stop-color="#C9B9DC"/>
                     </radialGradient>
                 </defs>
                 <circle cx="200" cy="200" r="150" fill="url(#ballhero-mond)"/>
+            </svg>
+            <svg viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+                <defs>
+                    <path id="ballhero-stern" d="M0-12C1.2-3 3-1.2 12 0 3 1.2 1.2 3 0 12-1.2 3-3 1.2-12 0-3-1.2-1.2-3 0-12Z"/>
+                </defs>
                 <?php foreach ($sterne as [$x, $y, $s]) { ?>
                     <g transform="translate(<?php echo "$x $y"; ?>) scale(<?php echo $s; ?>)"><use class="ballhero-stern" href="#ballhero-stern"/></g>
                 <?php } ?>
