@@ -383,52 +383,56 @@ foreach ($beispiele as $name => $beispiel) {
  * gelöscht: Sie entsteht beim nächsten Lauf neu.
  * ------------------------------------------------------------------ */
 
-$typen = $matrixFeld->type->getMatrixTypes($matrixFeld);
-$info  = $matrixFeld->type->getMatrixTypesInfo($matrixFeld);
-$elemente = [];
-foreach ($beispiele as $name => $beispiel) {
-    $typ = "matrix_$name";
-    if (!isset($typen[$typ])) continue;
-    $position = (int) $matrixFeld->get($info[$typ]['prefix'] . 'sort');
-    foreach ($beispiel['matrix'] ?? [] as $nr => $element) {
-        $variante = (string) ($element['variante'] ?? '');
-        $felder   = $element['felder'] ?? [];
-        if (!array_key_exists('textarea_headline', $felder) && in_array('textarea_headline', $info[$typ]['fields'] ?? [])) {
-            $felder['textarea_headline'] = $matrixFeld->getMatrixTypeLabel($typ) . ($variante !== '' ? " · $variante" : '');
+// Abschalten je Projekt in der lokalen config.php: $config->testseite = false;
+// (sonst entsteht eine gelöschte Testseite beim nächsten Lauf neu)
+if (wire()->config->testseite !== false) {
+    $typen = $matrixFeld->type->getMatrixTypes($matrixFeld);
+    $info  = $matrixFeld->type->getMatrixTypesInfo($matrixFeld);
+    $elemente = [];
+    foreach ($beispiele as $name => $beispiel) {
+        $typ = "matrix_$name";
+        if (!isset($typen[$typ])) continue;
+        $position = (int) $matrixFeld->get($info[$typ]['prefix'] . 'sort');
+        foreach ($beispiel['matrix'] ?? [] as $nr => $element) {
+            $variante = (string) ($element['variante'] ?? '');
+            $felder   = $element['felder'] ?? [];
+            if (!array_key_exists('textarea_headline', $felder) && in_array('textarea_headline', $info[$typ]['fields'] ?? [])) {
+                $felder['textarea_headline'] = $matrixFeld->getMatrixTypeLabel($typ) . ($variante !== '' ? " · $variante" : '');
+            }
+            $elemente["$typ|$variante"] = [
+                'sort'   => [$element['position'] ?? $position, $nr],
+                'typ'    => $typ,
+                'felder' => $felder,
+                'ordner' => $beispiel['ordner'],
+            ];
         }
-        $elemente["$typ|$variante"] = [
-            'sort'   => [$element['position'] ?? $position, $nr],
-            'typ'    => $typ,
-            'felder' => $felder,
-            'ordner' => $beispiel['ordner'],
-        ];
     }
-}
-uasort($elemente, fn($a, $b) => $a['sort'] <=> $b['sort']);
+    uasort($elemente, fn($a, $b) => $a['sort'] <=> $b['sort']);
 
-$testseite = wire()->pages->get('parent=1, name=tests, include=all');
-if (!$testseite->id) {
-    $testseite = new Page();
-    $testseite->template = 'basic-page';
-    $testseite->parent   = 1;
-    $testseite->name     = 'tests';
-    $testseite->title    = 'Tests';
-    $testseite->addStatus(Page::statusUnpublished);
-    if ($testseite->template->hasField('sitemap_ignore')) $testseite->sitemap_ignore = 1;
-    $testseite->save();
-    $rm->log('Testseite angelegt: /tests/');
-}
+    $testseite = wire()->pages->get('parent=1, name=tests, include=all');
+    if (!$testseite->id) {
+        $testseite = new Page();
+        $testseite->template = 'basic-page';
+        $testseite->parent   = 1;
+        $testseite->name     = 'tests';
+        $testseite->title    = 'Tests';
+        $testseite->addStatus(Page::statusUnpublished);
+        if ($testseite->template->hasField('sitemap_ignore')) $testseite->sitemap_ignore = 1;
+        $testseite->save();
+        $rm->log('Testseite angelegt: /tests/');
+    }
 
-$vorhanden = (array) $testseite->meta('beispiele');
-$fehlen    = array_diff_key($elemente, array_flip($vorhanden));
-// Einzeln anlegen und merken: Bricht der Lauf ab, kommen beim nächsten
-// nur die fehlenden dazu, nicht alle noch einmal
-foreach ($fehlen as $schluessel => $element) {
-    beispielFuellen($testseite, ['matrix' => [$element]], __DIR__ . '/', $spalten);
-    $vorhanden[] = $schluessel;
-    $testseite->meta('beispiele', $vorhanden);
+    $vorhanden = (array) $testseite->meta('beispiele');
+    $fehlen    = array_diff_key($elemente, array_flip($vorhanden));
+    // Einzeln anlegen und merken: Bricht der Lauf ab, kommen beim nächsten
+    // nur die fehlenden dazu, nicht alle noch einmal
+    foreach ($fehlen as $schluessel => $element) {
+        beispielFuellen($testseite, ['matrix' => [$element]], __DIR__ . '/', $spalten);
+        $vorhanden[] = $schluessel;
+        $testseite->meta('beispiele', $vorhanden);
+    }
+    if ($fehlen) $rm->log('Testseite: ' . count($fehlen) . ' Element(e) ergänzt');
 }
-if ($fehlen) $rm->log('Testseite: ' . count($fehlen) . ' Element(e) ergänzt');
 
 
 /* ---------------------------------------------------------------------
