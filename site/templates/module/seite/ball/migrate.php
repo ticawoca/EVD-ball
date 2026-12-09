@@ -327,6 +327,25 @@ if ($forms && $forms->isForm('anmeldung') && (int) $startseite->meta('ball-formu
     $rm->log('Ball: Tischwunsch aus dem Formular entfernt');
 }
 
+/* ---------------------------------------------------------------------
+ * Absender der Benachrichtigung ans Dekanat fest eintragen
+ *
+ * Ohne Absender nimmt WireMailSmtp „processwire@<Host>“ — lokal (Host
+ * ohne Punkt) ist das ungültig und bricht das Absenden mit einem
+ * Serverfehler ab. Antworten gehen weiter an den Gast (Feld email).
+ * Einmal (meta "ball-formular" 5).
+ * ------------------------------------------------------------------ */
+
+if ($forms && $forms->isForm('anmeldung') && (int) $startseite->meta('ball-formular') < 5) {
+    $form = $forms->load('anmeldung');
+    $absender = function_exists('ProcessWire\\ballKonfig') ? (string) ballKonfig('absender') : '';
+    if (!$form->emailFrom2) $form->emailFrom2 = $absender ?: 'noreply@freising-evangelisch.de';
+    if (!$form->emailFromName) $form->emailFromName = 'Dekanatsball Freising';
+    $form->save();
+    $startseite->meta('ball-formular', 5);
+    $rm->log('Ball: Absender der Formular-Benachrichtigung gesetzt');
+}
+
 if (darfAufraeumen() && (int) $startseite->meta('ball-texte') < 4) {
     foreach ($startseite->matrix as $element) {
         if ($element->type !== 'matrix_accordion') continue;
