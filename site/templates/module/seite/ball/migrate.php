@@ -302,3 +302,43 @@ if (darfAufraeumen() && (int) $startseite->meta('ball-texte') < 4) {
     }
     $startseite->meta('ball-texte', 4);
 }
+
+
+/* ---------------------------------------------------------------------
+ * Startwerte auf der Einstellungsseite
+ *
+ * defaultValue greift bei Textfeldern nicht, und eine schon vorhandene
+ * Seite bekommt ihn ohnehin nicht. Deshalb hier: Jedes leere Feld bekommt
+ * seinen Startwert — bei jedem Lauf, aber nur solange es leer ist. Wer
+ * den Gästelisten-Hinweis bewusst leer haben will, trägt ein Leerzeichen
+ * ein (wird beim Ausgeben gekürzt).
+ * ------------------------------------------------------------------ */
+
+$ballEinstellungen = wire()->pages->get('template=settings, include=all');
+if ($ballEinstellungen->id && $ballEinstellungen->hasField('ball_preis')) {
+    $start = [
+        'ball_preis'       => 45,
+        'ball_knapp'       => 20,
+        'ball_empfaenger'  => 'Dekanat Freising',
+        'ball_antwort'     => 'dekanat.freising@elkb.de',
+        'ball_gaesteliste' => 'Es werden keine Eintrittskarten versendet. Nach Zahlungseingang stehen Sie auf der Gästeliste – bitte melden Sie sich am Abend einfach am Empfang.',
+    ];
+    $ballEinstellungen->of(false);
+    $geaendert = [];
+    foreach ($start as $feld => $wert) {
+        $alt = $ballEinstellungen->getUnformatted($feld);
+        if ($alt === null || $alt === '' || (is_int($wert) && (int) $alt === 0 && (string) $alt === '')) {
+            $ballEinstellungen->set($feld, $wert);
+            $geaendert[] = $feld;
+        }
+    }
+    $modus = $ballEinstellungen->getUnformatted('ball_modus');
+    if (!$modus || !$modus->count()) {
+        $ballEinstellungen->set('ball_modus', 1);
+        $geaendert[] = 'ball_modus';
+    }
+    if ($geaendert) {
+        $ballEinstellungen->save();
+        $rm->log('Ball: Startwerte gesetzt (' . implode(', ', $geaendert) . ')');
+    }
+}

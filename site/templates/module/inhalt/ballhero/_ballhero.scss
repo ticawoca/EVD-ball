@@ -34,6 +34,7 @@ $-kleinzeile: clamp(20px, 2.4vw, 26px);
   aspect-ratio: 1;
   margin: clamp(10px, 2vw, 20px) auto 0;
 
+  perspective: 900px;
   svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 }
 
@@ -112,11 +113,12 @@ $-kleinzeile: clamp(20px, 2.4vw, 26px);
     .ballhero-stern { transform-box: fill-box; transform-origin: center; animation: ball-funkeln 3.4s ease-in-out infinite; }
   g:nth-of-type(2n) > .ballhero-stern { animation-delay: 1.1s; }
   g:nth-of-type(3n) > .ballhero-stern { animation-delay: 2.2s; }
-  // Das Tanzpaar wiegt sich leise um seine Füße
-  .ballhero-paar { transform-origin: 50% 88%; animation: ball-wiegen 7s ease-in-out infinite alternate; }
+  // Das Tanzpaar dreht sich leise im Raum hin und her (um die senkrechte
+  // Achse), wie beim Walzer — Perspektive kommt von .ballhero-bild
+  .ballhero-paar { animation: ball-drehen 6s ease-in-out infinite alternate; }
   .ballhero-name { animation: ball-auf 1.2s ease-out both; }
 }
 @keyframes ball-funkeln { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.7); } }
-@keyframes ball-wiegen { from { rotate: -3deg; } to { rotate: 3deg; } }
+@keyframes ball-drehen { from { rotate: y -28deg; } to { rotate: y 28deg; } }
 @keyframes ball-auf { from { opacity: 0; transform: translateY(14px); } }
 
