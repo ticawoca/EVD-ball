@@ -112,17 +112,41 @@ $wire->addHookAfter('FormBuilderProcessor::addedEntry', function (HookEvent $eve
     ballMail($daten, empty($daten['warteliste']) ? 'anmeldung' : 'warteliste');
 });
 
-// Erfolgsmeldung: Warteliste oder Anmeldung
-$wire->addHookBefore('FormBuilderProcessor::renderSuccessMessage', function (HookEvent $event) use ($ball_formular) {
+// Erfolgsmeldung: Warteliste oder Anmeldung. FormBuilder kodiert eine
+// geänderte Meldung als Text — deshalb hinterher als HTML einsetzen.
+$wire->addHookAfter('FormBuilderProcessor::renderSuccessMessage', function (HookEvent $event) use ($ball_formular) {
     $p = $event->object;
     if ($p->formName !== $ball_formular) return;
     $eintrag = $p->getEntry() ?: [];
+    // Ohne gespeicherten Eintrag (z. B. Spamfilter) keine Zusagen machen
+    if (empty($eintrag['id'])) return;
     $warte   = !empty($eintrag['warteliste']);
     $karten  = ballKarten($eintrag);
+    $wort    = $karten === 1 ? 'Karte' : 'Karten';
     $vorname = $event->wire('sanitizer')->entities((string) ($eintrag['vorname'] ?? ''));
-    $event->arguments(0, $warte
-        ? "<h2>$vorname, Sie stehen auf der Warteliste.</h2><p>Wir haben $karten " . ($karten === 1 ? 'Karte' : 'Karten') . ' für Sie vorgemerkt. Wird ein Platz frei, schreiben wir Ihnen – bitte überweisen Sie bis dahin noch nichts.</p>'
-        : "<h2>$vorname, Ihre Anmeldung ist eingegangen.</h2><p>Wir haben $karten " . ($karten === 1 ? 'Karte' : 'Karten') . ' für Sie reserviert. Eine E-Mail mit Bankverbindung und allen Angaben ist unterwegs. Bitte überweisen Sie ' . ballEuro($karten * ballPreis()) . ' innerhalb einer Woche.</p>');
+    $anrede  = $vorname !== '' ? "$vorname, " : '';
+    $html = $warte
+        ? "<h2>{$anrede}Sie stehen auf der Warteliste.</h2><p>Wir haben $karten $wort für Sie vorgemerkt. Wird ein Platz frei, schreiben wir Ihnen – bitte überweisen Sie bis dahin noch nichts.</p>"
+        : "<h2>{$anrede}Ihre Anmeldung ist eingegangen.</h2><p>Wir haben $karten $wort für Sie reserviert. Eine E-Mail mit Bankverbindung und allen Angaben ist unterwegs. Bitte überweisen Sie " . ballEuro($karten * ballPreis()) . ' innerhalb einer Woche.</p>';
+    $event->return = '<div class="ball-erfolg">' . $html . '</div>';
+});
+
+// Vom Spamfilter verworfene Anmeldungen protokollieren (Log „ball“),
+// damit eine echte Anmeldung nicht unbemerkt verloren geht
+$wire->addHookAfter('FormBuilderProcessor::processInputSpammed', function (HookEvent $event) use ($ball_formular) {
+    $p = $event->object;
+    if ($p->formName !== $ball_formular) return;
+    $in = $event->wire('input');
+    $event->wire('log')->save('ball', 'Spamfilter (' . $event->arguments(1) . '): '
+        . $in->post->text('vorname') . ' ' . $in->post->text('nachname') . ' <' . $in->post->email('email') . '>');
+});
+
+// Honigtopf-Feld: nicht per Tab erreichbar, nicht vom Browser ausgefüllt
+$wire->addHookBefore('FormBuilderProcessor::renderReady', function (HookEvent $event) use ($ball_formular) {
+    $p = $event->object;
+    if ($p->formName !== $ball_formular) return;
+    $f = $event->arguments(0)->getChildByName('website');
+    if ($f) $f->attr(['tabindex' => '-1', 'autocomplete' => 'off']);
 });
 
 

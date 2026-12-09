@@ -245,6 +245,17 @@ if (!function_exists('ProcessWire\\ballPreisErsetzen')) {
             $wert = $seite->getUnformatted($feld->name);
             if ($wert instanceof PageArray) {
                 foreach ($wert as $kind) $anzahl += ballPreisErsetzen($kind);
+            } elseif ($wert instanceof LanguagesPageFieldValue) {
+                // Mehrsprachige Felder: jede Sprache für sich
+                $muster = '/40(\\s|&nbsp;|\\x{00A0})?(€|Euro)/u';
+                $treffer = false;
+                foreach (wire()->languages as $sprache) {
+                    $text = (string) $wert->getLanguageValue($sprache);
+                    if (!preg_match($muster, $text)) continue;
+                    $wert->setLanguageValue($sprache, preg_replace($muster, '[[preis]]', $text));
+                    $treffer = true;
+                }
+                if ($treffer) { $seite->trackChange($feld->name); $anzahl++; }
             } elseif (is_string($wert) && preg_match('/40(\\s|&nbsp;|\\x{00A0})?(€|Euro)/u', $wert)) {
                 $seite->set($feld->name, preg_replace('/40(\\s|&nbsp;|\\x{00A0})?(€|Euro)/u', '[[preis]]', $wert));
                 $anzahl++;
@@ -261,6 +272,35 @@ if (darfAufraeumen() && (int) $startseite->meta('ball-texte') < 3) {
     if ($anmeldung->id) $anzahl += ballPreisErsetzen($anmeldung);
     $startseite->meta('ball-texte', 3);
     $rm->log("Ball: Preis in $anzahl Text(en) durch [[preis]] ersetzt");
+}
+
+// Zweiter Lauf: Der erste übersah mehrsprachige Felder (09.12.2026).
+// Dazu der Titel im Ballhero mit Trennhilfe: Dekanats[[shy]]ball
+if (darfAufraeumen() && (int) $startseite->meta('ball-texte') < 5) {
+    $anzahl = ballPreisErsetzen($startseite);
+    $anmeldung = wire()->pages->get('name=anmeldung, include=all');
+    if ($anmeldung->id) $anzahl += ballPreisErsetzen($anmeldung);
+    $rm->log("Ball: Preis in $anzahl weiteren Text(en) durch [[preis]] ersetzt");
+
+    foreach ($startseite->getUnformatted('matrix') ?: [] as $element) {
+        if (!$element->hasField('ballhero_titel')) continue;
+        $element->of(false);
+        $titel = $element->getUnformatted('ballhero_titel');
+        $neu = false;
+        if ($titel instanceof LanguagesPageFieldValue) {
+            foreach (wire()->languages as $sprache) {
+                if (trim((string) $titel->getLanguageValue($sprache)) !== 'Dekanatsball') continue;
+                $titel->setLanguageValue($sprache, 'Dekanats[[shy]]ball');
+                $neu = true;
+            }
+            if ($neu) $element->trackChange('ballhero_titel');
+        } elseif (trim((string) $titel) === 'Dekanatsball') {
+            $element->set('ballhero_titel', 'Dekanats[[shy]]ball');
+            $neu = true;
+        }
+        if ($neu) { $element->save(); $rm->log('Ball: Titel mit [[shy]] gesetzt'); }
+    }
+    $startseite->meta('ball-texte', 5);
 }
 
 

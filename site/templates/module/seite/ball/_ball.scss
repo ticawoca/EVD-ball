@@ -92,7 +92,7 @@ $-welle-hoehe: clamp(36px, 5vw, 72px);
 // formular; hier nur, was dieses Formular zusätzlich braucht
 #FormBuilder_anmeldung {
   // Honeypot: für Menschen unsichtbar, für Bots ein Feld wie jedes andere
-  .Inputfield_website { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .Inputfield_website { display: none !important; }
 
   [id^=wrap_Inputfield_person_][hidden] { display: none !important; }
 
