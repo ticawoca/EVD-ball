@@ -95,6 +95,19 @@ $-welle-hoehe: clamp(36px, 5vw, 72px);
   .Inputfield_website { position: absolute !important; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
   [id^=wrap_Inputfield_person_][hidden] { display: none !important; }
+
+  // Einverständnis: Häkchen und mehrzeiliger Text nebeneinander, rechts
+  // Platz für das Sternchen über alle Zeilen (im Kit nur in der letzten)
+  .InputfieldCheckbox label {
+    display: flex;
+    align-items: flex-start;
+    gap: .55rem;
+  }
+  .InputfieldCheckbox input[type=checkbox] { flex: none; margin: .2em 0 0; }
+  .InputfieldCheckbox.InputfieldStateRequired {
+    .InputfieldContent { padding-right: 28px; }
+    span { margin-right: 0; }
+  }
 }
 
 // Akkordeon (FAQ): runde Ecken kommen aus $formen ("radius-akkordeon"),

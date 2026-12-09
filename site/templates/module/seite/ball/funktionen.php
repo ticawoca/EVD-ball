@@ -131,6 +131,13 @@ function ballMatrixSichtbar(string $typ): bool
     return true;
 }
 
+/** Eintritt pro Person in Euro — Einstellungen > Ball, sonst konfiguration.php */
+function ballPreis(): int
+{
+    $preis = (int) ballEinstellung('ball_preis');
+    return $preis > 0 ? $preis : (int) ballKonfig('preis');
+}
+
 function ballEuro(int $betrag): string
 {
     return number_format($betrag, 0, ',', '.') . ' €';
@@ -161,7 +168,7 @@ function ballGiroCodeDaten(array $eintrag): string
 {
     $iban = strtoupper(preg_replace('/\s+/', '', (string) ballEinstellung('ball_iban')));
     if ($iban === '') return '';
-    $betrag = ballKarten($eintrag) * (int) ballKonfig('preis');
+    $betrag = ballKarten($eintrag) * ballPreis();
     return implode("\n", [
         'BCD', '002', '1', 'SCT', '',
         mb_substr((string) ballEinstellung('ball_empfaenger'), 0, 70),

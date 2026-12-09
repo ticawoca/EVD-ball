@@ -122,7 +122,7 @@ $wire->addHookBefore('FormBuilderProcessor::renderSuccessMessage', function (Hoo
     $vorname = $event->wire('sanitizer')->entities((string) ($eintrag['vorname'] ?? ''));
     $event->arguments(0, $warte
         ? "<h2>$vorname, Sie stehen auf der Warteliste.</h2><p>Wir haben $karten " . ($karten === 1 ? 'Karte' : 'Karten') . ' für Sie vorgemerkt. Wird ein Platz frei, schreiben wir Ihnen – bitte überweisen Sie bis dahin noch nichts.</p>'
-        : "<h2>$vorname, Ihre Anmeldung ist eingegangen.</h2><p>Wir haben $karten " . ($karten === 1 ? 'Karte' : 'Karten') . ' für Sie reserviert. Eine E-Mail mit Bankverbindung und allen Angaben ist unterwegs. Bitte überweisen Sie ' . ballEuro($karten * (int) ballKonfig('preis')) . ' innerhalb einer Woche.</p>');
+        : "<h2>$vorname, Ihre Anmeldung ist eingegangen.</h2><p>Wir haben $karten " . ($karten === 1 ? 'Karte' : 'Karten') . ' für Sie reserviert. Eine E-Mail mit Bankverbindung und allen Angaben ist unterwegs. Bitte überweisen Sie ' . ballEuro($karten * ballPreis()) . ' innerhalb einer Woche.</p>');
 });
 
 
@@ -158,4 +158,16 @@ $wire->addHookAfter('InputfieldCheckbox::render', function (HookEvent $event) {
     // Die Beschriftung kommt kodiert an: „ä“ als &auml; (htmlentities)
     $link = '<a href="https://www.dekanat-freising.de/vkdatenschutz" target="_blank" rel="noopener">Datenschutzerklärung</a>';
     $event->return = preg_replace('/Datenschutzerkl(?:ä|&auml;|&#228;)rung/u', $link, $event->return, 1);
+});
+
+
+/* 7 ------------------------------------------------------------------
+ * Hinweis unter „Anzahl der Karten“ mit dem Preis aus den Einstellungen
+ * ------------------------------------------------------------------ */
+
+$wire->addHookBefore('FormBuilderProcessor::renderReady', function (HookEvent $event) use ($ball_formular) {
+    $p = $event->object;
+    if ($p->formName !== $ball_formular || $p->isAdmin()) return;
+    $f = $event->arguments(0)->getChildByName('anzahl');
+    if ($f) $f->notes = 'Bis zu ' . (int) ballKonfig('max-karten') . ' Karten pro Anmeldung, je ' . ballEuro(ballPreis()) . '. Für jede weitere Person erscheint ein Feld für ihren Namen.';
 });

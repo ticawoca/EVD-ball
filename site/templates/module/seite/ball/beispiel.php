@@ -44,7 +44,7 @@ return [
             ['eckdaten_label' => 'Wann',     'eckdaten_wert' => '24. April 2027',      'eckdaten_zusatz' => 'Samstag, Beginn 19 Uhr'],
             ['eckdaten_label' => 'Wo',       'eckdaten_wert' => 'Gasthaus Stulberger', 'eckdaten_zusatz' => 'Fraunberg, Landkreis Erding'],
             ['eckdaten_label' => 'Musik',    'eckdaten_wert' => 'Cagey Strings',       'eckdaten_zusatz' => 'Live: Tanzmusik, Rock’n’Roll und Partyhits'],
-            ['eckdaten_label' => 'Eintritt', 'eckdaten_wert' => '40 € pro Person',     'eckdaten_zusatz' => 'Speisen und Getränke à la carte'],
+            ['eckdaten_label' => 'Eintritt', 'eckdaten_wert' => '[[preis]] pro Person',     'eckdaten_zusatz' => 'Speisen und Getränke à la carte'],
         ]]],
 
         ['typ' => 'matrix_tanzkarte', 'felder' => [
@@ -76,7 +76,7 @@ return [
         ['typ' => 'matrix_schritte', 'felder' => [
             'textarea_headline' => 'Eintritt und Anmeldung',
             'schritte' => [
-                ['schritt_titel' => 'Anmelden',           'schritt_text' => 'Der Eintritt beträgt 40 € pro Person, zzgl. Speisen und Getränke à la carte. Da die Plätze begrenzt sind, empfehlen wir eine frühzeitige Anmeldung – für sich und bis zu sieben Begleitpersonen.'],
+                ['schritt_titel' => 'Anmelden',           'schritt_text' => 'Der Eintritt beträgt [[preis]] pro Person, zzgl. Speisen und Getränke à la carte. Da die Plätze begrenzt sind, empfehlen wir eine frühzeitige Anmeldung – für sich und bis zu sieben Begleitpersonen.'],
                 ['schritt_titel' => 'Überweisen',         'schritt_text' => 'Bitte überweisen Sie den Teilnahmebeitrag innerhalb einer Woche nach Ihrer Anmeldung. Die Bankverbindung steht unten und in der E-Mail, die Sie nach der Anmeldung erhalten.'],
                 ['schritt_titel' => 'Auf der Gästeliste', 'schritt_text' => 'Nach Eingang Ihrer Zahlung erhalten Sie in der darauffolgenden Woche eine Bestätigung per E-Mail. Eintrittskarten gibt es nicht: Ihr Name steht auf der Gästeliste, melden Sie sich am Abend einfach am Empfang.'],
             ],
@@ -96,8 +96,7 @@ return [
                 ['accordion_label' => 'Was ziehe ich an?', 'accordion_body' => '<p>Wir bitten um festliche Abendgarderobe. Am wichtigsten ist, dass Sie sich wohlfühlen.</p>'],
                 ['accordion_label' => 'Bekomme ich eine Eintrittskarte?', 'accordion_body' => '<p>Nein. Nach Ihrer Zahlung steht Ihr Name auf der Gästeliste. Melden Sie sich am Abend einfach am Empfang.</p>'],
                 ['accordion_label' => 'Bis wann muss ich bezahlen?', 'accordion_body' => '<p>Bitte überweisen Sie den Eintritt innerhalb einer Woche nach Ihrer Anmeldung. In der Woche nach Zahlungseingang erhalten Sie eine Bestätigung per E-Mail.</p>'],
-                ['accordion_label' => 'Ist das Essen im Eintritt enthalten?', 'accordion_body' => '<p>Nein. Der Eintritt beträgt 40 € pro Person, Speisen und Getränke bestellen und bezahlen Sie vor Ort à la carte.</p>'],
-                ['accordion_label' => 'Können wir an einem Tisch sitzen?', 'accordion_body' => '<p>Ja, gern. Tragen Sie bei der Anmeldung einen Tischwunsch ein. Wir versuchen, alle Wünsche zu erfüllen.</p>'],
+                ['accordion_label' => 'Ist das Essen im Eintritt enthalten?', 'accordion_body' => '<p>Nein. Der Eintritt beträgt [[preis]] pro Person, Speisen und Getränke bestellen und bezahlen Sie vor Ort à la carte.</p>'],
                 ['accordion_label' => 'Was ist, wenn ich doch nicht kommen kann?', 'accordion_body' => '<p>Bitte sagen Sie dem Dekanatsbüro so früh wie möglich Bescheid. Dann kann jemand von der Warteliste nachrücken.</p>'],
                 ['accordion_label' => 'Gibt es Parkplätze?', 'accordion_body' => '<p>Hinweise zum Parken folgen.</p>'],
             ],
@@ -128,7 +127,7 @@ return [
                         ['contentmatrix' => [['typ' => 'content_formular', 'felder' => ['formular_id' => $formular_id]]]],
                         ['contentmatrix' => [['typ' => 'content_body', 'felder' => ['body' =>
                             '<h3>Ihre Anmeldung</h3>'
-                            . '<p>40 € pro Person, Speisen und Getränke à la carte vor Ort.</p>'
+                            . '<p>[[preis]] pro Person, Speisen und Getränke à la carte vor Ort.</p>'
                             . '<ol><li>Sie erhalten sofort eine E-Mail mit der Bankverbindung.</li>'
                             . '<li>Bitte überweisen Sie innerhalb einer Woche.</li>'
                             . '<li>Nach Zahlungseingang bekommen Sie eine Bestätigung, Ihr Name steht auf der Gästeliste.</li></ol>'

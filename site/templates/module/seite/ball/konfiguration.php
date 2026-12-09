@@ -18,9 +18,10 @@ return [
     // Seitenname der Anmeldeseite — Ziel des Buttons in der Kopfzeile
     'anmeldeseite' => 'anmeldung',
 
-    // Eintritt pro Person in Euro und höchstens Karten pro Anmeldung.
-    // max-karten muss zur Auswahl "anzahl" im Formular passen.
-    'preis'      => 40,
+    // Eintritt pro Person in Euro — nur der Rückfall, gilt wird das Feld
+    // unter Einstellungen > Ball. Höchstens Karten pro Anmeldung: muss zur
+    // Auswahl "anzahl" im Formular passen.
+    'preis'      => 45,
     'max-karten' => 8,
 
     // Verwendungszweck: davor der Name des Balls, danach die Namen der Gäste

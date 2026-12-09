@@ -25,7 +25,7 @@ function ballMail(array $eintrag, string $art): bool
     $s       = wire('sanitizer');
     $e       = fn($t) => $s->entities((string) $t);
     $karten  = ballKarten($eintrag);
-    $betrag  = ballEuro($karten * (int) ballKonfig('preis'));
+    $betrag  = ballEuro($karten * ballPreis());
     $gaeste  = implode(', ', array_map($e, ballGaeste($eintrag)));
     $anrede  = 'Liebe Gäste,';
     if (!empty($eintrag['vorname'])) $anrede = 'Hallo ' . $e($eintrag['vorname'] . ' ' . ($eintrag['nachname'] ?? '')) . ',';
@@ -56,9 +56,8 @@ function ballMail(array $eintrag, string $art): bool
 
     $angaben = $tabelle([
         'Gäste'           => $gaeste,
-        'Karten'          => $karten . ' × ' . ballEuro((int) ballKonfig('preis')) . ' = <strong>' . $betrag . '</strong>',
+        'Karten'          => $karten . ' × ' . ballEuro(ballPreis()) . ' = <strong>' . $betrag . '</strong>',
         'Kirchengemeinde' => $e($eintrag['gemeinde'] ?? ''),
-        'Tischwunsch'     => $e($eintrag['tischwunsch'] ?? ''),
         'Bemerkung'       => nl2br($e($eintrag['bemerkung'] ?? '')),
     ]);
 

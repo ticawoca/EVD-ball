@@ -62,6 +62,16 @@ $rm->createField('ball_schluss', 'FieldtypeDatetime', [
     'notes'        => 'Bis einschließlich dieses Tages. Leer: kein Anmeldeschluss.',
 ]);
 
+$rm->createField('ball_preis', 'FieldtypeInteger', [
+    'label'        => 'Eintritt pro Person (€)',
+    'icon'         => 'eur',
+    'tags'         => 'Ball',
+    'columnWidth'  => 33,
+    'min'          => 0,
+    'defaultValue' => 45,
+    'notes'        => 'Gilt für Formular, E-Mails und GiroCode. In Texten mit dem Hanna-Code [[preis]] einsetzen, dann ändert er sich überall mit.',
+]);
+
 $rm->createField('ball_empfaenger', textFeldtyp('FieldtypeText'), [
     'label'        => 'Kontoinhaber',
     'icon'         => 'bank',
@@ -88,7 +98,7 @@ $rm->createField('ball_antwort', 'FieldtypeEmail', [
 ]);
 
 $rm->createField('ball_gaesteliste', textFeldtyp('FieldtypeTextarea'), [
-    'label'        => 'Hinweis zur Gästeliste',
+    'label'        => 'Hinweis in den E-Mails: Gästeliste statt Eintrittskarten',
     'icon'         => 'list-ul',
     'tags'         => 'Ball',
     'columnWidth'  => 50,
@@ -98,7 +108,7 @@ $rm->createField('ball_gaesteliste', textFeldtyp('FieldtypeTextarea'), [
 ]);
 
 $rm->addFieldsToTemplate([
-    'ball_tab', 'ball_modus', 'ball_plaetze', 'ball_knapp', 'ball_schluss',
+    'ball_tab', 'ball_modus', 'ball_preis', 'ball_plaetze', 'ball_knapp', 'ball_schluss',
     'ball_empfaenger', 'ball_iban', 'ball_antwort', 'ball_gaesteliste', 'ball_tab_END',
 ], 'settings');
 
@@ -205,4 +215,90 @@ if ($forms && $forms->isForm('anmeldung') && $startseite->id && (int) $startseit
     $form->save();
     $startseite->meta('ball-formular', 3);
     $rm->log('Ball: Namen der Begleitpersonen als Pflichtfelder');
+}
+
+
+/* ---------------------------------------------------------------------
+ * Preis als Hanna-Code [[preis]] und in die Texte (Stand 09.12.2026)
+ *
+ * Der Eintritt steht im Feld Einstellungen > Ball. In den Texten der
+ * Seiten steht statt „40 €“ der Code [[preis]], einmal ersetzt (meta
+ * "ball-texte" 3). Eckdaten und Schritte bekommen dafür den Formatierer.
+ * ------------------------------------------------------------------ */
+
+hannaSetzen('preis', 'echo function_exists("ballEuro") ? ballEuro(ballPreis()) : "";');
+foreach (['eckdaten_wert', 'eckdaten_zusatz', 'schritt_text'] as $feldName) {
+    $feld = wire()->fields->get($feldName);
+    if ($feld && !in_array('TextformatterHannaCode', (array) $feld->textformatters, true)) {
+        $feld->textformatters = array_merge((array) $feld->textformatters, ['TextformatterHannaCode']);
+        $feld->save();
+    }
+}
+
+if (!function_exists('ProcessWire\\ballPreisErsetzen')) {
+    /** Ersetzt in allen Textfeldern einer Seite samt Repeatern „40 €“ durch [[preis]] */
+    function ballPreisErsetzen(Page $seite): int
+    {
+        $anzahl = 0;
+        $seite->of(false);
+        foreach ($seite->template->fieldgroup as $feld) {
+            $wert = $seite->getUnformatted($feld->name);
+            if ($wert instanceof PageArray) {
+                foreach ($wert as $kind) $anzahl += ballPreisErsetzen($kind);
+            } elseif (is_string($wert) && preg_match('/40(\\s|&nbsp;|\\x{00A0})?(€|Euro)/u', $wert)) {
+                $seite->set($feld->name, preg_replace('/40(\\s|&nbsp;|\\x{00A0})?(€|Euro)/u', '[[preis]]', $wert));
+                $anzahl++;
+            }
+        }
+        if ($anzahl) $seite->save();
+        return $anzahl;
+    }
+}
+
+if (darfAufraeumen() && (int) $startseite->meta('ball-texte') < 3) {
+    $anzahl = ballPreisErsetzen($startseite);
+    $anmeldung = wire()->pages->get('name=anmeldung, include=all');
+    if ($anmeldung->id) $anzahl += ballPreisErsetzen($anmeldung);
+    $startseite->meta('ball-texte', 3);
+    $rm->log("Ball: Preis in $anzahl Text(en) durch [[preis]] ersetzt");
+}
+
+
+/* ---------------------------------------------------------------------
+ * Ohne Tischwunsch (Stand 09.12.2026): Es gibt keine Sitzordnung
+ *
+ * Feld "tischwunsch" und der Abschnitt „Wünsche“ fallen weg, die
+ * Bemerkung rückt vor das Einverständnis. Die Frage nach dem gemeinsamen
+ * Tisch verschwindet aus den häufigen Fragen. Einmal (meta "ball-formular" 4).
+ * ------------------------------------------------------------------ */
+
+if ($forms && $forms->isForm('anmeldung') && (int) $startseite->meta('ball-formular') < 4) {
+    $form = $forms->load('anmeldung');
+    $wuensche = $form->getFieldByName('wuensche');
+    if ($wuensche && ($t = $form->getFieldByName('tischwunsch'))) $wuensche->remove($t);
+    // add() hängt ans Ende und löst vom alten Elternteil: so entsteht die Reihenfolge
+    foreach (['bemerkung', 'website', 'datenschutz', 'intern'] as $name) {
+        $f = $form->getFieldByName($name);
+        if ($f) $form->add($f);
+    }
+    if ($wuensche) $form->remove($wuensche);
+    $form->save();
+    $startseite->meta('ball-formular', 4);
+    $rm->log('Ball: Tischwunsch aus dem Formular entfernt');
+}
+
+if (darfAufraeumen() && (int) $startseite->meta('ball-texte') < 4) {
+    foreach ($startseite->matrix as $element) {
+        if ($element->type !== 'matrix_accordion') continue;
+        foreach ($element->accordion as $eintrag) {
+            if (stripos((string) $eintrag->getUnformatted('accordion_label'), 'Tisch') === false) continue;
+            $element->accordion->remove($eintrag);
+            $element->of(false);
+            $element->save('accordion');
+            wire()->pages->delete($eintrag);
+            $rm->log('Ball: Frage zum Tisch aus den FAQ entfernt');
+            break;
+        }
+    }
+    $startseite->meta('ball-texte', 4);
 }

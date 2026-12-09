@@ -126,7 +126,7 @@
                     "columnWidth": 100,
                     "options": "1\n2\n3\n4\n5\n6\n7\n8",
                     "defaultValue": "1",
-                    "notes": "Bis zu 8 Karten pro Anmeldung, je 40 €. Für jede weitere Person erscheint ein Feld für ihren Namen."
+                    "notes": "Bis zu 8 Karten pro Anmeldung. Für jede weitere Person erscheint ein Feld für ihren Namen."
                 },
                 "person_2": {
                     "type": "Text",
@@ -207,31 +207,14 @@
                 }
             }
         },
-        "wuensche": {
-            "type": "Fieldset",
-            "label": "Wünsche",
+        "bemerkung": {
+            "type": "Textarea",
+            "label": "Bemerkung",
             "required": false,
             "columnWidth": 100,
-            "children": {
-                "tischwunsch": {
-                    "type": "Text",
-                    "label": "Tischwunsch",
-                    "required": 0,
-                    "columnWidth": 100,
-                    "maxlength": 2048,
-                    "notes": "Tischwünsche berücksichtigen wir, soweit es die Plätze erlauben.",
-                    "placeholder": "Tischwunsch"
-                },
-                "bemerkung": {
-                    "type": "Textarea",
-                    "label": "Bemerkung",
-                    "required": false,
-                    "columnWidth": 100,
-                    "maxlength": 4000,
-                    "rows": 3,
-                    "placeholder": "Bemerkung"
-                }
-            }
+            "maxlength": 4000,
+            "rows": 3,
+            "placeholder": "Bemerkung"
         },
         "website": {
             "type": "Text",
