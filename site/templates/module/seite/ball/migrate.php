@@ -309,9 +309,9 @@ if (darfAufraeumen() && (int) $startseite->meta('ball-texte') < 4) {
  *
  * defaultValue greift bei Textfeldern nicht, und eine schon vorhandene
  * Seite bekommt ihn ohnehin nicht. Deshalb hier: Jedes leere Feld bekommt
- * seinen Startwert — bei jedem Lauf, aber nur solange es leer ist. Wer
- * den Gästelisten-Hinweis bewusst leer haben will, trägt ein Leerzeichen
- * ein (wird beim Ausgeben gekürzt).
+ * seinen Startwert, aber nur ein einziges Mal (gemerkt in meta
+ * "ball-startwerte"). Wer ein Feld danach bewusst leert, z. B. den
+ * Gästelisten-Hinweis, behält es leer.
  * ------------------------------------------------------------------ */
 
 $ballEinstellungen = wire()->pages->get('template=settings, include=all');
@@ -325,12 +325,18 @@ if ($ballEinstellungen->id && $ballEinstellungen->hasField('ball_preis')) {
     ];
     $ballEinstellungen->of(false);
     $geaendert = [];
+    $schonGesetzt = (array) $ballEinstellungen->meta('ball-startwerte');
     foreach ($start as $feld => $wert) {
+        if (in_array($feld, $schonGesetzt, true)) continue;
         $alt = $ballEinstellungen->getUnformatted($feld);
-        if ($alt === null || $alt === '' || (is_int($wert) && (int) $alt === 0 && (string) $alt === '')) {
+        // Mehrsprachige Felder liefern ein Objekt (LanguagesPageFieldValue),
+        // nie '' — deshalb über den Text prüfen, nicht über den Typ.
+        $leer = is_int($wert) ? !(int) (string) $alt : trim((string) $alt) === '';
+        if ($leer) {
             $ballEinstellungen->set($feld, $wert);
             $geaendert[] = $feld;
         }
+        $schonGesetzt[] = $feld;
     }
     $modus = $ballEinstellungen->getUnformatted('ball_modus');
     if (!$modus || !$modus->count()) {
@@ -341,4 +347,5 @@ if ($ballEinstellungen->id && $ballEinstellungen->hasField('ball_preis')) {
         $ballEinstellungen->save();
         $rm->log('Ball: Startwerte gesetzt (' . implode(', ', $geaendert) . ')');
     }
+    $ballEinstellungen->meta('ball-startwerte', array_values(array_unique($schonGesetzt)));
 }
