@@ -34,7 +34,6 @@ $-kleinzeile: clamp(20px, 2.4vw, 26px);
   aspect-ratio: 1;
   margin: clamp(10px, 2vw, 20px) auto 0;
 
-  perspective: 900px;
   svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 }
 
@@ -113,8 +112,6 @@ $-kleinzeile: clamp(20px, 2.4vw, 26px);
     .ballhero-stern { transform-box: fill-box; transform-origin: center; animation: ball-funkeln 3.4s ease-in-out infinite; }
   g:nth-of-type(2n) > .ballhero-stern { animation-delay: 1.1s; }
   g:nth-of-type(3n) > .ballhero-stern { animation-delay: 2.2s; }
-  // Das Tanzpaar dreht sich leise im Raum hin und her (um die senkrechte
-  // Achse), wie beim Walzer — Perspektive kommt von .ballhero-bild
   // Der Mond wird langsam ein wenig kleiner und wieder größer
   .ballhero-mond { animation: ball-atmen 10s ease-in-out infinite alternate; }
   .ballhero-name { animation: ball-auf 1.2s ease-out both; }
