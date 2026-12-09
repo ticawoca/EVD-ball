@@ -119,6 +119,6 @@ $-kleinzeile: clamp(20px, 2.4vw, 26px);
   .ballhero-name { animation: ball-auf 1.2s ease-out both; }
 }
 @keyframes ball-funkeln { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .45; transform: scale(.7); } }
-@keyframes ball-drehen { from { rotate: y -28deg; } to { rotate: y 28deg; } }
+@keyframes ball-drehen { from { rotate: y -5deg; } to { rotate: y 5deg; } }
 @keyframes ball-auf { from { opacity: 0; transform: translateY(14px); } }
 
