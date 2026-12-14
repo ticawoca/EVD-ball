@@ -146,4 +146,4 @@ $config->standardsprache = 'de';
  * Kundenkürzel, drei Buchstaben — so heißen z. B. die Datenbank-Backups
  * (Baustein datensicherung): ABC-2026-11-19.sql
  */
-$config->kuerzel = 'TYP';
+$config->kuerzel = 'EVD';
