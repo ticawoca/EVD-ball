@@ -5,7 +5,7 @@ namespace ProcessWire;
 /**
  * Baustein "Ball-Hero" — der Kopf der Startseite wie auf dem Plakat
  *
- *   Absender        „Das Ev.-Luth. Dekanat Freising lädt ein“
+ *   Absender        „Das Evang.-Luth. Dekanat Freising lädt ein“
  *   Vortitel        „Zum“
  *   Titel           „Dekanatsball“ — in der Schreibschrift
  *   Untertitel      „Ein Galaabend für uns alle.“

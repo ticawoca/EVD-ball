@@ -13,8 +13,11 @@ header {
 
   .logo-line { padding-block: 0; }
   .logo-line .logo { padding-block: 12px; }
-  .logo-line .logo img { width: clamp(180px, 22vw, 230px); }
+  // Logo zweizeilig (Evangelisches / Dekanat Freising): schmaler als das
+  // alte einzeilige, gleiche Schrifthöhe wie vorher
+  .logo-line .logo img { width: clamp(114px, 14vw, 146px); }
 }
+footer .col-logo img { width: clamp(114px, 14vw, 146px); }
 .ball-kopfbutton { justify-self: end; }
 @include breakpoints.bis(480) {
   .ball-kopfbutton { padding: 10px 16px !important; }
@@ -98,12 +101,19 @@ $-welle-hoehe: clamp(36px, 5vw, 72px);
 
   // Einverständnis: Häkchen und mehrzeiliger Text nebeneinander, rechts
   // Platz für das Sternchen über alle Zeilen (im Kit nur in der letzten)
-  .InputfieldCheckbox label {
+  // Nur das Label am Häkchen, nicht die (im Kit ausgeblendete) Überschrift
+  .InputfieldCheckbox label.InputfieldHeader { display: none; }
+  .InputfieldCheckbox .InputfieldContent > label {
     display: flex;
     align-items: flex-start;
     gap: .55rem;
   }
-  .InputfieldCheckbox input[type=checkbox] { flex: none; margin: .2em 0 0; }
+  // Häkchen mittig zur ersten Textzeile (Zeilenhöhe 1.6)
+  .InputfieldCheckbox input[type=checkbox] {
+    flex: none;
+    font-size: inherit;
+    margin: calc(.8em - 7.5px) 0 0;
+  }
   .InputfieldCheckbox.InputfieldStateRequired {
     .InputfieldContent { padding-right: 28px; }
     span { margin-right: 0; }

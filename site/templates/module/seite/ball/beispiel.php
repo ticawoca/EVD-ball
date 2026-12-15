@@ -29,7 +29,7 @@ return [
     'id=1' => ['title' => 'Dekanatsball 2027', 'matrix' => [
 
         ['typ' => 'matrix_ballhero', 'felder' => [
-            'ballhero_absender'   => 'Das Ev.-Luth. Dekanat Freising lädt ein',
+            'ballhero_absender'   => 'Das Evang.-Luth. Dekanat Freising lädt ein',
             'ballhero_vortitel'   => 'Zum',
             'ballhero_titel'      => 'Dekanatsball',
             'ballhero_untertitel' => 'Ein Galaabend für uns alle.',
@@ -49,7 +49,7 @@ return [
 
         ['typ' => 'matrix_tanzkarte', 'felder' => [
             'textarea_headline' => 'Ein Abend zum Tanzen, Feiern und Begegnen',
-            'tanzkarte_text'    => '<p>Das Ev.-Luth. Dekanat Freising lädt herzlich zum Dekanatsball ein. Freuen Sie sich auf einen festlichen Galaabend mit Tanz, guten Gesprächen und musikalischer Unterhaltung in besonderem Ambiente.</p>'
+            'tanzkarte_text'    => '<p>Das Evang.-Luth. Dekanat Freising lädt herzlich zum Dekanatsball ein. Freuen Sie sich auf einen festlichen Galaabend mit Tanz, guten Gesprächen und musikalischer Unterhaltung in besonderem Ambiente.</p>'
                 . '<p>Eingeladen sind alle – aus den Gemeinden des Dekanats, ihre Familien, Freundinnen und Freunde. Ob Sie seit Jahren tanzen oder lieber zuschauen: Wir freuen uns auf Sie.</p>'
                 . '<p>Wir bitten um festliche Abendgarderobe.</p>',
             'tanzkarte_zitat'   => 'Du stellst meine Füße auf weiten Raum.',

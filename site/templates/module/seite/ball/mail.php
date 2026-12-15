@@ -31,7 +31,7 @@ function ballMail(array $eintrag, string $art): bool
     if (!empty($eintrag['vorname'])) $anrede = 'Hallo ' . $e($eintrag['vorname'] . ' ' . ($eintrag['nachname'] ?? '')) . ',';
     $hinweis = trim((string) ballEinstellung('ball_gaesteliste'));
     $termin  = $e(ballKonfig('termin')) . '<br>' . $e(ballKonfig('ort'));
-    $gruss   = '<p>Wir freuen uns auf einen festlichen Abend mit Ihnen!<br>Ihr Ev.-Luth. Dekanat Freising</p>';
+    $gruss   = '<p>Wir freuen uns auf einen festlichen Abend mit Ihnen!<br>Ihr Evang.-Luth. Dekanat Freising</p>';
 
     $tabelle = function (array $zeilen) use ($e) {
         $html = '<table cellpadding="6" cellspacing="0" style="border-collapse:collapse;margin:8px 0 16px">';
@@ -83,7 +83,7 @@ function ballMail(array $eintrag, string $art): bool
             $inhalt  = "<p>$anrede</p><p>vielen Dank für Ihr Interesse am Dekanatsball! Leider sind im Moment alle Plätze vergeben. Wir haben Sie mit $karten " . ($karten === 1 ? 'Karte' : 'Karten') . ' auf die Warteliste gesetzt.</p>'
                 . $angaben
                 . '<p>Wird ein Platz frei, melden wir uns bei Ihnen mit den Zahlungsdaten. <strong>Bitte überweisen Sie bis dahin noch nichts.</strong></p>'
-                . '<p>Herzliche Grüße<br>Ihr Ev.-Luth. Dekanat Freising</p>';
+                . '<p>Herzliche Grüße<br>Ihr Evang.-Luth. Dekanat Freising</p>';
             break;
 
         case 'bezahlt':
@@ -92,7 +92,7 @@ function ballMail(array $eintrag, string $art): bool
                 . "<p><strong>$gaeste</strong></p>"
                 . ($hinweis !== '' ? '<p>' . $e($hinweis) . '</p>' : '')
                 . "<p>$termin<br>Wir bitten um festliche Abendgarderobe.</p>"
-                . '<p>Bis zum Ball!<br>Ihr Ev.-Luth. Dekanat Freising</p>';
+                . '<p>Bis zum Ball!<br>Ihr Evang.-Luth. Dekanat Freising</p>';
             break;
 
         default:

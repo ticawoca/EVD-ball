@@ -146,7 +146,7 @@ if (darfAufraeumen() && $startseite->id && (int) $startseite->meta('ball-texte')
                 . '<ul><li>Marinus Christof – Gitarre und Gesang</li><li>Oliver Frank – Keyboard und Gesang</li><li>Michael Peyerl – Bass, Saxofon und Gesang</li><li>Thomas Dessau – Schlagzeug und Gesang</li></ul>';
             $element->band_label = 'Mehr über die Band';
         } elseif ($element->type === 'matrix_tanzkarte') {
-            $element->tanzkarte_text = '<p>Das Ev.-Luth. Dekanat Freising lädt herzlich zum Dekanatsball ein. Freuen Sie sich auf einen festlichen Galaabend mit Tanz, guten Gesprächen und musikalischer Unterhaltung in besonderem Ambiente.</p>'
+            $element->tanzkarte_text = '<p>Das Evang.-Luth. Dekanat Freising lädt herzlich zum Dekanatsball ein. Freuen Sie sich auf einen festlichen Galaabend mit Tanz, guten Gesprächen und musikalischer Unterhaltung in besonderem Ambiente.</p>'
                 . '<p>Eingeladen sind alle – aus den Gemeinden des Dekanats, ihre Familien, Freundinnen und Freunde. Ob Sie seit Jahren tanzen oder lieber zuschauen: Wir freuen uns auf Sie.</p>'
                 . '<p>Wir bitten um festliche Abendgarderobe.</p>';
         } else {

@@ -238,15 +238,15 @@ $abstaende: (
 // und max — auf schmalen Schirmen bliebe es sonst so breit, dass neben
 // dem Burger kaum Platz ist.
 $logo-breite: (
-  "min":   190px,
-  "fluid": 24vw,
-  "max":   240px,
+  "min":   120px,
+  "fluid": 15vw,
+  "max":   152px,
 );
 
 // Fixe Kopfzeile ('fix' in module/seite/kopfzeile/konfiguration.php):
 // Logobreite wie $logo-breite, Abstand über und unter dem Logo
 $kopfzeile-fix: (
-  "logo-breite": ("min": 140px, "fluid": 22vw, "max": 220px),
+  "logo-breite": ("min": 90px, "fluid": 14vw, "max": 140px),
   "abstand":     0.8rem,
 );
 
