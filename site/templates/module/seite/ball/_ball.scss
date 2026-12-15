@@ -12,7 +12,9 @@ header {
   background: var(--color-nacht);
 
   .logo-line { padding-block: 0; }
-  .logo-line .logo { padding-block: 12px; }
+  // Schmale Leiste: 1rem über und unter dem Logo (Kit: 2rem). a.logo, damit
+  // es gegen die gleich starke Regel des Kits gewinnt
+  .logo-line a.logo { padding-block: 1rem; }
   // Logo nach Vorlage ELKB (Evangelisches / Dekanat Freising), 52–64 px hoch
   .logo-line .logo img { width: clamp(140px, 15vw, 172px); }
 }
