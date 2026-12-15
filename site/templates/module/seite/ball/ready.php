@@ -13,6 +13,7 @@ namespace ProcessWire;
  *  3. Formular geschlossen: Hinweis statt Formular; Warteliste: Hinweis darüber
  *  4. Neue Anmeldung: auf die Warteliste, wenn die Karten nicht mehr reichen
  *  5. E-Mails an die Gäste: nach der Anmeldung, beim Nachrücken, nach der Zahlung
+ *  8. Externe Links öffnen in neuem Tab
  */
 
 require_once __DIR__ . '/funktionen.php';
@@ -205,4 +206,27 @@ $wire->addHookBefore('FormBuilderProcessor::renderReady', function (HookEvent $e
     if ($p->formName !== $ball_formular || $p->isAdmin()) return;
     $f = $event->arguments(0)->getChildByName('anzahl');
     if ($f) $f->notes = 'Bis zu ' . (int) ballKonfig('max-karten') . ' Karten pro Anmeldung, je ' . ballEuro(ballPreis()) . '. Für jede weitere Person erscheint ein Feld für ihren Namen.';
+});
+
+
+/* 8 ------------------------------------------------------------------
+ * Externe Links in neuem Tab: jeder Link auf eine andere Domain, der noch
+ * kein target hat, bekommt target="_blank" und rel="noopener" — auch
+ * Links, die später im Editor eingetragen werden. Nur im Frontend.
+ * ------------------------------------------------------------------ */
+
+$wire->addHookAfter('Page::render', function (HookEvent $event) {
+    $seite = $event->object;
+    if ($seite->template == 'admin' || !is_string($event->return)) return;
+    $host = strtolower((string) $event->wire('config')->httpHost);
+
+    $event->return = preg_replace_callback('/<a\s[^>]*>/i', function ($m) use ($host) {
+        $tag = $m[0];
+        if (!preg_match('/\shref\s*=\s*["\']\s*(https?:)?\/\/([^\/"\'?#:]+)/i', $tag, $h)) return $tag;
+        $ziel = strtolower($h[2]);
+        if ($ziel === $host || preg_replace('/^www\./', '', $ziel) === preg_replace('/^www\./', '', $host)) return $tag;
+        if (preg_match('/\starget\s*=/i', $tag)) return $tag;
+        $rel = preg_match('/\srel\s*=/i', $tag) ? '' : ' rel="noopener"';
+        return substr($tag, 0, -1) . ' target="_blank"' . $rel . '>';
+    }, $event->return);
 });
