@@ -15,7 +15,8 @@ namespace ProcessWire;
 foreach (['schritt_titel' => 'Titel', 'schritt_text' => 'Text'] as $name => $label) {
     $rm->createField($name, textFeldtyp($name === 'schritt_text' ? 'FieldtypeTextarea' : 'FieldtypeText'), [
         'label' => $label, 'tags' => 'Inhalt', 'icon' => 'font',
-        'textformatters' => ['TextformatterEntities'],
+        // Hanna-Codes erlaubt, z. B. [[preis]] für den Eintritt
+        'textformatters' => ['TextformatterEntities', 'TextformatterHannaCode'],
     ]);
 }
 

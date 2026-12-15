@@ -223,7 +223,8 @@ if ($forms && $forms->isForm('anmeldung') && $startseite->id && (int) $startseit
  *
  * Der Eintritt steht im Feld Einstellungen > Ball. In den Texten der
  * Seiten steht statt „40 €“ der Code [[preis]], einmal ersetzt (meta
- * "ball-texte" 3). Eckdaten und Schritte bekommen dafür den Formatierer.
+ * "ball-texte" 3). Den Formatierer bringen Eckdaten und Schritte selbst mit
+ * (deren migrate.php), hier nur als Rückfall.
  * ------------------------------------------------------------------ */
 
 hannaSetzen('preis', 'echo function_exists("ballEuro") ? ballEuro(ballPreis()) : "";');

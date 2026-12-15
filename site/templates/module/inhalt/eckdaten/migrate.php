@@ -14,13 +14,14 @@ namespace ProcessWire;
 foreach ([
     'eckdaten_label'  => ['Bezeichnung', 'z. B. „Wann“'],
     'eckdaten_wert'   => ['Wert', 'z. B. „24. April 2027“'],
-    'eckdaten_zusatz' => ['Zusatz', 'Kleiner darunter, z. B. „Samstag, Beginn 19 Uhr“. Links mit Hanna-Code oder Editor sind hier nicht vorgesehen.'],
+    'eckdaten_zusatz' => ['Zusatz', 'Kleiner darunter, z. B. „Samstag, Beginn 19 Uhr“. [[preis]] setzt den Eintrittspreis aus den Einstellungen ein.'],
 ] as $name => [$label, $notes]) {
     $rm->createField($name, textFeldtyp('FieldtypeText'), [
         'label'          => $label,
         'tags'           => 'Inhalt',
         'icon'           => 'font',
-        'textformatters' => ['TextformatterEntities'],
+        // Hanna-Codes erlaubt, z. B. [[preis]] für den Eintritt
+        'textformatters' => ['TextformatterEntities', 'TextformatterHannaCode'],
         'notes'          => $notes,
     ]);
 }
