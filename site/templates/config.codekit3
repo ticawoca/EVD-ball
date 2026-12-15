@@ -3184,22 +3184,6 @@
       "oO" : 0,
       "oS" : 1
     },
-    "\/module\/inhalt\/formular\/formulare\/contact.json" : {
-      "ft" : 524288,
-      "oA" : 1,
-      "oAP" : "\/module\/inhalt\/formular\/formulare\/contact-min.json",
-      "oF" : 0,
-      "oO" : 0,
-      "oS" : 1
-    },
-    "\/module\/inhalt\/formular\/formulare\/testformular.json" : {
-      "ft" : 524288,
-      "oA" : 1,
-      "oAP" : "\/module\/inhalt\/formular\/formulare\/testformular-min.json",
-      "oF" : 0,
-      "oO" : 0,
-      "oS" : 1
-    },
     "\/module\/inhalt\/formular\/konfiguration.php" : {
       "cB" : 0,
       "ft" : 8192,
