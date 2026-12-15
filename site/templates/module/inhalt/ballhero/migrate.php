@@ -35,7 +35,9 @@ $rm->createField('ballhero_titel', textFeldtyp('FieldtypeText'), array_merge($ei
 ]));
 $rm->createField('ballhero_untertitel', textFeldtyp('FieldtypeText'), $einzeilig('Untertitel'));
 $rm->createField('ballhero_danach', textFeldtyp('FieldtypeText'), $einzeilig('Untertitel nach dem Ball', 'Erscheint statt des Untertitels und ohne Datum und Buttons, wenn unter Einstellungen > Ball „Nach dem Ball“ gewählt ist.'));
-$rm->createField('ballhero_datum', textFeldtyp('FieldtypeText'), $einzeilig('Datum', 'Erste Zeile unter dem Titel, hervorgehoben.'));
+$rm->createField('ballhero_datum', textFeldtyp('FieldtypeText'), array_merge($einzeilig('Datum', 'Erste Zeile unter dem Titel, hervorgehoben. Hanna-Codes erlaubt, z. B. [[einlass]] und [[beginn]].'), [
+    'textformatters' => ['TextformatterEntities', 'TextformatterHannaCode'],
+]));
 $rm->createField('ballhero_ort', textFeldtyp('FieldtypeText'), $einzeilig('Ort'));
 $rm->createField('ballhero_label', textFeldtyp('FieldtypeText'), $einzeilig('Zweiter Button: Beschriftung', 'Leer: kein zweiter Button.'));
 $rm->createField('ballhero_anker', textFeldtyp('FieldtypeText'), $einzeilig('Zweiter Button: Ziel', 'Sprungmarke eines Abschnitts mit #, z. B. #der-abend.'));

@@ -30,7 +30,8 @@ function ballMail(array $eintrag, string $art): bool
     $anrede  = 'Liebe Gäste,';
     if (!empty($eintrag['vorname'])) $anrede = 'Hallo ' . $e($eintrag['vorname'] . ' ' . ($eintrag['nachname'] ?? '')) . ',';
     $hinweis = trim((string) ballEinstellung('ball_gaesteliste'));
-    $termin  = $e(ballKonfig('termin')) . '<br>' . $e(ballKonfig('ort'));
+    $zeiten  = ballZeiten();
+    $termin  = $e(ballKonfig('termin')) . ($zeiten !== '' ? '<br>' . $e($zeiten) : '') . '<br>' . $e(ballKonfig('ort'));
     $gruss   = '<p>Wir freuen uns auf einen festlichen Abend mit Ihnen!<br>Ihr Evang.-Luth. Dekanat Freising</p>';
 
     $tabelle = function (array $zeilen) use ($e) {

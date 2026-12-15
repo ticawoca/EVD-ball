@@ -14,7 +14,7 @@ namespace ProcessWire;
 foreach ([
     'eckdaten_label'  => ['Bezeichnung', 'z. B. „Wann“'],
     'eckdaten_wert'   => ['Wert', 'z. B. „24. April 2027“'],
-    'eckdaten_zusatz' => ['Zusatz', 'Kleiner darunter, z. B. „Samstag, Beginn 19 Uhr“. [[preis]] setzt den Eintrittspreis aus den Einstellungen ein.'],
+    'eckdaten_zusatz' => ['Zusatz', 'Kleiner darunter, z. B. „Samstag, Beginn [[beginn]]“. Hanna-Codes aus den Einstellungen: [[preis]], [[einlass]], [[beginn]].'],
 ] as $name => [$label, $notes]) {
     $rm->createField($name, textFeldtyp('FieldtypeText'), [
         'label'          => $label,

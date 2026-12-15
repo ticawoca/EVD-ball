@@ -31,8 +31,9 @@ return [
     // verschickt werden dürfen (WireMailSmtp), sonst landet sie im Spam.
     'absender' => 'noreply@freising-evangelisch.de',
 
-    // Datum und Ort für die E-Mails
-    'termin' => 'Samstag, 24. April 2027, ab 19 Uhr',
+    // Datum und Ort für die E-Mails. Einlass und Beginn stehen in den
+    // Einstellungen (Reiter Ball) und kommen automatisch dazu.
+    'termin' => 'Samstag, 24. April 2027',
     'ort'    => 'Gasthaus Stulberger, Erdinger Straße 6, 85447 Fraunberg',
 
     /**

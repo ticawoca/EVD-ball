@@ -34,14 +34,14 @@ return [
             'ballhero_titel'      => 'Dekanatsball',
             'ballhero_untertitel' => 'Ein Galaabend für uns alle.',
             'ballhero_danach'     => 'Danke für einen wunderbaren Abend!',
-            'ballhero_datum'      => 'Samstag, 24. April 2027, ab 19 Uhr',
+            'ballhero_datum'      => 'Samstag, 24. April 2027, Einlass [[einlass]], Beginn [[beginn]]',
             'ballhero_ort'        => 'Gasthaus Stulberger in Fraunberg',
             'ballhero_label'      => 'Mehr zum Abend',
             'ballhero_anker'      => '#der-abend',
         ]],
 
         ['typ' => 'matrix_eckdaten', 'felder' => ['eckdaten' => [
-            ['eckdaten_label' => 'Wann',     'eckdaten_wert' => '24. April 2027',      'eckdaten_zusatz' => 'Samstag, Beginn 19 Uhr'],
+            ['eckdaten_label' => 'Wann',     'eckdaten_wert' => '24. April 2027',      'eckdaten_zusatz' => 'Samstag, Einlass [[einlass]], Beginn [[beginn]]'],
             ['eckdaten_label' => 'Wo',       'eckdaten_wert' => 'Gasthaus Stulberger', 'eckdaten_zusatz' => 'Fraunberg, Landkreis Erding'],
             ['eckdaten_label' => 'Musik',    'eckdaten_wert' => 'Cagey Strings',       'eckdaten_zusatz' => 'Live: Tanzmusik, Rock’n’Roll und Partyhits'],
             ['eckdaten_label' => 'Eintritt', 'eckdaten_wert' => '[[preis]] pro Person',     'eckdaten_zusatz' => 'Speisen und Getränke à la carte'],

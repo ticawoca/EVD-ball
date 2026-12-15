@@ -143,6 +143,17 @@ function ballEuro(int $betrag): string
     return number_format($betrag, 0, ',', '.') . ' €';
 }
 
+/** „Einlass 18.30 Uhr, Beginn 19.30 Uhr“ aus den Einstellungen; Leeres fällt weg */
+function ballZeiten(): string
+{
+    $teile = [];
+    $einlass = trim((string) ballEinstellung('ball_einlass'));
+    $beginn  = trim((string) ballEinstellung('ball_beginn'));
+    if ($einlass !== '') $teile[] = "Einlass $einlass";
+    if ($beginn !== '')  $teile[] = "Beginn $beginn";
+    return implode(', ', $teile);
+}
+
 /** Alle Gäste einer Anmeldung: Anmeldende Person, dann die Begleitung */
 function ballGaeste(array $eintrag): array
 {

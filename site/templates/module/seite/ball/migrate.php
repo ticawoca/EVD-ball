@@ -107,8 +107,26 @@ $rm->createField('ball_gaesteliste', textFeldtyp('FieldtypeTextarea'), [
     'notes'        => 'Steht in beiden E-Mails. Leer lassen, wenn es doch Karten gibt.',
 ]);
 
+$rm->createField('ball_einlass', textFeldtyp('FieldtypeText'), [
+    'label'       => 'Einlass',
+    'icon'        => 'clock-o',
+    'tags'        => 'Ball',
+    'columnWidth' => 50,
+    'placeholder' => '18.30 Uhr',
+    'notes'       => 'Mit „Uhr“, z. B. 18.30 Uhr. In Texten mit dem Hanna-Code [[einlass]] einsetzen.',
+]);
+
+$rm->createField('ball_beginn', textFeldtyp('FieldtypeText'), [
+    'label'       => 'Beginn',
+    'icon'        => 'clock-o',
+    'tags'        => 'Ball',
+    'columnWidth' => 50,
+    'placeholder' => '19.30 Uhr',
+    'notes'       => 'Mit „Uhr“, z. B. 19.30 Uhr. In Texten mit dem Hanna-Code [[beginn]] einsetzen. Beide Zeiten stehen auch in den E-Mails.',
+]);
+
 $rm->addFieldsToTemplate([
-    'ball_tab', 'ball_modus', 'ball_preis', 'ball_plaetze', 'ball_knapp', 'ball_schluss',
+    'ball_tab', 'ball_modus', 'ball_preis', 'ball_einlass', 'ball_beginn', 'ball_plaetze', 'ball_knapp', 'ball_schluss',
     'ball_empfaenger', 'ball_iban', 'ball_antwort', 'ball_gaesteliste', 'ball_tab_END',
 ], 'settings');
 
@@ -228,6 +246,8 @@ if ($forms && $forms->isForm('anmeldung') && $startseite->id && (int) $startseit
  * ------------------------------------------------------------------ */
 
 hannaSetzen('preis', 'echo function_exists("ballEuro") ? ballEuro(ballPreis()) : "";');
+hannaSetzen('einlass', 'echo function_exists("ballEinstellung") ? wire("sanitizer")->entities(trim((string) ballEinstellung("ball_einlass"))) : "";');
+hannaSetzen('beginn', 'echo function_exists("ballEinstellung") ? wire("sanitizer")->entities(trim((string) ballEinstellung("ball_beginn"))) : "";');
 foreach (['eckdaten_wert', 'eckdaten_zusatz', 'schritt_text'] as $feldName) {
     $feld = wire()->fields->get($feldName);
     if ($feld && !in_array('TextformatterHannaCode', (array) $feld->textformatters, true)) {
@@ -329,6 +349,51 @@ if ($forms && $forms->isForm('anmeldung') && (int) $startseite->meta('ball-formu
 }
 
 /* ---------------------------------------------------------------------
+ * Einlass und Beginn aus den Einstellungen (Stand 15.12.2026)
+ *
+ * „ab 19 Uhr“ im Ballhero und „Beginn 19 Uhr“ in den Eckdaten werden zu
+ * „Einlass [[einlass]], Beginn [[beginn]]“. Einmal (meta "ball-texte" 6),
+ * auch online, nur diese beiden Wendungen.
+ * ------------------------------------------------------------------ */
+
+if (!function_exists('ProcessWire\\ballTextErsetzen')) {
+    /** Ersetzt per Muster in allen Textfeldern einer Seite samt Repeatern und Sprachen */
+    function ballTextErsetzen(Page $seite, string $muster, string $ersatz): int
+    {
+        $anzahl = 0;
+        $seite->of(false);
+        foreach ($seite->template->fieldgroup as $feld) {
+            $wert = $seite->getUnformatted($feld->name);
+            if ($wert instanceof PageArray) {
+                foreach ($wert as $kind) $anzahl += ballTextErsetzen($kind, $muster, $ersatz);
+            } elseif ($wert instanceof LanguagesPageFieldValue) {
+                $treffer = false;
+                foreach (wire()->languages as $sprache) {
+                    $text = (string) $wert->getLanguageValue($sprache);
+                    if (!preg_match($muster, $text)) continue;
+                    $wert->setLanguageValue($sprache, preg_replace($muster, $ersatz, $text));
+                    $treffer = true;
+                }
+                if ($treffer) { $seite->trackChange($feld->name); $anzahl++; }
+            } elseif (is_string($wert) && preg_match($muster, $wert)) {
+                $seite->set($feld->name, preg_replace($muster, $ersatz, $wert));
+                $anzahl++;
+            }
+        }
+        if ($anzahl) $seite->save();
+        return $anzahl;
+    }
+}
+
+if ($startseite->id && (int) $startseite->meta('ball-texte') < 6) {
+    $anzahl = ballTextErsetzen($startseite, '/,?\\s*ab 19(\\.00)? Uhr/u', ', Einlass [[einlass]], Beginn [[beginn]]');
+    $anzahl += ballTextErsetzen($startseite, '/Beginn 19(\\.00)? Uhr/u', 'Einlass [[einlass]], Beginn [[beginn]]');
+    $startseite->meta('ball-texte', 6);
+    $rm->log("Ball: Einlass/Beginn in $anzahl Text(en) als Hanna-Code eingesetzt");
+}
+
+
+/* ---------------------------------------------------------------------
  * Gespeicherte 0 bei „Warteliste“ leeren: Das Backend zeigte sie als
  * angehakt. Einmal (meta "ball-eintraege" 1).
  * ------------------------------------------------------------------ */
@@ -396,6 +461,8 @@ $ballEinstellungen = wire()->pages->get('template=settings, include=all');
 if ($ballEinstellungen->id && $ballEinstellungen->hasField('ball_preis')) {
     $start = [
         'ball_preis'       => 45,
+        'ball_einlass'     => '18.30 Uhr',
+        'ball_beginn'      => '19.30 Uhr',
         'ball_knapp'       => 20,
         'ball_empfaenger'  => 'Dekanat Freising',
         'ball_antwort'     => 'dekanat.freising@elkb.de',
