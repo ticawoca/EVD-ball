@@ -167,7 +167,13 @@ $wire->addHookAfter('FormBuilderProcessor::updateEntryReady', function (HookEven
     if (!$alt) return;
 
     if (!empty($alt['warteliste']) && empty($neu['warteliste'])) ballMail($neu, 'nachgerueckt');
-    if (empty($alt['bezahlt']) && !empty($neu['bezahlt']) && empty($neu['warteliste'])) ballMail($neu, 'bezahlt');
+    if (empty($alt['bezahlt']) && !empty($neu['bezahlt']) && empty($neu['warteliste'])) {
+        // Danach eine Rückmeldung an „E-Mail an“ des Formulars: verschickt oder nicht
+        $verschickt = ballMail($neu, 'bezahlt');
+        $an = (string) $p->emailTo;
+        if ($an === '' && ($form = $event->wire('forms')->load($ball_formular))) $an = (string) $form->emailTo;
+        ballAdminMail($neu, 'bezahlt', $verschickt, $an);
+    }
 });
 
 

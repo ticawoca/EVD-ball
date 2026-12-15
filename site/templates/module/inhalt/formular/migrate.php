@@ -35,7 +35,7 @@ $rm->createField('formular_id', 'FieldtypeInteger', [
 
 
 /* ---------------------------------------------------------------------
- * Die Formulare "contact" und "testformular"
+ * Die Formulare (im Ball-Projekt nur noch "anmeldung")
  *
  * testformular hat jeden Feldtyp einmal, fürs Styling auf der Testseite;
  * es speichert nur, schickt keine Mails. Im Projekt löschen oder lassen.

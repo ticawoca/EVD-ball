@@ -148,6 +148,25 @@ hannaSetzen('beginn', 'echo function_exists("ballEinstellung") ? wire("sanitizer
 
 
 /* ---------------------------------------------------------------------
+ * Nur das Formular "anmeldung": die Kit-Formulare "contact" und
+ * "testformular" entfernen. Ihre Vorlagen (formular/formulare/*.json) sind
+ * gelöscht, sonst legte die Migration sie jedes Mal neu an.
+ * ------------------------------------------------------------------ */
+
+$ballForms = wire()->modules->isInstalled('FormBuilder') ? wire()->modules->get('FormBuilder') : null;
+if ($ballForms) {
+    foreach (['contact', 'testformular'] as $name) {
+        if (!$ballForms->isForm($name)) continue;
+        $form = $ballForms->load($name);
+        if ($form && $form->id) {
+            $ballForms->delete($form);
+            $rm->log("Ball: Formular $name entfernt");
+        }
+    }
+}
+
+
+/* ---------------------------------------------------------------------
  * Startwerte auf der Einstellungsseite
  *
  * defaultValue greift bei Textfeldern nicht, und eine schon vorhandene

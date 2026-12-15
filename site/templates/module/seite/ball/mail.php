@@ -10,6 +10,10 @@
  *
  * Die Mail an das Organisationsteam verschickt FormBuilder selbst
  * (Formular "anmeldung" > Aktionen). Dessen Autoresponder ist aus.
+ *
+ * ballAdminMail(): kurze Rückmeldung an dieselben Empfänger (Formular >
+ * Aktionen > E-Mail an), ob eine Mail an den Gast rausgegangen ist —
+ * derzeit nach „bezahlt“.
  */
 
 use function ProcessWire\wire;
@@ -117,6 +121,55 @@ function ballMail(array $eintrag, string $art): bool
 
     $ok = (bool) $mail->send();
     wire('log')->save('ball', ($ok ? 'Mail ' : 'Mail FEHLGESCHLAGEN ') . "$art an $email (Eintrag " . ($eintrag['id'] ?? '?') . ')');
+    return $ok;
+}
+
+/**
+ * Rückmeldung ans Team: Mail an den Gast verschickt oder nicht
+ *
+ * $empfaenger: Inhalt von „E-Mail an“ aus dem Formular; mehrere Adressen
+ * (Zeilen, Kommas) sind erlaubt. Alle gültigen Adressen darin bekommen die
+ * Rückmeldung, auch solche hinter einer Bedingung.
+ */
+function ballAdminMail(array $eintrag, string $art, bool $verschickt, string $empfaenger): bool
+{
+    $s = wire('sanitizer');
+    $an = [];
+    foreach (preg_split('/[\s,;]+/', $empfaenger) ?: [] as $teil) {
+        $adresse = $s->email($teil);
+        if ($adresse) $an[] = $adresse;
+    }
+    $an = array_unique($an);
+    if (!$an) return false;
+
+    $name    = trim(($eintrag['vorname'] ?? '') . ' ' . ($eintrag['nachname'] ?? ''));
+    $email   = (string) ($eintrag['email'] ?? '');
+    $karten  = ballKarten($eintrag);
+    $was     = ['bezahlt' => 'Zahlungsbestätigung', 'nachgerueckt' => 'Nachrück-Mail mit Zahlungsdaten'][$art] ?? $art;
+
+    $betreff = $verschickt
+        ? "$was an $name verschickt"
+        : "Nicht verschickt: $was an $name";
+    $text = ($verschickt
+            ? "Die $was ist an $name ($email) rausgegangen."
+            : "Die $was an $name ($email) konnte NICHT verschickt werden. Bitte die Person direkt benachrichtigen; Grund im Backend unter Setup > Logs > ball bzw. wiremailsmtp_errors.")
+        . "\n\n"
+        . "Eintrag: " . ($eintrag['id'] ?? '?') . "\n"
+        . "Karten: $karten (" . ballEuro($karten * ballPreis()) . ")\n"
+        . "Gäste: " . implode(', ', ballGaeste($eintrag)) . "\n"
+        . "Zeitpunkt: " . date('d.m.Y, H:i') . " Uhr\n";
+
+    $ok = true;
+    foreach ($an as $adresse) {
+        $mail = wireMail();
+        $mail->to($adresse)
+            ->from((string) ballKonfig('absender'))
+            ->fromName('Dekanatsball')
+            ->subject($betreff)
+            ->body($text);
+        $ok = (bool) $mail->send() && $ok;
+    }
+    wire('log')->save('ball', ($ok ? 'Rückmeldung ' : 'Rückmeldung FEHLGESCHLAGEN ') . "$art an " . implode(', ', $an) . ' (Eintrag ' . ($eintrag['id'] ?? '?') . ')');
     return $ok;
 }
 
