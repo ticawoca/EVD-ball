@@ -36,7 +36,7 @@ function ballMail(array $eintrag, string $art): bool
     $hinweis = trim((string) ballEinstellung('ball_gaesteliste'));
     $zeiten  = ballZeiten();
     $termin  = $e(ballKonfig('termin')) . ($zeiten !== '' ? '<br>' . $e($zeiten) : '') . '<br>' . $e(ballKonfig('ort'));
-    $gruss   = '<p>Wir freuen uns auf einen festlichen Abend mit Ihnen!<br>Ihr Evang.-Luth. Dekanat Freising</p>';
+    $gruss   = '<p>Wir freuen uns auf einen festlichen Abend mit Ihnen!<br>Ihr Ball-Team vom Dekanat Freising</p>';
 
     $tabelle = function (array $zeilen) use ($e) {
         $html = '<table cellpadding="6" cellspacing="0" style="border-collapse:collapse;margin:8px 0 16px">';
@@ -60,10 +60,9 @@ function ballMail(array $eintrag, string $art): bool
     };
 
     $angaben = $tabelle([
-        'Gäste'           => $gaeste,
-        'Karten'          => $karten . ' × ' . ballEuro(ballPreis()) . ' = <strong>' . $betrag . '</strong>',
-        'Kirchengemeinde' => $e($eintrag['gemeinde'] ?? ''),
-        'Bemerkung'       => nl2br($e($eintrag['bemerkung'] ?? '')),
+        'Gäste'     => $gaeste,
+        'Karten'    => $karten . ' × ' . ballEuro(ballPreis()) . ' = <strong>' . $betrag . '</strong>',
+        'Bemerkung' => nl2br($e($eintrag['bemerkung'] ?? '')),
     ]);
 
     switch ($art) {
@@ -88,7 +87,7 @@ function ballMail(array $eintrag, string $art): bool
             $inhalt  = "<p>$anrede</p><p>vielen Dank für Ihr Interesse am Dekanatsball! Leider sind im Moment alle Plätze vergeben. Wir haben Sie mit $karten " . ($karten === 1 ? 'Karte' : 'Karten') . ' auf die Warteliste gesetzt.</p>'
                 . $angaben
                 . '<p>Wird ein Platz frei, melden wir uns bei Ihnen mit den Zahlungsdaten. <strong>Bitte überweisen Sie bis dahin noch nichts.</strong></p>'
-                . '<p>Herzliche Grüße<br>Ihr Evang.-Luth. Dekanat Freising</p>';
+                . '<p>Herzliche Grüße<br>Ihr Ball-Team vom Dekanat Freising</p>';
             break;
 
         case 'bezahlt':
@@ -97,7 +96,7 @@ function ballMail(array $eintrag, string $art): bool
                 . "<p><strong>$gaeste</strong></p>"
                 . ($hinweis !== '' ? '<p>' . $e($hinweis) . '</p>' : '')
                 . "<p>$termin<br>Wir bitten um festliche Abendgarderobe.</p>"
-                . '<p>Bis zum Ball!<br>Ihr Evang.-Luth. Dekanat Freising</p>';
+                . '<p>Bis zum Ball!<br>Ihr Ball-Team vom Dekanat Freising</p>';
             break;
 
         default:

@@ -37,7 +37,6 @@
         "nachname",
         "email",
         "anzahl",
-        "gemeinde",
         "warteliste",
         "bezahlt"
     ],
@@ -103,13 +102,6 @@
                     "columnWidth": 50,
                     "maxlength": 2048,
                     "placeholder": "Telefon"
-                },
-                "gemeinde": {
-                    "type": "Select",
-                    "label": "Kirchengemeinde",
-                    "required": false,
-                    "columnWidth": 100,
-                    "options": "=Bitte wählen\nAu\nEching\nErding\nFreising\nMarkt Schwaben\nMoosburg\nNeufahrn – Hallbergmoos\nOberallershausen\nPoing\nTaufkirchen – Dorfen\nAndere Gemeinde\nKeine Angabe"
                 }
             }
         },

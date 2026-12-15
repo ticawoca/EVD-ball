@@ -167,6 +167,25 @@ if ($ballForms) {
 
 
 /* ---------------------------------------------------------------------
+ * Feld „Kirchengemeinde“ aus dem Formular entfernen (Stand 15.12.2026).
+ * Vorhandene Einträge behalten ihren Wert. Einmal (meta "ball-formular" 6).
+ * ------------------------------------------------------------------ */
+
+$startseite = wire()->pages->get(1);
+if ($ballForms && $ballForms->isForm('anmeldung') && (int) $startseite->meta('ball-formular') < 6) {
+    $form = $ballForms->load('anmeldung');
+    $feld = $form->getFieldByName('gemeinde');
+    if ($feld && $feld->parent) {
+        $feld->parent->remove($feld);
+        $form->listFields = array_values(array_diff((array) $form->listFields, ['gemeinde']));
+        $form->save();
+        $rm->log('Ball: Feld Kirchengemeinde aus dem Formular entfernt');
+    }
+    $startseite->meta('ball-formular', 6);
+}
+
+
+/* ---------------------------------------------------------------------
  * Startwerte auf der Einstellungsseite
  *
  * defaultValue greift bei Textfeldern nicht, und eine schon vorhandene
