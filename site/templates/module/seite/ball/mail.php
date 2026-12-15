@@ -103,10 +103,17 @@ function ballMail(array $eintrag, string $art): bool
             return false;
     }
 
+    // Fußzeile in jeder Mail: Link zur Website mit allen Details
+    $website = wire('pages')->get(1)->httpUrl;
+    $adresse = rtrim(preg_replace('#^https?://#', '', $website), '/');
+    $fuss    = '<p style="margin:24px 0 0;padding-top:16px;border-top:1px solid #EDE7F4;font-size:14px;color:#6E5A86">'
+        . 'Alle Details zum Abend – Ablauf, Anfahrt und häufige Fragen – finden Sie auf '
+        . '<a href="' . $e($website) . '" style="color:#5C2483">' . $e($adresse) . '</a>.</p>';
+
     $html = '<!DOCTYPE html><html lang="de"><body style="margin:0;padding:24px;background:#EDE7F4">'
         . '<div style="max-width:620px;margin:0 auto;background:#fff;border-radius:12px;padding:28px;font:16px/1.55 -apple-system,\'Segoe UI\',Helvetica,Arial,sans-serif;color:#24123A">'
         . '<p style="font-size:28px;color:#5C2483;margin:0 0 16px;font-family:\'Brush Script MT\',cursive">Dekanatsball</p>'
-        . $inhalt . '</div></body></html>';
+        . $inhalt . $fuss . '</div></body></html>';
 
     $mail = wireMail();
     $mail->to($email)
@@ -114,7 +121,8 @@ function ballMail(array $eintrag, string $art): bool
         ->fromName('Dekanatsball')
         ->subject($betreff)
         ->bodyHTML($html)
-        ->body(trim(html_entity_decode(strip_tags(str_replace(['<br>', '</p>', '</tr>'], ["\n", "\n\n", "\n"], $inhalt)), ENT_QUOTES, 'UTF-8')));
+        ->body(trim(html_entity_decode(strip_tags(str_replace(['<br>', '</p>', '</tr>'], ["\n", "\n\n", "\n"], $inhalt)), ENT_QUOTES, 'UTF-8'))
+            . "\n\nAlle Details zum Abend – Ablauf, Anfahrt und häufige Fragen: $website");
     $antwort = (string) ballEinstellung('ball_antwort');
     if ($antwort !== '') $mail->header('Reply-To', $antwort);
 
