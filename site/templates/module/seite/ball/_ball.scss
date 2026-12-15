@@ -13,10 +13,10 @@ header {
 
   .logo-line { padding-block: 0; }
   .logo-line .logo { padding-block: 12px; }
-  // Logo nach Vorlage ELKB (Evangelisches / Dekanat Freising), 41–52 px hoch
-  .logo-line .logo img { width: clamp(110px, 13vw, 140px); }
+  // Logo nach Vorlage ELKB (Evangelisches / Dekanat Freising), 52–64 px hoch
+  .logo-line .logo img { width: clamp(140px, 15vw, 172px); }
 }
-footer .col-logo img { width: clamp(110px, 13vw, 140px); }
+footer .col-logo img { width: clamp(140px, 15vw, 172px); }
 .ball-kopfbutton { justify-self: end; }
 @include breakpoints.bis(480) {
   .ball-kopfbutton { padding: 10px 16px !important; }
