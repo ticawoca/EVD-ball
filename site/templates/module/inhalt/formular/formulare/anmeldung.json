@@ -28,7 +28,7 @@
     ],
     "emailTo": "bettina.castell-ruedenhausen@elkb.de",
     "emailFrom": "email",
-    "emailFrom2": "",
+    "emailFrom2": "noreply@freising-evangelisch.de",
     "responderTo": "",
     "responderFrom": "",
     "responderBody": "",
@@ -137,7 +137,8 @@
                     "showIf": "anzahl>=2",
                     "requiredIf": "anzahl>=2",
                     "notes": "Kommt auf die Gästeliste.",
-                    "placeholder": "Vor- und Nachname der 2. Person"
+                    "placeholder": "Vor- und Nachname der 2. Person",
+                    "requiredAttr": 0
                 },
                 "person_3": {
                     "type": "Text",
@@ -148,7 +149,8 @@
                     "showIf": "anzahl>=3",
                     "requiredIf": "anzahl>=3",
                     "notes": "Kommt auf die Gästeliste.",
-                    "placeholder": "Vor- und Nachname der 3. Person"
+                    "placeholder": "Vor- und Nachname der 3. Person",
+                    "requiredAttr": 0
                 },
                 "person_4": {
                     "type": "Text",
@@ -159,7 +161,8 @@
                     "showIf": "anzahl>=4",
                     "requiredIf": "anzahl>=4",
                     "notes": "Kommt auf die Gästeliste.",
-                    "placeholder": "Vor- und Nachname der 4. Person"
+                    "placeholder": "Vor- und Nachname der 4. Person",
+                    "requiredAttr": 0
                 },
                 "person_5": {
                     "type": "Text",
@@ -170,7 +173,8 @@
                     "showIf": "anzahl>=5",
                     "requiredIf": "anzahl>=5",
                     "notes": "Kommt auf die Gästeliste.",
-                    "placeholder": "Vor- und Nachname der 5. Person"
+                    "placeholder": "Vor- und Nachname der 5. Person",
+                    "requiredAttr": 0
                 },
                 "person_6": {
                     "type": "Text",
@@ -181,7 +185,8 @@
                     "showIf": "anzahl>=6",
                     "requiredIf": "anzahl>=6",
                     "notes": "Kommt auf die Gästeliste.",
-                    "placeholder": "Vor- und Nachname der 6. Person"
+                    "placeholder": "Vor- und Nachname der 6. Person",
+                    "requiredAttr": 0
                 },
                 "person_7": {
                     "type": "Text",
@@ -192,7 +197,8 @@
                     "showIf": "anzahl>=7",
                     "requiredIf": "anzahl>=7",
                     "notes": "Kommt auf die Gästeliste.",
-                    "placeholder": "Vor- und Nachname der 7. Person"
+                    "placeholder": "Vor- und Nachname der 7. Person",
+                    "requiredAttr": 0
                 },
                 "person_8": {
                     "type": "Text",
@@ -203,7 +209,8 @@
                     "showIf": "anzahl>=8",
                     "requiredIf": "anzahl>=8",
                     "notes": "Kommt auf die Gästeliste.",
-                    "placeholder": "Vor- und Nachname der 8. Person"
+                    "placeholder": "Vor- und Nachname der 8. Person",
+                    "requiredAttr": 0
                 }
             }
         },
@@ -254,5 +261,6 @@
                 }
             }
         }
-    }
+    },
+    "emailFromName": "Dekanatsball Freising"
 }
