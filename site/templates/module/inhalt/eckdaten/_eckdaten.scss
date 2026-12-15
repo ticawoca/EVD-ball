@@ -17,14 +17,15 @@
   dd { margin: 0; font-weight: 600; font-size: 23px; line-height: 1.25; color: var(--color-white); }
   dd span { display: block; font-weight: 400; font-size: 17px; line-height: 1.4; color: var(--color-hauch); margin-top: 4px; }
 
-  // Unter 950 px zwei Spalten, ohne Goldlinien
-  @include breakpoints.bis(950) {
+  // Vier Spalten nur, wenn „Samstag, 24. April 2027“ in eine Zeile passt
+  // (Inhalt erreicht erst dann seine volle Breite). Darunter zwei Spalten
+  // ohne Goldlinien, schmal untereinander.
+  @include breakpoints.bis(1200) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     row-gap: 28px;
     > div { border-left: 0; padding-left: 0; }
   }
-  // Sehr schmal: untereinander
-  @include breakpoints.bis(440) {
+  @include breakpoints.bis(640) {
     grid-template-columns: minmax(0, 1fr);
     > div { border-left: 0; padding-left: 0; }
   }
