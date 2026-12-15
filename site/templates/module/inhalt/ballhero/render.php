@@ -72,7 +72,7 @@ $sterne = [[408, 34, 1.3], [420, 104, .75], [28, 292, 1.2], [58, 344, .75], [6, 
         <?php if (!$danach) { ?>
             <?php if ($path->ballhero_datum || $path->ballhero_ort) { ?>
                 <p class="ballhero-termin">
-                    <?php if ($path->ballhero_datum) { ?><strong><?php echo $path->ballhero_datum; ?></strong><br><?php } ?>
+                    <?php if ($path->ballhero_datum) { ?><strong><?php echo preg_replace(['/(\d{1,2}\.) (\p{L}+) (\d{4})/u', '/(\d) (Uhr)/u', '/(Einlass|Beginn|ab) (\d)/u'], ['$1&nbsp;$2&nbsp;$3', '$1&nbsp;$2', '$1&nbsp;$2'], (string) $path->ballhero_datum); ?></strong><br><?php } ?>
                     <?php echo $path->ballhero_ort; ?>
                 </p>
             <?php } ?>

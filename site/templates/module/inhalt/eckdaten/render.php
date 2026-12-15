@@ -10,10 +10,10 @@ if (!$path->eckdaten->count()) return;
 
 $modul_section_klassen = 'bg-1 ball-wellen';
 
-// Zusammenhalten, was nicht umbrechen soll: „24. April 2027“, „18.30 Uhr“, „45 €“
+// Zusammenhalten, was nicht umbrechen soll: „24. April 2027“, „Beginn 19.30 Uhr“, „45 €“
 $zusammen = fn(string $t) => preg_replace(
-    ['/(\d{1,2}\.) (\p{L}+) (\d{4})/u', '/(\d) (Uhr|€|&euro;)/u'],
-    ['$1&nbsp;$2&nbsp;$3', '$1&nbsp;$2'],
+    ['/(\d{1,2}\.) (\p{L}+) (\d{4})/u', '/(\d) (Uhr|€|&euro;)/u', '/(Einlass|Beginn|ab) (\d)/u'],
+    ['$1&nbsp;$2&nbsp;$3', '$1&nbsp;$2', '$1&nbsp;$2'],
     $t
 );
 ?>
