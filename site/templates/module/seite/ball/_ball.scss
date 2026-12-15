@@ -98,6 +98,18 @@ $-welle-hoehe: clamp(36px, 5vw, 72px);
   // Honeypot: für Menschen unsichtbar, für Bots ein Feld wie jedes andere
   .Inputfield_website { display: none !important; }
 
+  // Einheitlich: Das Kit setzt Felder auf Schnitt 300 (gibt es von Figtree
+  // hier nicht) und Beschriftungen in neutralem Grau (#00000099). Hier
+  // Figtree 400 und das Violettgrau der Palette; Beschriftungen über den
+  // Dropdowns so groß wie die im Feld (16 px), das Einverständnis ebenso.
+  :is(input[type=text], input[type=email], input[type=tel], textarea, select) {
+    font-weight: 400;
+    border-color: var(--color-grey);
+  }
+  .InputfieldHeader, .notes, .description { color: var(--color-grey); }
+  .InputfieldSelect > label.InputfieldHeader { font-size: 16px; margin-bottom: 6px; }
+  .InputfieldCheckbox .InputfieldContent > label { font-size: 16px; }
+
   [id^=wrap_Inputfield_person_][hidden] { display: none !important; }
 
   // Einverständnis: Häkchen und mehrzeiliger Text nebeneinander, rechts
