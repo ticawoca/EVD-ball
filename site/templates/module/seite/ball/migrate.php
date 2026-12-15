@@ -393,6 +393,22 @@ if ($startseite->id && (int) $startseite->meta('ball-texte') < 6) {
 }
 
 
+// Eckdaten „Wann“: Wochentag zum Datum in die obere Zeile. Einmal (meta "ball-texte" 7)
+if ($startseite->id && $startseite->hasField('matrix') && (int) $startseite->meta('ball-texte') < 7) {
+    $anzahl = 0;
+    foreach ($startseite->getUnformatted('matrix') ?: [] as $element) {
+        if (!$element->hasField('eckdaten')) continue;
+        foreach ($element->getUnformatted('eckdaten') ?: [] as $zeile) {
+            if (!preg_match('/^Samstag,\\s*/u', (string) $zeile->getUnformatted('eckdaten_zusatz'))) continue;
+            $anzahl += ballTextErsetzen($zeile, '/^Samstag,\\s*(Einlass)/u', '$1');
+            $anzahl += ballTextErsetzen($zeile, '/^(\\d{1,2}\\. April 2027)$/u', 'Samstag, $1');
+        }
+    }
+    $startseite->meta('ball-texte', 7);
+    $rm->log("Ball: Wochentag in den Eckdaten nach oben ($anzahl)");
+}
+
+
 /* ---------------------------------------------------------------------
  * Gespeicherte 0 bei „Warteliste“ leeren: Das Backend zeigte sie als
  * angehakt. Einmal (meta "ball-eintraege" 1).

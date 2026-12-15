@@ -41,7 +41,7 @@ return [
         ]],
 
         ['typ' => 'matrix_eckdaten', 'felder' => ['eckdaten' => [
-            ['eckdaten_label' => 'Wann',     'eckdaten_wert' => '24. April 2027',      'eckdaten_zusatz' => 'Samstag, Einlass [[einlass]], Beginn [[beginn]]'],
+            ['eckdaten_label' => 'Wann',     'eckdaten_wert' => 'Samstag, 24. April 2027', 'eckdaten_zusatz' => 'Einlass [[einlass]], Beginn [[beginn]]'],
             ['eckdaten_label' => 'Wo',       'eckdaten_wert' => 'Gasthaus Stulberger', 'eckdaten_zusatz' => 'Fraunberg, Landkreis Erding'],
             ['eckdaten_label' => 'Musik',    'eckdaten_wert' => 'Cagey Strings',       'eckdaten_zusatz' => 'Live: Tanzmusik, Rock’n’Roll und Partyhits'],
             ['eckdaten_label' => 'Eintritt', 'eckdaten_wert' => '[[preis]] pro Person',     'eckdaten_zusatz' => 'Speisen und Getränke à la carte'],
