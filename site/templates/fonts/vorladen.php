@@ -19,6 +19,5 @@ namespace ProcessWire;
 
 return [
     'figtree-latin-400-normal.woff2',
-    'figtree-latin-600-normal.woff2',
     'parisienne-latin-400-normal.woff2',
 ];
