@@ -859,3 +859,21 @@ if (darfAufraeumen()) {
  * und Typen stehen. Siehe dort.
  */
 require $this->wire->config->paths->templates . 'module/_basis/beispiele.php';
+
+/**
+ * Ausgabeformatierung wiederherstellen
+ *
+ * Migrationen schalten Seiten zum Bearbeiten auf of(false). Läuft die
+ * Migration in einem Aufruf der Website (erster Aufruf nach dem Hochladen
+ * geänderter Dateien), rendert dieselbe Anfrage danach mit diesen Seiten
+ * weiter: Bildfelder liefern dann Pageimages statt Pageimage, Texte kommen
+ * unformatiert — Fehler wie "Pageimages::size does not exist". Deshalb im
+ * Frontend den Seiten-Cache leeren und die bekannten Seiten zurückstellen.
+ */
+$istAdmin = strpos((string) wire()->config->requestPath(), (string) wire()->config->urls->admin) === 0;
+if (!$istAdmin) {
+    wire()->pages->uncacheAll();
+    foreach ([wire()->page, wire()->pages->get(1), wire()->pages->get('template=settings, include=all')] as $p) {
+        if ($p && $p->id) $p->of(true);
+    }
+}
