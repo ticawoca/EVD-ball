@@ -13,7 +13,7 @@
  *
  * ballAdminMail(): kurze Rückmeldung an dieselben Empfänger (Formular >
  * Aktionen > E-Mail an), ob eine Mail an den Gast rausgegangen ist —
- * derzeit nach „bezahlt“.
+ * nach „nachgerueckt“ und „bezahlt“.
  */
 
 use function ProcessWire\wire;
@@ -145,7 +145,7 @@ function ballAdminMail(array $eintrag, string $art, bool $verschickt, string $em
     $name    = trim(($eintrag['vorname'] ?? '') . ' ' . ($eintrag['nachname'] ?? ''));
     $email   = (string) ($eintrag['email'] ?? '');
     $karten  = ballKarten($eintrag);
-    $was     = ['bezahlt' => 'Zahlungsbestätigung', 'nachgerueckt' => 'Nachrück-Mail mit Zahlungsdaten'][$art] ?? $art;
+    $was     = ['bezahlt' => 'Zahlungsbestätigung', 'nachgerueckt' => 'Platz-frei-Mail mit Zahlungsdaten'][$art] ?? $art;
 
     $betreff = $verschickt
         ? "$was an $name verschickt"

@@ -166,13 +166,16 @@ $wire->addHookAfter('FormBuilderProcessor::updateEntryReady', function (HookEven
     $alt = $p->entries()->getById((int) ($neu['id'] ?? 0));
     if (!$alt) return;
 
-    if (!empty($alt['warteliste']) && empty($neu['warteliste'])) ballMail($neu, 'nachgerueckt');
+    // Nach jeder Mail an den Gast eine Rückmeldung an „E-Mail an“ des
+    // Formulars: verschickt oder nicht
+    $an = (string) $p->emailTo;
+    if ($an === '' && ($form = $event->wire('forms')->load($ball_formular))) $an = (string) $form->emailTo;
+
+    if (!empty($alt['warteliste']) && empty($neu['warteliste'])) {
+        ballAdminMail($neu, 'nachgerueckt', ballMail($neu, 'nachgerueckt'), $an);
+    }
     if (empty($alt['bezahlt']) && !empty($neu['bezahlt']) && empty($neu['warteliste'])) {
-        // Danach eine Rückmeldung an „E-Mail an“ des Formulars: verschickt oder nicht
-        $verschickt = ballMail($neu, 'bezahlt');
-        $an = (string) $p->emailTo;
-        if ($an === '' && ($form = $event->wire('forms')->load($ball_formular))) $an = (string) $form->emailTo;
-        ballAdminMail($neu, 'bezahlt', $verschickt, $an);
+        ballAdminMail($neu, 'bezahlt', ballMail($neu, 'bezahlt'), $an);
     }
 });
 
